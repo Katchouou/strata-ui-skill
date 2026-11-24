@@ -1,0 +1,46 @@
+/* ---------- Switcher (segmented control). Container #101112 r8 pad4 gap4.
+   Smooth slide: a floating indicator slides under the active item. ---------- */
+.m-switcher {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border-radius: 8px;
+}
+/* sliding-indicator variant: .m-switcher--slide with a .m-switcher__ind element */
+.m-switcher--slide { position: relative; }
+.m-switcher--slide .m-switcher__ind {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  border-radius: 8px; background: var(--molar-system-neutral-background-4); /* #242628 select */
+  transition: transform .22s cubic-bezier(.4,0,.2,1), width .22s cubic-bezier(.4,0,.2,1);
+  z-index: 0;
+}
+.m-switcher--slide .m-switcher__item { position: relative; z-index: 1; background: transparent !important; }
+.m-switcher--slide .m-switcher__item.is-active { background: transparent !important; }
+.m-switcher__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 80px; height: 24px; padding: 4px 16px; border-radius: 8px;
+  font-size: 12px; line-height: 18px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-switcher__item:hover, .m-switcher__item.is-hover {
+  background: var(--system-neutral-background-button); /* #2D3036 hover */
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-switcher__item.is-active {
+  background: var(--molar-system-neutral-background-4); /* #242628 select */
+  color: var(--molar-system-neutral-foreground-2);
+}
+/* Disable: text #F2F2F2@60%, no hover/click. Previously an inline style on the Tab
+   acceptance page (color:rgba(242,242,242,.6); pointer-events:none) — same values. */
+.m-switcher__item.is-disabled, .m-switcher__item:disabled {
+  color: var(--system-neutral-foreground-disabled); pointer-events: none; cursor: not-allowed;
+}
+
+/* Icon type (Figma Switcher Type=Icon, item 28×20). Previously inline styles on the
+   Switcher acceptance page (container padding 2px; item 28×20 pad 4×8, icon 12px) — same values. */
+.m-switcher--icon { padding: 2px; }
+.m-switcher--icon.m-switcher--slide .m-switcher__ind { top: 2px; bottom: 2px; left: 2px; }
+.m-switcher--icon .m-switcher__item { min-width: 0; width: 28px; height: 20px; padding: 4px 8px; }
+.m-switcher__item svg { width: 16px; height: 16px; }
+.m-switcher--icon .m-switcher__item svg { width: 12px; height: 12px; }

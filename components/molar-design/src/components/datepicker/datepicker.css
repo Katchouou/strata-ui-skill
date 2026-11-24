@@ -1,0 +1,146 @@
+/* ---------- Date picker (2177:34705): calendar card, bg #242628 throughout ----------
+   3 stacked sections: Header (h48 pad16) · Body (pad16) · Footer (h48 pad16×6, top 1px stroke).
+   Day view 312 wide; Month view 280 wide. Radius 8 on all four corners (header 8/8/0/0 + footer 0/0/8/8 in Figma). */
+.m-datepicker {
+  display: inline-flex; flex-direction: column;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  width: 312px; box-sizing: border-box; border-radius: 8px;
+}
+.m-datepicker--month { width: 280px; }
+/* Header: nav arrows (left group / title / right group), space-between */
+.m-dp__header {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 48px; padding: 0 16px; box-sizing: border-box;
+}
+.m-dp__navgroup { display: inline-flex; align-items: center; gap: 8px; }
+.m-dp__nav {
+  width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; padding: 0; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+  transition: color .12s ease;
+}
+.m-dp__nav:hover { color: var(--molar-system-neutral-foreground-2); }
+.m-dp__nav svg { width: 16px; height: 16px; display: block; }
+.m-dp__title {
+  display: inline-flex; align-items: center; gap: 0;
+  font-size: 14px; line-height: 20px; font-weight: 500;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+/* Body */
+.m-dp__body { padding: 16px; box-sizing: border-box; }
+/* Weekday row: 7×40 cells, text 14px #F4F5F7 */
+.m-dp__weekdays { display: flex; }
+.m-dp__weekday {
+  width: 40px; height: 40px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 20px; color: #F4F5F7;
+}
+/* Day grid: 6 rows gap8, each row 7 cells */
+.m-dp__grid { display: flex; flex-direction: column; gap: 8px; }
+.m-dp__row { display: flex; }
+
+/* Day cell: 40×24 outer (holds range bg), inner 24×24 rounded square holds the date.
+   Picker cell states (2177 comp set): rest/hover/selected/today + range beginning/middle/ending. */
+.m-dp__cell {
+  width: 40px; height: 24px; flex: none; position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; padding: 0; cursor: pointer;
+}
+/* range band behind the inner square (40×24, light brand tint) */
+.m-dp__cell--range::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(81,162,255,0.08); /* #51A2FF @8% */
+}
+/* round the band's outer corners at range ends */
+.m-dp__cell--start::before { left: 8px; border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.m-dp__cell--end::before   { right: 8px; border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.m-dp__cell-inner {
+  position: relative; z-index: 1;
+  width: 24px; height: 24px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  box-sizing: border-box;
+}
+.m-dp__cell:hover .m-dp__cell-inner { background: rgba(136,148,174,0.10); } /* #8894AE @10% */
+.m-dp__cell--today .m-dp__cell-inner { border: 1px solid var(--system-brand-background-primary); } /* #006AFF */
+.m-dp__cell--selected .m-dp__cell-inner,
+.m-dp__cell--start .m-dp__cell-inner,
+.m-dp__cell--end .m-dp__cell-inner {
+  background: var(--system-brand-background-primary); /* #006AFF */
+  color: #F2F2F2;
+}
+.m-dp__cell--selected:hover .m-dp__cell-inner,
+.m-dp__cell--start:hover .m-dp__cell-inner,
+.m-dp__cell--end:hover .m-dp__cell-inner { background: var(--system-brand-background-primary); }
+.m-dp__cell--muted .m-dp__cell-inner { color: var(--molar-system-neutral-foreground-5); } /* adjacent-month days */
+
+/* Month grid: 4 rows × 3 cells, each cell 64×40 (inner 64×24) */
+.m-dp__months { display: flex; flex-direction: column; }
+.m-dp__mrow { display: flex; gap: 28px; padding: 8px 0; }
+.m-dp__mcell {
+  width: 64px; height: 24px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; border: none; cursor: pointer;
+  background: transparent; font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-1); /* #FFFFFF */
+  transition: background .12s ease;
+}
+.m-dp__mcell:hover { background: var(--molar-system-neutral-stroke-2); } /* #323638 */
+.m-dp__mcell.is-active { background: var(--system-brand-background-primary); } /* #006AFF */
+
+/* Footer: top 1px stroke; Today variant (centered link) / ActionBar variant (right buttons) */
+.m-dp__footer {
+  display: flex; align-items: center; height: 48px; padding: 6px 16px; box-sizing: border-box;
+  border-top: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 (Today) */
+}
+.m-dp__footer--today { justify-content: center; }
+.m-dp__footer--action { justify-content: flex-end; border-top-color: var(--molar-system-neutral-stroke-2); } /* #323638 */
+.m-dp__today-link {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 14px; line-height: 20px; color: #DEE2E8;
+}
+.m-dp__actions { display: inline-flex; align-items: center; gap: 4px; }
+.m-dp__btn {
+  min-width: 80px; height: 24px; box-sizing: border-box; padding: 2px 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 8px; cursor: pointer;
+  font-size: 14px; line-height: 20px; color: #F4F5F7;
+}
+.m-dp__btn--clear { background: var(--system-neutral-background-button); } /* #2D3036 */
+.m-dp__btn--confirm { background: var(--system-brand-background-primary); } /* #006AFF */
+
+/* ---------- React additions: DateRangePicker trigger + popover (not a Figma component) ----------
+   Empty (Figma input 2038:3503): 136 wide like Filter Default (grows for a longer placeholder),
+   calendar 14 · placeholder #8894AE (fills) · chevron 14 on the right edge, pad 12 (stroke inside), gap 8. With a value (measured from the design screenshots): 220 wide, gap 7,
+   calendar 14 · start date · → 10 · end date · clear chip 14 (only on hover).
+   Both 34 high, bg #0B0D0E, r8, no border at rest, hover border #51A2FF@.5, open border #006AFF@.8
+   (same states as Filter / Select). */
+.m-daterange {
+  display: inline-flex; align-items: center; gap: 7px;
+  width: 220px; height: 34px; padding: 0 11px; box-sizing: border-box; /* 11 + 1px border = Figma pad 12 */
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid transparent; border-radius: 8px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+  cursor: pointer; outline: none; transition: border-color .12s ease;
+}
+.m-daterange.is-empty { width: max-content; min-width: 136px; gap: 8px; }
+.m-daterange.is-empty .m-daterange__text { flex: 1; } /* Value is FILL: chevron sits on the right edge */
+.m-daterange:hover, .m-daterange:focus-visible { border-color: var(--system-brand-stroke-focus); }  /* #51A2FF@.5 */
+.m-daterange.is-open { border-color: var(--system-brand-background-selected-control); }            /* #006AFF@.8 */
+.m-daterange.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.m-daterange__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+.m-daterange__arrow { width: 10px; height: 10px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-daterange__caret { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* navigation-downward 14, #8894AE */
+.m-daterange__icon svg, .m-daterange__arrow svg, .m-daterange__caret svg, .m-daterange__clear svg { width: 100%; height: 100%; display: block; }
+.m-daterange__text { flex: none; white-space: nowrap; }
+.m-daterange__text.is-placeholder { color: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+/* clear chip: same as Input / Search clear; pushed to the right edge, its slot kept so nothing shifts */
+.m-daterange__clear {
+  width: 14px; height: 14px; flex: none; margin-left: auto; padding: 0; border: none; background: none;
+  display: inline-flex; cursor: pointer; visibility: hidden;
+}
+.m-daterange.has-value:hover .m-daterange__clear { visibility: visible; }
+/* popover: one-month calendar, r8, Figma shadow 0 0 4 rgba(255,255,255,.04) */
+.m-daterange__panel { border-radius: 8px; overflow: hidden; box-shadow: 0 0 4px rgba(255,255,255,.04); }
+.m-daterange__panel .m-datepicker { display: flex; }

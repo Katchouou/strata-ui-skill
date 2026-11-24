@@ -1,0 +1,8 @@
+/* ---------- React additions: floating panel for Select / Dropdown / Filter / DateRangePicker (not in Figma) ----------
+   Fixed to the viewport, above dialogs (400), below toasts (500) and tooltips (600).
+   Fade only: a slide would close the 4px trigger gap while it runs. */
+.m-floating { position: fixed; z-index: 450; animation: m-floating-in .12s ease; }
+@keyframes m-floating-in { from { opacity: 0; } }
+/* fit: the panel may get a max-height; its child shrinks (and scrolls) inside it */
+.m-floating--fit { display: flex; flex-direction: column; }
+.m-floating--fit > * { flex: 0 1 auto; min-height: 0; }

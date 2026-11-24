@@ -1,0 +1,73 @@
+/* ---------- Pagination (2200:40685): h32 · pad4 · gap8 · bg #0B0D0E · radius8 ----------
+   Prev/next arrow btn: 24×24 · radius8 · arrow stroke #8894AE 1px (next = mirrored).
+   Page btn: 24×24 · radius8 · text 14/400. Active: bg rgba(100,107,120,.2) + text #F2F2F2.
+   Inactive: transparent + text #8894AE. Jump input: 80×24 · bg #17191A · stroke #242628 1px
+   · radius8 · pad 6×12 · placeholder 12/#AAAAAA · trailing caret 14 #AAAAAA. */
+.m-pagination {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 4px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border-radius: 8px; width: max-content;
+  font-size: 14px; color: var(--molar-system-neutral-foreground-5); /* from the older PAGINATION block, kept so computed styles stay identical */
+}
+.m-pagination__nav {
+  width: 24px; height: 24px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; /* reset UA button padding (1px 6px), which squeezed the 16px arrow to 12px wide in reference/ */
+  border: none; background: transparent; border-radius: 8px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  transition: background .12s ease, color .12s ease;
+}
+.m-pagination__nav svg { width: 16px; height: 16px; display: block; }
+.m-pagination__nav--next svg { transform: scaleX(-1); }
+.m-pagination__nav:hover:not(:disabled) { color: var(--molar-system-neutral-foreground-2); }
+.m-pagination__nav:disabled { opacity: .4; cursor: not-allowed; }
+/* page btn is FIXED 24×24 in Figma (padding is inside the fixed box, not expanding it) */
+.m-pagination__page {
+  width: 24px; height: 24px; flex: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; background: transparent; border-radius: 8px;
+  font-size: 14px; line-height: 18px; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; transition: background .12s ease, color .12s ease;
+}
+.m-pagination__page:hover:not(.is-active) { background: rgba(100,107,120,0.1); color: var(--molar-system-neutral-foreground-2); }
+.m-pagination__page.is-active {
+  background: rgba(100,107,120,0.2);
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+/* jump input: 80px fixed = 12pad + 42(text) + 14(caret) + 12pad, groups touch (gap 0 in Figma).
+   Figma stroke is visible:false → no border, fill #17191A only. */
+.m-pagination__jump {
+  display: inline-flex; align-items: center; gap: 0;
+  width: 80px; height: 24px; box-sizing: border-box; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border: none;
+  border-radius: 8px;
+}
+.m-pagination__jump-input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: 0;
+  font-size: 12px; line-height: 18px; font-family: inherit;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-pagination__jump-input::placeholder { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-pagination__jump-caret {
+  width: 14px; height: 14px; flex: none; display: inline-flex;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-pagination__jump-caret svg { width: 14px; height: 14px; display: block; }
+
+/* ---------- Frames variant: in-tool frame strip (工具内样例 2878:53162) ----------
+   Figma sample: pad4 · gap6 · r6 · page 18×18 r6 · text 10/14 · arrow 12 (stroke .75) → 26 high.
+   Product needs 24 high: only the container padding changes 4 → 3 (3+18+3 = 24).
+   Every page is listed (no ellipsis, no jump input); the track scrolls sideways when it overflows. */
+.m-pagination--frames { height: 24px; padding: 3px; gap: 6px; border-radius: 6px; max-width: 100%; }
+.m-pagination--frames .m-pagination__nav,
+.m-pagination--frames .m-pagination__page { width: 18px; height: 18px; border-radius: 6px; }
+.m-pagination--frames .m-pagination__nav svg { width: 12px; height: 12px; }
+.m-pagination--frames .m-pagination__page { font-size: 10px; line-height: 14px; }
+.m-pagination__track {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-width: 0; overflow-x: auto; scrollbar-width: none;
+}
+.m-pagination__track::-webkit-scrollbar { display: none; }

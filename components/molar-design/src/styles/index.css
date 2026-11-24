@@ -1,0 +1,4 @@
+/* Global entry: fonts → tokens → base. Component CSS is imported by each component. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';

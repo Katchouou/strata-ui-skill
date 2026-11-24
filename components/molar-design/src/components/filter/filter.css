@@ -1,0 +1,63 @@
+/* ============================================================
+   FILTER — exact replica (comp set 2081:7611)
+   Default(136×32: icon + label + caret) · Multi Group(84×32: icon + label + count)
+   bg #0B0D0E r8 pad 7×12 gap6, text #8894AE.
+   Rest(no border)/Hover(#51A2FF@.5)/Active(#006AFF@.8)/Selected(border #51A2FF@.5 + all #51A2FF)/Disable(.4)
+   ============================================================ */
+.m-filter {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 7px 12px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid transparent; border-radius: 8px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; transition: border-color .12s ease, color .12s ease;
+}
+/* Default (select) type: fixed 136 wide (Figma 2094:1288), label left + caret pushed right */
+.m-filter--default { width: 136px; }
+.m-filter--default .m-filter__label { flex: 1; min-width: 0; text-align: left; }
+/* Multi Group type: fixed 84 wide */
+.m-filter--multi { width: 84px; }
+.m-filter__icon, .m-filter__caret { width: 16px; height: 16px; flex: none; display: inline-flex; color: currentColor; }
+.m-filter__icon svg, .m-filter__caret svg { width: 100%; height: 100%; display: block; }
+/* count: hidden by default, only shown when Selected (inherits #51A2FF via is-selected) */
+.m-filter__count { display: none; font-family: "Inter","PingFang SC",sans-serif; color: inherit; }
+.m-filter.is-selected .m-filter__count { display: inline; }
+.m-filter:hover, .m-filter.is-hover { border-color: var(--system-brand-stroke-focus); }       /* #51A2FF@.5 */
+.m-filter.is-active { border-color: var(--system-brand-background-selected-control); }          /* #006AFF@.8 */
+.m-filter.is-selected { border-color: var(--system-brand-stroke-focus); color: var(--system-brand-foreground-focus-select); } /* #51A2FF text+icon */
+/* Disable: dim + NO hover */
+.m-filter.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.m-filter.is-disabled:hover { border-color: transparent; }
+
+/* Filter Group: a row of filters with gap (container) */
+.m-filter-group { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Divider ---------- */
+.m-divider { height: 1px; background: var(--molar-system-neutral-stroke-1); border: none; margin: 0; }
+.m-divider--v { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+
+/* ---------- React additions: Filter Group panel (2102:8609) ----------
+   Copied from the _accept-search-filter.html page styles (not in design-system.css).
+   Each .m-fg__select is a real <button> that opens a single-select menu. */
+.m-fg{width:394px;border-radius:8px;overflow:hidden;background:var(--molar-system-neutral-background-4);}
+.m-fg__head{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid var(--molar-system-neutral-stroke-2);}
+.m-fg__title{font-size:12px;color:var(--molar-system-neutral-foreground-2);}
+.m-fg__hint{font-size:10px;color:var(--molar-system-neutral-foreground-3);}
+.m-fg__body{display:flex;flex-direction:column;gap:4px;padding:8px;}
+.m-fg__row{display:flex;align-items:center;gap:4px;}
+.m-fg__select{flex:1;display:flex;align-items:center;justify-content:space-between;height:32px;padding:6px 12px;background:var(--molar-system-neutral-background-3);border:1px solid var(--molar-system-neutral-stroke-1);border-radius:8px;}
+.m-fg__ph{font-size:12px;color:var(--molar-system-neutral-foreground-5);}
+.m-fg__caret{width:14px;height:14px;color:var(--molar-system-neutral-foreground-4);display:inline-flex;}
+.m-fg__caret svg{width:100%;height:100%;display:block;}
+.m-fg__minus{width:14px;height:14px;flex:none;border:none;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+.m-fg__minus svg{width:10px;height:10px;display:block;}
+.m-fg__add{display:flex;align-items:center;gap:6px;height:32px;padding:6px 12px;border:none;background:transparent;color:var(--system-brand-foreground-focus-select);font-size:12px;cursor:pointer;}
+.m-fg__foot{display:flex;justify-content:flex-end;gap:8px;padding:12px;}
+/* the select sits inside the Dropdown trigger wrapper, which takes the row space instead */
+.m-fg__row > .m-dropdown-trigger{flex:1;min-width:0;}
+.m-fg__select{width:100%;min-width:0;font-family:inherit;font-size:12px;line-height:18px;color:var(--molar-system-neutral-foreground-2);cursor:pointer;transition:border-color .12s ease;}
+.m-fg__select:hover{border-color:var(--system-brand-stroke-focus);}                 /* like Select hover */
+.m-fg__select.is-open{border-color:var(--system-brand-background-selected-control);} /* like Select open */
+/* value box before a field is picked: Figma Input State=Disable (opacity .4, stroke unchanged), like .m-select.is-disabled */
+.m-fg__select.is-disabled{opacity:.4;cursor:not-allowed;pointer-events:none;}
+.m-fg__row > .m-dropdown-trigger:has(> .m-fg__select.is-disabled){cursor:not-allowed;}
+.m-fg__value{flex:1;min-width:0;font-size:12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}

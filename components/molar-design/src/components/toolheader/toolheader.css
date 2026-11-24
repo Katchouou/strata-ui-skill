@@ -1,0 +1,103 @@
+/* ============================================================
+   TOOL · HEADER TOOLBAR — verbatim from reference/assets/css/design-system.css
+   (lines 1422–1464), then React additions (hover / focus / disabled).
+   ============================================================ */
+/* ---------- Tool header toolbar (Frame 2090054615): 1400×52 · #17191A · r16 · pad 12×20 ·
+   space-between. Left: back + divider + title + fill/waterfall tabs. Right: 4 icon btns +
+   divider + preview toggle + primary 应用布局 button. */
+.m-toolhdr {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 12px 20px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+}
+.m-toolhdr__group { display: inline-flex; align-items: center; gap: 16px; }
+.m-toolhdr__vdiv { width: 1px; height: 12px; flex: none; background: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+.m-toolhdr__back {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  border: none; background: transparent; padding: 0;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+.m-toolhdr__back-ic { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--molar-system-neutral-foreground-4); }
+.m-toolhdr__back-ic svg { width: 16px; height: 16px; display: block; }
+.m-toolhdr__title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-1); } /* #FFFFFF */
+/* fill/waterfall segmented tab (container #101112 r8 pad4 gap4; active item #242628) */
+.m-toolhdr__tabs { display: inline-flex; align-items: center; gap: 4px; padding: 4px; box-sizing: border-box; background: var(--molar-system-neutral-background-2); border-radius: 8px; } /* #101112 */
+.m-toolhdr__tab {
+  display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 4px 16px; box-sizing: border-box;
+  border: none; background: transparent; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+}
+.m-toolhdr__tab.is-active { background: var(--molar-system-neutral-background-4); color: var(--molar-system-neutral-foreground-1); } /* #242628 / #FFF */
+.m-toolhdr__icons { display: inline-flex; align-items: center; gap: 4px; }
+/* reset icon is 12×12 in Figma (others 16×16) */
+.m-toolhdr__icons .m-ic--sm { width: 12px; height: 12px; }
+.m-toolhdr__icons .m-ic--sm svg { width: 12px; height: 12px; }
+/* preview toggle wrapper (bg #242628 r8, pad 6×12) */
+.m-toolhdr__preview { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 6px 12px; box-sizing: border-box; background: var(--molar-system-neutral-background-4); border-radius: 8px; }
+.m-toolhdr__preview-label { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+/* primary button 应用布局 (#006AFF r8, pad 6×12, icon14 + label) */
+.m-toolhdr__primary {
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 6px 12px; box-sizing: border-box;
+  border: none; border-radius: 8px; cursor: pointer;
+  background: var(--system-brand-background-primary); /* #006AFF */
+  color: var(--molar-system-neutral-foreground-2); font-size: 12px; line-height: 18px;
+}
+.m-toolhdr__primary-ic { width: 14px; height: 14px; flex: none; display: inline-flex; color: currentColor; }
+.m-toolhdr__primary-ic svg { width: 14px; height: 14px; display: block; }
+
+/* ---------- Additions (not in the reference) ---------- */
+.m-toolhdr__back, .m-toolhdr__tab, .m-toolhdr__primary { transition: background-color .12s, color .12s; }
+.m-toolhdr__back-ic { transition: color .12s; }
+.m-toolhdr__back:hover .m-toolhdr__back-ic { color: var(--molar-system-neutral-foreground-2); }
+/* Fill / waterfall slide like Switcher: one #242628 pill moves under the active tab
+   (same .22s easing as .m-switcher--slide); tabs stay transparent, hover only lightens text. */
+.m-toolhdr__tabs--slide { position: relative; }
+.m-toolhdr__ind {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; z-index: 0;
+  border-radius: 8px; background: var(--molar-system-neutral-background-4); /* #242628 */
+  transition: transform .22s cubic-bezier(.4,0,.2,1), width .22s cubic-bezier(.4,0,.2,1);
+}
+.m-toolhdr__tabs--slide .m-toolhdr__tab { position: relative; z-index: 1; }
+.m-toolhdr__tabs--slide .m-toolhdr__tab.is-active { background: transparent; }
+.m-toolhdr__tab:not(.is-active):hover { color: var(--molar-system-neutral-foreground-2); }
+.m-toolhdr__primary:hover { background: var(--system-brand-background-selected-control); } /* same as Button primary hover */
+.m-toolhdr__primary:active { background: var(--system-brand-background-primary); }
+.m-toolhdr__back:focus-visible, .m-toolhdr__tab:focus-visible, .m-toolhdr__primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--system-brand-stroke-focus); }
+.m-toolhdr__back:focus-visible { border-radius: 4px; }
+.m-toolhdr__primary:disabled, .m-toolhdr__icons .m-iconbtn:disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.m-toolhdr__title { white-space: nowrap; }
+
+/* Trash: icon #D44D64 on hover (Figma 754:5701); a disabled button keeps the look below */
+.m-toolhdr__icons .m-iconbtn.m-toolhdr__danger:hover:not(:disabled) { color: var(--molar-system-status-error) !important; }
+/* Figma 625:45182: disabled icon button and preview chip at 50%, icon / label #5C5C63 */
+.m-toolhdr__icons .m-iconbtn:disabled { color: var(--molar-system-neutral-foreground-5) !important; }
+.m-toolhdr__preview.is-disabled { opacity: .5; }
+.m-toolhdr__preview.is-disabled .m-toolhdr__preview-label { color: var(--molar-system-neutral-foreground-5); cursor: not-allowed; }
+.m-toolhdr__preview.is-disabled .m-toggle.is-disabled { opacity: 1; }
+
+/* Waterfall canvas height (Figma 754:5701 · tab/line/horizontal 762:7810):
+   #101112 r8 pad4 gap8 · [− value +] (gap 8, value 12/20 500 #FFF) · divider 1×12 #5C5C63 · 适应.
+   Buttons are the 24×24 Figma icon instances, stroke #AAAAAA. */
+.m-toolhdr__scale {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 4px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-2); border-radius: 8px; /* #101112 */
+}
+.m-toolhdr__scale-step { display: inline-flex; align-items: center; gap: 8px; height: 28px; }
+.m-toolhdr__scale-value {
+  min-width: 25px; text-align: center; font-size: 12px; line-height: 20px; font-weight: 500;
+  color: var(--molar-system-neutral-foreground-1); font-variant-numeric: tabular-nums; /* #FFFFFF */
+}
+.m-toolhdr__scale-btn {
+  width: 24px; height: 24px; flex: none; padding: 0; border: none; border-radius: 6px; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+  transition: background-color .12s, color .12s;
+}
+.m-toolhdr__scale-btn > svg { width: 24px; height: 24px; display: block; }
+.m-toolhdr__scale-fit-ic { width: 12px; height: 12px; display: inline-flex; }
+.m-toolhdr__scale-fit-ic svg { width: 12px; height: 12px; display: block; }
+.m-toolhdr__scale-btn:hover:not(:disabled) { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-toolhdr__scale-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--system-brand-stroke-focus); }
+.m-toolhdr__scale-btn:disabled { opacity: .5; cursor: not-allowed; }
+.m-toolhdr__scale-fit.is-on { color: var(--system-brand-foreground-focus-select); } /* #51A2FF */

@@ -1,0 +1,194 @@
+/*
+ * B 端平台设计令牌（与品牌无关的部分）
+ * 品牌主色阶及品牌相关的阴影、渐变在 themes/*.css，页面需同时引入本文件和一个主题文件：
+ *   <link rel="stylesheet" href="assets/css/tokens.css">
+ *   <link rel="stylesheet" href="assets/css/themes/ocean.css">
+ * 页面禁止直接书写未在 token 中声明的颜色、字号、圆角和阴影。
+ */
+
+:root {
+  /* Primitives / Primary（品牌主色阶）由主题文件提供：--primary-00 … --primary-110 */
+
+  /* ---------- Primitives / Gray ---------- */
+  --gray-white: #FFFFFF;
+  --gray-00: #F7F7F8;
+  --gray-10: #EDEDED;
+  --gray-20: #DFE1E3;
+  --gray-30: #BEC0C1;
+  --gray-40: #A7AAAB;
+  --gray-50: #909395;
+  --gray-60: #797C7F;
+  --gray-70: #62666A;
+  --gray-80: #4A4D4F;
+  --gray-90: #323435;
+  --gray-100: #1A1B1C;
+
+  /* ---------- Primitives / Red ---------- */
+  --red-00: #FBF4F4;
+  --red-10: #F7EAEA;
+  --red-20: #F0D5D5;
+  --red-30: #E4B3B3;
+  --red-40: #D89191;
+  --red-50: #CC6F6F;
+  --red-60: #C04D4D;
+  --red-70: #AD3033;
+  --red-80: #932424;
+  --red-90: #721C1C;
+  --red-100: #511414;
+
+  /* ---------- Primitives / Yellow ---------- */
+  --yellow-00: #FFFCF0;
+  --yellow-10: #FEFAE5;
+  --yellow-20: #FEF5CC;
+  --yellow-30: #FFEFC2;
+  --yellow-40: #F5D793;
+  --yellow-50: #E7BC66;
+  --yellow-60: #C2964C;
+  --yellow-70: #9C7235;
+  --yellow-80: #755122;
+  --yellow-90: #4F3416;
+  --yellow-100: #3F2A12;
+
+  /* ---------- Primitives / Green ---------- */
+  --green-00: #F3F8F4;
+  --green-10: #E8F1EA;
+  --green-20: #D2E3D5;
+  --green-30: #AECDB3;
+  --green-40: #8AB792;
+  --green-50: #66A170;
+  --green-60: #428B4F;
+  --green-70: #1E752E;
+  --green-80: #165923;
+  --green-90: #0F3D18;
+  --green-100: #08210D;
+
+  /* ---------- Spacing: no 12px token by specification ---------- */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-xxl: 16px;
+  --radius-round: 999px;
+
+  /* ---------- Semantic / Text ---------- */
+  --text-primary: var(--gray-100);
+  --text-secondary: var(--gray-80);
+  --text-weak: var(--gray-60);
+  --text-weakest: var(--gray-30);
+
+  /* ---------- Semantic / Brand ---------- */
+  --brand-primary: var(--primary-70);
+  --brand-hover: var(--primary-80);
+  --brand-pressed: var(--primary-90);
+  --brand-light: var(--primary-20);
+  --brand-pale: var(--primary-10);
+  --brand-bg: var(--primary-00);
+
+  /* ---------- Semantic / Neutral ---------- */
+  --neutral-bg: var(--gray-00);
+  --divider-light: var(--gray-10);
+  --divider-dark: var(--gray-20);
+  --surface-primary: var(--gray-white);
+
+  /* ---------- Semantic / Functional ---------- */
+  --success: var(--green-60);
+  --success-text: var(--green-70);
+  --success-bg: var(--green-00);
+  --success-border: var(--green-20);
+  --warning: var(--yellow-60);
+  --warning-text: var(--yellow-70);
+  --warning-bg: var(--yellow-00);
+  --warning-border: var(--yellow-20);
+  --danger: var(--red-70);
+  --danger-bg: var(--red-00);
+  --danger-border: var(--red-20);
+
+  /* ---------- Semantic / Table ---------- */
+  --table-header-bg: var(--primary-00);
+  --table-header-text: var(--primary-90);
+  --table-divider: var(--gray-10);
+  --table-row-even: #FAFBFC;
+  --table-row-hover: var(--brand-bg);
+
+  /* ---------- Semantic / Input ---------- */
+  --input-border-default: var(--gray-20);
+  --input-border-hover: var(--brand-primary);
+  --input-border-disabled: var(--gray-20);
+  --input-border-error: var(--red-70);
+  --input-fill-disabled: var(--gray-00);
+  --input-text-placeholder: var(--text-weakest);
+  --input-text-filled: var(--text-secondary);
+  --input-text-disabled: var(--text-weakest);
+
+  /* ---------- Data visualization（1/4/6 档随品牌，在主题文件） ---------- */
+  --chart-series-2: #66A170;
+  --chart-series-3: #C04D4D;
+  --chart-series-5: #E7BC66;
+  --chart-series-7: #D2E3D5;
+  --chart-series-8: #E4B3B3;
+
+  /* ---------- Card gradients（normal / success 随品牌，在主题文件） ---------- */
+  --card-gradient-risk: linear-gradient(166deg, #FCEDED 0%, #FFFBFB 100%);
+  --content-gradient-red: linear-gradient(160deg, #FEF7F7 0%, #FFFCFD 100%);
+  --content-gradient-green: linear-gradient(160deg, #EFFAFA 0%, #FEFEFC 100%);
+  --content-gradient-yellow: linear-gradient(160deg, #FAF4E8 0%, #FFFCFD 100%);
+  --icon-gradient-green: linear-gradient(180deg, var(--green-50), #9ACAA3);
+  --icon-gradient-yellow: linear-gradient(180deg, var(--yellow-50), #EED29B);
+  --content-gradient-gray: linear-gradient(160deg, #F7F7F8 0%, #F7F7F8 100%);
+
+  /* ---------- Layout ---------- */
+  --layout-header-height: 54px;
+  --layout-sidebar-width: 240px;
+  --layout-sidebar-collapsed-width: 64px;
+  --layout-gap: 16px;
+  --layout-secondary-nav-width: 280px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-card: 0 2px 8px 0 rgba(var(--shadow-rgb), 0.04);
+  --shadow-card-hover: 0 4px 12px 0 rgba(var(--brand-rgb), 0.08);
+  --shadow-popover: 0 4px 16px 0 rgba(var(--shadow-rgb), 0.08);
+  --shadow-modal: 0 8px 32px 0 rgba(var(--shadow-rgb), 0.12);
+  --focus-ring: 0 0 0 3px rgba(var(--brand-rgb), 0.16);
+  --overlay-mask: rgba(0, 0, 0, 0.4);
+
+  /* ---------- Typography ---------- */
+  --font-family-base: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-family-figma: "Noto Sans SC", sans-serif;
+  --font-family-number: "DIN Alternate", "Roboto Mono", "Noto Sans SC", monospace;
+
+  --fs-h1: 36px; --lh-h1: 48px;
+  --fs-h2: 32px; --lh-h2: 42px;
+  --fs-h3: 24px; --lh-h3: 32px;
+  --fs-h4: 20px; --lh-h4: 28px;
+  --fs-h5: 16px; --lh-h5: 24px;
+  --fs-body: 14px; --lh-body: 22px;
+  --fs-caption: 12px; --lh-caption: 20px;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --ease-standard: ease-out;
+}
+
+
+
+
+
+

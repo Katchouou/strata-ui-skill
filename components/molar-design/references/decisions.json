@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "revision": 10,
+  "records": [
+    {
+      "id": "ICON-001",
+      "scenario": "Molar页面图标选择",
+      "conditions": [
+        "相同语义先复用既有映射"
+      ],
+      "evidence": [
+        "references/icon-policy.md",
+        "用户在本聊天明确要求同义图标一致并优先Heroicons Outline"
+      ],
+      "gap": "跨页面新增图标的来源选择",
+      "recommendation": "遵循references/icon-policy.md",
+      "rationale": "维持同义图标及视觉风格一致",
+      "alternatives": [],
+      "scope": "design-system",
+      "regressions": [
+        "evaluations/cases.md",
+        "src/icons/index.tsx"
+      ],
+      "status": "APPROVED",
+      "version": 2,
+      "history": [
+        {
+          "action": "propose",
+          "version": 1,
+          "at": "2026-11-18T09:12:24.854050+00:00",
+          "reason": null,
+          "approval": null
+        },
+        {
+          "action": "approve",
+          "version": 2,
+          "at": "2026-11-18T09:12:24.879929+00:00",
+          "reason": null,
+          "approval": {
+            "actor": "user",
+            "source": "当前聊天用户图标约定",
+            "quote": "同一个意思用保持一致性，已经用到过的icon,如果没有的话，首先选用hero icon的outline，如果此库不涵盖，可以选取别的库的icon，只要视觉、风格保持一致性。可以更新在skill",
+            "scope": "design-system"
+          }
+        }
+      ],
+      "approval": {
+        "actor": "user",
+        "source": "当前聊天用户图标约定",
+        "quote": "同一个意思用保持一致性，已经用到过的icon,如果没有的话，首先选用hero icon的outline，如果此库不涵盖，可以选取别的库的icon，只要视觉、风格保持一致性。可以更新在skill",
+        "scope": "design-system"
+      }
+    },
+    {
+      "id": "FORM-TRIGGER-001",
+      "scenario": "新表单的默认验证时机",
+      "conditions": [
+        "新建普通业务表单",
+        "没有本页面已批准的验证时机",
+        "不包含即时强校验等特殊业务约束"
+      ],
+      "evidence": [
+        "references/audit/input-state-rules.md"
+      ],
+      "gap": "现有native事件不规定产品默认触发器",
+      "recommendation": "推荐首次提交验证，首次失败后编辑时重验；替代为blur校验",
+      "rationale": "避免未经交互就批量报错，并在修正阶段及时反馈",
+      "alternatives": [
+        "失焦时验证，修正时重验",
+        "继续由各页面明确验证时机，不设跨页面默认值"
+      ],
+      "scope": "design-system",
+      "regressions": [
+        "V01-V03",
+        "S01",
+        "evaluations/cases.md"
+      ],
+      "status": "PROPOSAL",
+      "version": 2,
+      "history": [
+        {
+          "action": "propose",
+          "version": 1,
+          "at": "2026-11-18T09:12:24.905381+00:00",
+          "reason": null,
+          "approval": null
+        },
+        {
+          "action": "revise",
+          "version": 2,
+          "at": "2026-11-18T09:25:26.891331+00:00",
+          "reason": "补充提案适用条件、明确替代与回归范围；仍未批准",
+          "approval": null
+        }
+      ]
+    },
+    {
+      "id": "INPUT-CLEAR-001",
+      "scenario": "disabled/readOnly与清除按钮",
+      "conditions": [
+        "Input同时使用allowClear和disabled或readOnly",
+        "预期用户不能通过任何输入入口更改当前值"
+      ],
+      "evidence": [
+        "references/audit/input-state-rules.md"
+      ],
+      "gap": "复合组件清除按钮无禁止修改保护",
+      "recommendation": "禁用或只读时隐藏清除入口，清除处理函数同时拒绝改值；页面临时不启用该组合。组件修改另需授权。",
+      "rationale": "保留已声明不可编辑状态的语义，需组件级改动授权",
+      "alternatives": [
+        "保留可见但禁用的清除入口，并验证键盘与说明",
+        "维持组件现状，仅在页面不启用该组合并记录限制"
+      ],
+      "scope": "design-system",
+      "regressions": [
+        "F07",
+        "F01-F06",
+        "可编辑Input清除行为",
+        "evaluations/cases.md"
+      ],
+      "status": "PROPOSAL",
+      "version": 2,
+      "history": [
+        {
+          "action": "propose",
+          "version": 1,
+          "at": "2026-11-18T09:12:24.932110+00:00",
+          "reason": null,
+          "approval": null
+        },
+        {
+          "action": "revise",
+          "version": 2,
+          "at": "2026-11-18T09:25:26.917401+00:00",
+          "reason": "补充提案适用条件、明确替代与回归范围；仍未批准",
+          "approval": null
+        }
+      ]
+    },
+    {
+      "id": "FORM-FEEDBACK-001",
+      "scenario": "表单错误按常驻提示与实际错误关系分流",
+      "conditions": [
+        "Molar后续表单原型的字段错误展示",
+        "仅在页面已有业务验证确认为错误后应用"
+      ],
+      "evidence": [
+        "当前聊天2026-11-18用户三条明确规则及三张截图",
+        "references/audit/input-state-rules.md",
+        "src/components/field/Field.tsx",
+        "src/components/tooltip/Tooltip.tsx"
+      ],
+      "gap": "旧调用建议默认追加Field.error，不能表达提示关联、空缺值仅描边与Tooltip错误原因",
+      "recommendation": "按input-state-rules.md已批准矩阵执行：相关常驻提示标红，无关提示不改色；无提示空缺值仅描边；无提示内容错误用Tooltip；不新增下方错误行",
+      "rationale": "遵循用户明确指定的错误展示层级，保留常驻提示并避免重复错误行",
+      "alternatives": [],
+      "scope": "form-error-presentation",
+      "regressions": [
+        "E01-E06",
+        "F01-F07历史能力回归",
+        "evaluations/error-presentation.tsx"
+      ],
+      "status": "APPROVED",
+      "version": 2,
+      "history": [
+        {
+          "action": "propose",
+          "version": 1,
+          "at": "2026-11-18T09:47:07.949064+00:00",
+          "reason": null,
+          "approval": null
+        },
+        {
+          "action": "approve",
+          "version": 2,
+          "at": "2026-11-18T09:47:07.976666+00:00",
+          "reason": null,
+          "approval": {
+            "actor": "user",
+            "source": "当前聊天2026-11-18用户“目前解决方案是”消息及三张截图",
+            "quote": "目前解决方案是：\n1. 如果是有固定常驻下方提示的，如图，就这样是对的，要是不符合提示所写的规则那么提示标红和stoke变红也是对的，如果不符合要求但是下方提示跟错误原因无关系，那么只stoke变红。\n2. 如果没有固定常驻下方提示，单纯没填，也没有违背错误的规则就纯标红描边。\n3. 如果没有固定常驻提示，但是填写信息违背规则，填写的是错误的，会添加一个错误字段的情况下，我们不在下面做，直接用tooltip组件。",
+            "scope": "form-error-presentation"
+          }
+        }
+      ],
+      "approval": {
+        "actor": "user",
+        "source": "当前聊天2026-11-18用户“目前解决方案是”消息及三张截图",
+        "quote": "目前解决方案是：\n1. 如果是有固定常驻下方提示的，如图，就这样是对的，要是不符合提示所写的规则那么提示标红和stoke变红也是对的，如果不符合要求但是下方提示跟错误原因无关系，那么只stoke变红。\n2. 如果没有固定常驻下方提示，单纯没填，也没有违背错误的规则就纯标红描边。\n3. 如果没有固定常驻提示，但是填写信息违背规则，填写的是错误的，会添加一个错误字段的情况下，我们不在下面做，直接用tooltip组件。",
+        "scope": "form-error-presentation"
+      }
+    },
+    {
+      "id": "INPUT-ERROR-COLOR-001",
+      "scenario": "输入值与占位文字不随错误染红",
+      "conditions": [
+        "Input错误展示",
+        "沿用FORM-FEEDBACK-001分流规则"
+      ],
+      "evidence": [
+        "当前用户消息：输入文字不染红了。就按照刚才我给你的规则来",
+        "references/audit/input-state-rules.md",
+        "src/components/input/input.css"
+      ],
+      "gap": "原Input错误态将值与placeholder染红",
+      "recommendation": "错误仅红描边，输入值和占位文字保持正常色；常驻提示关联/Tooltip按FORM-FEEDBACK-001",
+      "rationale": "用户明确要求对齐已批准错误展示，避免输入内容被染红",
+      "alternatives": [],
+      "scope": "input-error-presentation",
+      "regressions": [
+        "E01-E07",
+        "F06"
+      ],
+      "status": "APPROVED",
+      "version": 2,
+      "history": [
+        {
+          "action": "propose",
+          "version": 1,
+          "at": "2026-11-18T09:55:45.615896+00:00",
+          "reason": null,
+          "approval": null
+        },
+        {
+          "action": "approve",
+          "version": 2,
+          "at": "2026-11-18T09:55:45.645564+00:00",
+          "reason": null,
+          "approval": {
+            "actor": "user",
+            "source": "当前聊天用户本次明确更正",
+            "quote": "输入文字不染红了。就按照刚才我给你的规则来",
+            "scope": "input-error-presentation"
+          }
+        }
+      ],
+      "approval": {
+        "actor": "user",
+        "source": "当前聊天用户本次明确更正",
+        "quote": "输入文字不染红了。就按照刚才我给你的规则来",
+        "scope": "input-error-presentation"
+      }
+    }
+  ]
+}

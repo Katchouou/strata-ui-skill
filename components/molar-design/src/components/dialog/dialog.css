@@ -1,0 +1,50 @@
+/* ============================================================
+   DIALOG — exact replica (comp page 2125:2019)
+   Card bg #242628, radius 8, shadow y8 blur8.3; dividers #323638.
+   Header: pad 20/20/12/20, title 16/600 #F2F2F2 + optional status icon + close ×
+   Body:   pad 0×20
+   Footer: pad 12/20/20/20, buttons right, gap 12
+   ============================================================ */
+.m-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 400; }
+.m-dialog {
+  display: flex; flex-direction: column;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-radius: 8px; box-shadow: 0 8px 8.3px rgba(16,17,18,0.22);
+  width: 480px; max-width: calc(100vw - 48px);
+}
+.m-dialog__header { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 12px; }
+.m-dialog__status { width: 20px; height: 20px; flex: none; display: inline-flex; }
+.m-dialog__status svg { width: 100%; height: 100%; display: block; }
+.m-dialog__htext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.m-dialog__title { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--molar-system-neutral-foreground-2); }
+.m-dialog__subtitle { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-dialog__close { width: 16px; height: 16px; flex: none; border: none; background: none; cursor: pointer; color: var(--molar-system-neutral-foreground-2); display: inline-flex; padding: 0; }
+.m-dialog__close svg { width: 100%; height: 100%; display: block; }
+/* Divider: DEFAULT HIDDEN. Centered dialogs (Small 560 and Large 480 content panel) show NO dividers.
+   Only special cases add .is-shown — a resized dialog used as a panel opened from a button /
+   dropdown, e.g. the share panel (2991:58405). Color #323638. */
+.m-dialog__divider { height: 1px; background: var(--molar-system-neutral-stroke-2); margin: 0 20px; display: none; }
+.m-dialog__divider.is-shown { display: block; }
+.m-dialog__body { padding: 32px 20px; font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* 32 top/bottom → 84 section */
+.m-dialog__body--panel { padding: 12px 20px; } /* content panel */
+.m-dialog__panel { background: var(--molar-system-neutral-background-3); border-radius: 8px; min-height: 220px; } /* #17191A inner */
+.m-dialog__footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 12px 20px 20px; }
+.m-dialog--small { width: 560px; }
+
+/* ---------- Additions from Figma (not in the reference CSS) ----------
+   Title small (Component 21 · Type=Title small): 12/18 regular #F2F2F2. Used by the 分享此任务 panel
+   (1710:64578), together with showDividers. The ✕ stays 16. */
+.m-dialog__title--small { font-size: 12px; line-height: 18px; font-weight: 400; }
+/* Dialog Large header: pad 20/20/8/20 (Figma 2161:24537; Small keeps 20/20/12/20) */
+.m-dialog:not(.m-dialog--small) > .m-dialog__header { padding-bottom: 8px; }
+
+/* ---------- React additions: overlay behaviour + open/close motion (not in Figma) ---------- */
+.m-overlay { overflow-y: auto; padding: 24px; animation: m-fade-in .15s ease; }
+.m-overlay > .m-dialog { margin: auto; animation: m-dialog-in .15s ease; } /* margin:auto keeps tall dialogs scrollable from the top */
+.m-overlay.is-leaving { animation: m-fade-out .15s ease forwards; }
+.m-overlay.is-leaving > .m-dialog { animation: m-dialog-out .15s ease forwards; }
+.m-dialog:focus { outline: none; }
+@keyframes m-fade-in { from { opacity: 0; } }
+@keyframes m-fade-out { to { opacity: 0; } }
+@keyframes m-dialog-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes m-dialog-out { to { opacity: 0; transform: scale(.96); } }

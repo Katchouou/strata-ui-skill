@@ -1,0 +1,10 @@
+.m-tool-dock { position: relative; box-sizing: border-box; width: 276px; flex: none; min-height: 0; background: var(--molar-system-neutral-background-3); }
+.m-tool-dock__content { height: 100%; overflow: auto; }
+.m-tool-dock__content > .m-sidepanel--tool { width: 100%; min-height: 100%; }
+.m-tool-dock.is-collapsed { width: 36px; border-left: 1px solid rgba(88,88,106,.4); }
+.m-tool-dock__edge { position: absolute; z-index: 1; top: 0; bottom: 0; left: -3px; width: 8px; touch-action: none; user-select: none; cursor: ew-resize; outline: none; }
+.m-tool-dock.is-collapsed .m-tool-dock__edge { left: 0; width: 100%; }
+.m-tool-dock__edge:is(:hover,:focus-visible,:active)::before { content: ''; position: absolute; left: 3px; inset-block: 0; width: 2px; background: var(--system-brand-foreground-focus-select); }
+.m-tool-dock.is-collapsed .m-tool-dock__edge::before { left: -1px; }
+.m-tool-dock__restore { position: absolute; z-index: 2; left: 50%; top: 8px; transform: translateX(-50%); }
+.m-tool-dock__restore img { display: block; }

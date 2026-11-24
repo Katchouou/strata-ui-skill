@@ -1,0 +1,27 @@
+/* ============================================================
+   FORM FIELD (from Form instance: label + input + caption)
+   ============================================================ */
+/* FORM FIELD (comp set 2312:9835) — label + input(.m-input) + optional error/description.
+   Booleans: Require(*) · Extra Info(icon) · Error Message · Description.
+   Layout: Vertical(default, label above) / Horizontal(--h, label left).
+   Type: Regular(label #AAAAAA) / Log in(--login, label #F2F2F2). */
+.m-field { display: flex; flex-direction: column; gap: 8px; }
+.m-field__label {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 14px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); /* #AAAAAA Regular */
+}
+.m-field--login .m-field__label { color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 Log in */
+.m-field__req { color: var(--molar-system-status-error); } /* #D44D64 required * */
+.m-field__info { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* extra info icon */
+.m-field__info svg { width: 100%; height: 100%; display: block; }
+.m-field__caption { font-size: 10px; line-height: 18px; color: var(--molar-system-neutral-foreground-5); } /* description #5C5C63 */
+.m-field__error   { font-size: 10px; line-height: 18px; color: var(--molar-system-status-error); } /* error #D44D64 */
+/* Horizontal layout: label column left, input right */
+.m-field--h { flex-direction: row; align-items: flex-start; gap: 12px; }
+.m-field--h .m-field__label { flex: none; width: 96px; padding-top: 7px; }
+.m-field--h .m-field__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* Log in type: the input inside uses 12px text and an #AAAAAA placeholder.
+   Previously page-level CSS on the Form acceptance page (.m-field__loginput) — same values. */
+.m-field--login .m-input .m-input__value { font-size: 12px; }
+.m-field--login .m-input .m-input__value::placeholder { color: var(--molar-system-neutral-foreground-3); }

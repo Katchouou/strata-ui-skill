@@ -1,0 +1,43 @@
+/* ---------- Toast (2119:21869): h36 · bg #2D3036 · radius8 · pad 8×24 · gap12 ·
+   drop-shadow 0 8 8.3 rgba(16,17,18,.22). Left group gap6 = status icon16 + body text
+   14px/#F2F2F2. Trailing close X 12×12 #AAAAAA. Status icon color varies per variant. */
+.m-toast {
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 36px; padding: 8px 24px; box-sizing: border-box;
+  background: var(--system-neutral-background-button); /* #2D3036 */
+  border-radius: 8px;
+  box-shadow: 0 8px 8.3px rgba(16,17,18,0.22);
+  width: max-content;
+}
+.m-toast__main { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.m-toast__icon { width: 16px; height: 16px; flex: none; display: inline-flex; }
+.m-toast__icon svg { width: 16px; height: 16px; display: block; }
+.m-toast__text {
+  font-size: 14px; line-height: 20px; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  white-space: nowrap;
+}
+.m-toast__close {
+  width: 12px; height: 12px; flex: none; display: inline-flex;
+  border: none; background: transparent; padding: 0; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-toast__close svg { width: 12px; height: 12px; display: block; }
+/* status icon colors */
+.m-toast--success .m-toast__icon { color: #51A2FF; }
+.m-toast--info    .m-toast__icon { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-toast--error   .m-toast__icon { color: var(--molar-system-status-error); }         /* #D44D64 */
+.m-toast--loading .m-toast__icon { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-toast--warning .m-toast__icon { color: #FFA314; }
+
+/* ---------- React additions: <Toaster /> stack (position not specified in Figma) ----------
+   Fixed top-center, 24px from the top, newest at the bottom, 8px apart. */
+.m-toaster {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 500;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+.m-toaster .m-toast { pointer-events: auto; animation: m-toast-in .2s ease; }
+.m-toaster .m-toast.is-leaving { animation: m-toast-out .15s ease forwards; }
+@keyframes m-toast-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes m-toast-out { to { opacity: 0; transform: translateY(-8px); } }

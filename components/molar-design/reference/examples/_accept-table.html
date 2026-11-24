@@ -1,0 +1,1008 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>Table 验收</title><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+/* ==========================================================
+   MOLAR DESIGN SYSTEM — Color Tokens (Dark)
+   Source of truth: Dark.tokens.json (official Figma export)
+   Variable names are the teams own codeSyntax WEB names.
+   DO NOT rename or alter values. Regenerate from the token file.
+   ========================================================== */
+:root {
+  /* ---------- Primitive (atomic palette) ---------- */
+  --primitive-neutral-1: #FFFFFF;
+  --primitive-neutral-2: #F2F2F2;
+  --primitive-neutral-3: #AAAAAA;
+  --primitive-neutral-4: #8894AE;
+  --primitive-neutral-5: #5C5C63;
+  --primitive-neutral-6: #323638;
+  --primitive-neutral-7: #242628;
+  --primitive-neutral-8: #17191A;
+  --primitive-neutral-9: #101112;
+  --primitive-neutral-10: #0B0D0E;
+  --primitive-button-background: #2D3036;
+  --primitive-button-disabled: rgba(45, 48, 54, 0.6);
+  --molar-primitive-alpha-hover: rgba(136, 148, 174, 0.1);
+  --primitive-alpha-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-primitive-brand-primary: #006AFF;
+  --primitive-brand-focus-select: #51A2FF;
+  --primitive-brand-soft: rgba(0, 106, 255, 0.2);
+  --primitive-brand-focus-stroke: rgba(81, 162, 255, 0.5);
+  --primitive-brand-selected-control: rgba(0, 106, 255, 0.8);
+  --molar-primitive-status-error: #D44D64;
+  --primitive-status-warning: #FFA314;
+  --molar-primitive-status-paused: #AE7929;
+  --molar-primitive-status-completed: #1E9F56;
+  --molar-primitive-status-success: #44DAB9;
+  --molar-primitive-tool-image: rgba(81, 162, 255, 0.8);
+  --molar-primitive-tool-text: rgba(212, 159, 85, 0.8);
+  --molar-primitive-tool-audio: rgba(170, 127, 213, 0.8);
+  --molar-primitive-tool-point-cloud: rgba(68, 218, 185, 0.8);
+  --molar-primitive-node-status-original: #646B78;
+  --molar-primitive-node-status-original-subtle: rgba(100, 107, 120, 0.2);
+  --molar-primitive-node-status-annotation: #006AFF;
+  --molar-primitive-node-status-annotation-subtle: rgba(0, 106, 255, 0.2);
+  --molar-primitive-node-status-internal-review: #AA7FD5;
+  --molar-primitive-node-status-internal-review-subtle: rgba(170, 127, 213, 0.2);
+  --molar-primitive-node-status-review: #D49F55;
+  --molar-primitive-node-status-review-subtle: rgba(212, 159, 85, 0.2);
+  --molar-primitive-node-status-qualified: #44DAB9;
+  --molar-primitive-node-status-qualified-subtle: rgba(68, 218, 185, 0.2);
+
+  /* ---------- System (semantic — USE THESE in components) ---------- */
+  --molar-system-neutral-foreground-1: #FFFFFF;
+  --molar-system-neutral-foreground-2: #F2F2F2;
+  --molar-system-neutral-foreground-3: #AAAAAA;
+  --molar-system-neutral-foreground-4: #8894AE;
+  --molar-system-neutral-foreground-5: #5C5C63;
+  --system-neutral-foreground-disabled: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-background-1: #0B0D0E;
+  --molar-system-neutral-background-2: #101112;
+  --molar-system-neutral-background-3: #17191A;
+  --molar-system-neutral-background-4: #242628;
+  --system-neutral-background-button-disabled: rgba(45, 48, 54, 0.6);
+  --system-neutral-background-button: #2D3036;
+  --system-neutral-overlay-hover: rgba(136, 148, 174, 0.1);
+  --system-neutral-overlay-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-stroke-1: #242628;
+  --molar-system-neutral-stroke-2: #323638;
+  --system-neutral-stroke-3: #5C5C63;
+  --system-brand-background-primary: #006AFF;
+  --system-brand-background-soft: rgba(0, 106, 255, 0.2);
+  --system-brand-background-selected-control: rgba(0, 106, 255, 0.8);
+  --system-brand-foreground-focus-select: #51A2FF;
+  --system-brand-foreground-on-brand: #FFFFFF;
+  --system-brand-stroke-focus: rgba(81, 162, 255, 0.5);
+  --molar-system-status-error: #D44D64;
+  --system-status-warning: #FFA314;
+  --molar-system-status-success: #44DAB9;
+  --molar-system-status-task-in-progress: #006AFF;
+  --molar-system-status-task-paused: #AE7929;
+  --molar-system-status-task-completed: #1E9F56;
+  --system-status-task-not-started: #AAAAAA;
+}
+
+/* ============================================================
+   MOLAR DESIGN SYSTEM — Components (Dark)
+   Depends on tokens.css (official color variables). Load it first.
+   Every geometric value (size / padding / gap / radius) is taken
+   1:1 from the Figma "Common Layout" sample frames — do not guess.
+   Class prefix: .m-
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  color: var(--molar-system-neutral-foreground-2);      /* #F2F2F2 */
+  /* Inter first so latin/numerals use it; PingFang SC covers CJK glyphs */
+  font-family: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+::placeholder { color: var(--molar-system-neutral-foreground-5); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--system-neutral-background-button); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* numerals / latin use Inter first */
+.m-num { font-family: "Inter", "PingFang SC", sans-serif; }
+
+/* ============================================================
+   APP LAYOUT — floating card shell (from 任务设置样例)
+   Outer: bg-1, padding 20, column, gap 12
+   ============================================================ */
+.m-app {
+  display: flex; flex-direction: column;
+  gap: 12px; padding: 20px;
+  height: 100vh; overflow: hidden;
+  background: var(--molar-system-neutral-background-1);
+}
+
+/* ---------- Top Nav bar (floating rounded card) ---------- */
+.m-topnav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 12px 20px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+  flex: none;
+}
+.m-topnav__left { display: flex; align-items: center; gap: 16px; }
+.m-topnav__logo { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--molar-system-neutral-foreground-1); font-weight: 500; }
+.m-topnav__logo-mark { width: 24px; height: 24px; border-radius: 6px; background: #fff; flex: none; }
+.m-topnav__divider { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+.m-topnav__right { display: flex; align-items: center; gap: 8px; }
+.m-avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--system-neutral-background-button); flex: none; object-fit: cover; }
+
+/* ---------- Top Tabs (工作台 / 任务中心 / 团队中心) ---------- */
+.m-toptabs { display: flex; align-items: center; gap: 8px; }
+.m-toptab {
+  position: relative; display: inline-flex; align-items: center;
+  height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-toptab:hover { color: var(--molar-system-neutral-foreground-2); }
+.m-toptab.is-active { color: var(--molar-system-neutral-foreground-1); }
+.m-toptab.is-active::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 24px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 4px #006CFF;
+}
+
+/* ============================================================
+   MAIN AREA — sidebar card + content card, gap 12
+   ============================================================ */
+.m-main { display: flex; gap: 12px; flex: 1; min-height: 0; }
+
+/* ---------- Left sidebar (floating card) ---------- */
+.m-sidebar {
+  width: 162px; flex: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12px 12px 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+}
+.m-nav { display: flex; flex-direction: column; gap: 4px; }
+.m-nav__item {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 8px 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none; width: 100%; text-align: left;
+}
+.m-nav__item:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-nav__item.is-active { color: var(--molar-system-neutral-foreground-1); }
+.m-nav__item.is-active::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 24px; border-radius: 2px;
+  /* exact replica: linear gradient + outer glow (DROP_SHADOW #006CFF blur4) */
+  background: linear-gradient(180deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 4px #006CFF;
+}
+.m-nav__icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+
+/* ---------- Main content card ---------- */
+.m-content {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 12px 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* content inner horizontal padding matches sample (content items inset ~12px) */
+.m-content__row { padding: 0 12px; }
+
+/* ---------- Breadcrumb / back bar ---------- */
+.m-pagebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; height: 18px;
+}
+.m-pagebar__left { display: flex; align-items: center; gap: 10px; }
+.m-pagebar__title { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ---------- Switcher (segmented control). Container #101112 r8 pad4 gap4.
+   Smooth slide: a floating indicator slides under the active item. ---------- */
+.m-switcher {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border-radius: 8px;
+}
+/* sliding-indicator variant: .m-switcher--slide with a .m-switcher__ind element */
+.m-switcher--slide { position: relative; }
+.m-switcher--slide .m-switcher__ind {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  border-radius: 8px; background: var(--molar-system-neutral-background-4); /* #242628 select */
+  transition: transform .22s cubic-bezier(.4,0,.2,1), width .22s cubic-bezier(.4,0,.2,1);
+  z-index: 0;
+}
+.m-switcher--slide .m-switcher__item { position: relative; z-index: 1; background: transparent !important; }
+.m-switcher--slide .m-switcher__item.is-active { background: transparent !important; }
+.m-switcher__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 80px; height: 24px; padding: 4px 16px; border-radius: 8px;
+  font-size: 12px; line-height: 18px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-switcher__item:hover, .m-switcher__item.is-hover {
+  background: var(--system-neutral-background-button); /* #2D3036 hover */
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-switcher__item.is-active {
+  background: var(--molar-system-neutral-background-4); /* #242628 select */
+  color: var(--molar-system-neutral-foreground-2);
+}
+
+/* ---------- Content container (centered column, width 720) ---------- */
+.m-container {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  padding: 24px 12px 89px;
+}
+.m-container__col { width: 720px; max-width: 100%; display: flex; flex-direction: column; gap: 32px; }
+
+/* ---------- Setting section (title + cards) ---------- */
+.m-section { display: flex; flex-direction: column; gap: 16px; }
+.m-section__title {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 16px; line-height: 24px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-section__title .m-section__icon { width: 16px; height: 16px; color: currentColor; }
+
+/* ---------- Card (inner, uses the DEEPEST bg for contrast) ---------- */
+.m-card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px 24px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E — deeper than container */
+  border-radius: 8px;
+}
+/* a nested raised block inside a card (e.g. task-status / statistic) */
+.m-subcard {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 8px;
+}
+
+/* ============================================================
+   FORM FIELD (from Form instance: label + input + caption)
+   ============================================================ */
+.m-field { display: flex; flex-direction: column; gap: 8px; }
+.m-field__label {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 14px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-field__req { color: var(--molar-system-status-error); } /* #D44D64 */
+.m-field__caption { font-size: 10px; line-height: 18px; color: var(--molar-system-neutral-foreground-5); }
+.m-field__error   { font-size: 10px; line-height: 18px; color: var(--molar-system-status-error); }
+
+/* ---------- Input — exact replica of component page (2061:4891) ----------
+   Container holds optional [icon before] + <input value> + optional [icon after].
+   Boolean parts: add/remove .m-input__icon elements (= Figma "Icon before/after").
+   Type:  default = Outline (#101112 + border #242628) · --fill (#242628, no border)
+   Size:  default = Large h32 · --sm h24
+   State: rest / :hover (border #51A2FF@.5) / :focus=typing/active (border #006AFF@.8)
+          / .is-error (border #D44D64) / disabled
+---------------------------------------------------------------- */
+.m-input {
+  display: flex; align-items: center; gap: 6px; /* inner icon↔text gap = 6 (Figma) */
+  width: 100%; min-width: 80px; max-width: 800px; /* component constraints */
+  height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 Outline */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 rest */
+  border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font-size: 14px; line-height: 20px;
+  transition: border-color .12s ease;
+  cursor: text;
+}
+/* Outline state borders: hover #51A2FF@.5 · active/typing(focus) #006AFF@.8 · error #D44D64 */
+.m-input:hover, .m-input.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-input:focus-within, .m-input.is-focus, .m-input.is-active { border-color: var(--system-brand-background-selected-control); }
+.m-input.is-error { border-color: var(--molar-system-status-error); }
+.m-input.is-disabled { opacity: .4; cursor: not-allowed; } /* whole-component 0.4 */
+.m-input.is-disabled .m-input__value { pointer-events: none; }
+
+/* Fill type: NO border in any state. Base bg #242628.
+   Hover/Active/Typing overlay a highlight layer rgba(136,148,174,0.1) ON TOP of #242628
+   (Figma stacks two fills). Rest/RestValue/Disable/Error = plain #242628.
+   Text color also shifts: placeholder #AAAAAA · value/Typing #F2F2F2 · Error #D44D64. */
+.m-input--fill { background: var(--molar-system-neutral-background-4); border-color: transparent; }
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active,
+.m-input--fill.is-error { border-color: transparent; } /* Fill never shows a border */
+/* highlight overlay on hover/active/typing: #242628 base + 10% cool-grey on top */
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active {
+  background:
+    linear-gradient(var(--system-neutral-overlay-hover), var(--system-neutral-overlay-hover)),
+    var(--molar-system-neutral-background-4);
+}
+.m-input--fill .m-input__value::placeholder { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA (not #5C5C63) */
+/* Fill Error: text AND placeholder turn red #D44D64 */
+.m-input--fill.is-error .m-input__value { color: var(--molar-system-status-error); }
+.m-input--fill.is-error .m-input__value::placeholder { color: var(--molar-system-status-error); }
+/* Outline Error likewise reddens both (value + placeholder) when you want the errored content shown red */
+.m-input.is-error .m-input__value::placeholder { color: var(--molar-system-status-error); }
+
+/* Small size h24, font 12/18 (Large is 14/20) */
+.m-input--sm { height: 24px; font-size: 12px; line-height: 18px; }
+
+/* value / placeholder: placeholder #5C5C63, typed value #F2F2F2 */
+.m-input__value { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--molar-system-neutral-foreground-2); font: inherit; }
+.m-input__value::placeholder { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+.m-input.is-error .m-input__value { color: var(--molar-system-status-error); }
+/* leading icon #AAAAAA (constant); trailing/expand icon #5C5C63, turns #F2F2F2 in Active */
+.m-input__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA lead */
+.m-input__icon--after { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 trailing (rest/hover/error/disable) */
+.m-input.is-active .m-input__icon--after, .m-input:focus-within .m-input__icon--after { color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 active */
+.m-input__icon svg { width: 100%; height: 100%; display: block; }
+.m-input__icon--clickable { cursor: pointer; }
+.m-input__icon--clickable:hover { color: var(--molar-system-neutral-foreground-2); }
+/* Clear button (Typing state): circular chip rgba(100,107,120,.2) + ✕ #AAAAAA.
+   Functional — clicking it clears the input's typed content.
+   Typically shown only while the field has content/focus. */
+.m-input__clear { width: 14px; height: 14px; flex: none; display: inline-flex; cursor: pointer; border: none; background: none; padding: 0; }
+.m-input__clear svg { width: 100%; height: 100%; display: block; }
+.m-input__clear:hover { opacity: .85; }
+
+/* textarea variant */
+.m-textarea {
+  display: block; width: 100%; min-height: 72px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2);
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font: 400 14px/20px inherit; font-family: inherit; resize: vertical;
+}
+.m-textarea::placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-textarea:hover { border-color: var(--system-brand-stroke-focus); }
+.m-textarea:focus { outline: none; border-color: var(--system-brand-background-selected-control); }
+
+/* ============================================================
+   BUTTON — exact replica of component page (node 2002:2669), 44 variants
+   Base: radius 8, font 12/400, padding 6×12, gap 4, text #F2F2F2, minW80
+   Signature: most styles carry an inner-shadow highlight
+     inset 0 -2px 13.4px rgba(14,56,88,.17)  (Outline is the exception)
+   Type:   Text (default) · Icon only (--icon, square)
+   Style:  Primary · Secondary · Subtle Grey(--subtle) · Transparency(--ghost) · Outline · Icon fill(--iconfill)
+   State:  Rest / :hover|.is-hover / :active|.is-pressed / :disabled|.is-disabled
+   Size:   Large h32(default) · Medium h28(--md) · MediumMedium h16(--mm, icon) · Small h24(--sm)
+   Boolean: Icon (leading icon) · Chevron (--chevron, trailing ⌄)
+   ============================================================ */
+.m-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; /* icon↔label gap = 8 (Figma inner frame) */
+  min-width: 80px; height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  border: 1px solid transparent; white-space: nowrap;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  background: transparent;
+  box-shadow: inset 0 -2px 13.4px -2px rgba(14,56,88,0.17); /* signature highlight */
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.m-btn__icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__icon svg { width: 100%; height: 100%; display: block; }
+.m-btn__chevron { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__chevron svg { width: 100%; height: 100%; display: block; }
+.m-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--system-brand-stroke-focus); }
+
+/* sizes */
+.m-btn--md { height: 28px; }
+.m-btn--sm { height: 24px; }
+
+/* Primary: rest/pressed #006AFF · hover rgba(0,106,255,.8) */
+.m-btn--primary { background: var(--system-brand-background-primary); }
+.m-btn--primary:hover, .m-btn--primary.is-hover { background: var(--system-brand-background-selected-control); }
+.m-btn--primary:active, .m-btn--primary.is-pressed { background: var(--system-brand-background-primary); }
+
+/* Secondary: rest/pressed #2D3036 · hover #242628 */
+.m-btn--secondary { background: var(--system-neutral-background-button); }
+.m-btn--secondary:hover, .m-btn--secondary.is-hover { background: var(--molar-system-neutral-background-4); }
+.m-btn--secondary:active, .m-btn--secondary.is-pressed { background: var(--system-neutral-background-button); }
+
+/* Outline: bg #17191A border #323638 · hover border #5C5C63 · pressed bg #101112 (NO inner shadow) */
+.m-btn--outline { background: var(--molar-system-neutral-background-3); border-color: var(--molar-system-neutral-stroke-2); box-shadow: none; }
+.m-btn--outline:hover, .m-btn--outline.is-hover { border-color: var(--system-neutral-stroke-3); }
+.m-btn--outline:active, .m-btn--outline.is-pressed { background: var(--molar-system-neutral-background-2); border-color: var(--molar-system-neutral-stroke-2); }
+
+/* Transparency (ghost): rest text #8894AE · hover/pressed text #F2F2F2, transparent bg */
+.m-btn--ghost { background: transparent; color: var(--molar-system-neutral-foreground-4); }
+.m-btn--ghost:hover, .m-btn--ghost.is-hover { color: var(--molar-system-neutral-foreground-2); }
+.m-btn--ghost:active, .m-btn--ghost.is-pressed { color: var(--molar-system-neutral-foreground-2); }
+
+/* Subtle Grey (icon btn): icon #AAAAAA · rest transparent · hover rgba(136,148,174,.1) · pressed rgba(100,107,120,.2) */
+.m-btn--subtle { background: transparent; color: var(--molar-system-neutral-foreground-3); } /* icon #AAAAAA */
+.m-btn--subtle:hover, .m-btn--subtle.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-btn--subtle:active, .m-btn--subtle.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+
+/* Icon fill: filled grey chip rgba(100,107,120,.2), icon #AAAAAA */
+.m-btn--iconfill { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-3); } /* icon #AAAAAA */
+.m-btn--iconfill:hover, .m-btn--iconfill.is-hover { color: var(--molar-system-neutral-foreground-2); }
+
+/* icon-only square (width follows height per size) */
+.m-btn--icon { min-width: 0; width: 32px; padding: 0; }
+.m-btn--icon.m-btn--md { width: 28px; }
+.m-btn--icon.m-btn--sm { width: 24px; }
+.m-btn--icon.m-btn--mm { width: 16px; height: 16px; }
+
+/* Disable = whole component opacity 0.4 (not a color swap) — matches Figma */
+.m-btn:disabled, .m-btn.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+/* icon-only subtle button used in top nav / toolbars (24×24) */
+.m-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 8px; border: none;
+  background: transparent; color: var(--molar-system-neutral-foreground-3);
+}
+.m-iconbtn:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-iconbtn svg { width: 16px; height: 16px; }
+
+/* ============================================================
+   FIXED BAR (bottom action row)
+   ============================================================ */
+.m-fixedbar {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 8px 12px; flex: none;
+}
+
+/* ============================================================
+   TABLE — exact replica (comp page 2808:39568)
+   Header row (Table-title): h40, bg #242628, pad 10×12
+   Body cell (Table-cell):   h40, bg #101112, pad 10×12
+   ============================================================ */
+.m-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.m-table thead th, .m-table tbody td { box-sizing: border-box; height: 40px; } /* both rows exactly 40 */
+.m-table thead th {
+  padding: 0 12px; text-align: left; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-3);           /* #AAAAAA header label */
+  background: var(--molar-system-neutral-background-4);       /* #242628 */
+  border-right: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 — column divider only */
+  white-space: nowrap; vertical-align: middle;
+}
+.m-table thead th:last-child { border-right: none; } /* no outer edge line */
+.m-table tbody td {
+  padding: 0 12px; vertical-align: middle;
+  color: var(--molar-system-neutral-foreground-2);           /* #F2F2F2 */
+  background: var(--molar-system-neutral-background-2);       /* #101112 */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1); /* row separator */
+}
+.m-table tbody tr:hover td, .m-table tbody tr.is-hover td { background: var(--system-neutral-overlay-hover); } /* subtle rgba(136,148,174,.1) */
+.m-table tbody tr.is-selected td { background: rgba(81,162,255,0.08); }
+.m-table th.m-th--sortable { cursor: pointer; }
+/* header inner: label on the left, filter/sort icons pushed to the cell's right edge */
+.m-table .m-th__inner { display: flex; align-items: center; gap: 4px; width: 100%; }
+.m-table .m-th__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-table .m-cell-num { text-align: right; font-family: "Inter","PingFang SC",sans-serif; }
+.m-table .m-cell-actions { text-align: right; white-space: nowrap; }
+/* header filter / sort icon buttons — rest #8894AE, hover #F2F2F2, active(applied) primary */
+.m-th-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA rest */
+  background: transparent; border: none; padding: 0;
+}
+.m-th-icon svg { width: 16px; height: 16px; display: block; }
+/* NO hover effect on sort/filter (per spec). Applied sort/filter = #51A2FF only. */
+.m-th-icon.is-active, .m-th-icon.is-asc, .m-th-icon.is-desc { color: var(--system-brand-foreground-focus-select); } /* #51A2FF applied */
+
+/* ============================================================
+   LABEL / STATUS — exact replica (comp page Label, 16 variants)
+   Node Status: dot + text (status-task-* colors)
+   Tool Type:   soft bg (8% alpha) + text (80% alpha), radius 8
+   ============================================================ */
+.m-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+}
+/* Node Status: text stays #F2F2F2, only the dot carries the status color */
+.m-label__dot { width: 6px; height: 6px; border-radius: 2px; background: var(--molar-system-neutral-foreground-4); flex: none; } /* 6×6 rounded square r2 */
+.m-label--in-progress .m-label__dot { background: var(--molar-system-status-task-in-progress); } /* #006AFF */
+.m-label--paused      .m-label__dot { background: var(--molar-system-status-task-paused); }      /* #AE7929 */
+.m-label--completed   .m-label__dot { background: var(--molar-system-status-task-completed); }   /* #1E9F56 */
+.m-label--not-started .m-label__dot { background: var(--system-status-task-not-started); }       /* #AAAAAA */
+.m-label--active      .m-label__dot { background: var(--molar-system-status-task-in-progress); }
+.m-label--ended       .m-label__dot { background: var(--molar-system-neutral-foreground-5); }
+.m-label--success     .m-label__dot { background: var(--molar-system-status-success); }          /* #44DAB9 */
+.m-label--error       .m-label__dot { background: var(--molar-system-status-error); }            /* #D44D64 */
+
+/* Current Node label: colored square icon (16x16) + white text */
+.m-label__nodeicon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* real 14×14 */
+.m-label__nodeicon svg { width: 100%; height: 100%; display: block; }
+.m-label--annotation .m-label__nodeicon { color: var(--molar-primitive-brand-primary); }   /* #006AFF */
+.m-label--internal   .m-label__nodeicon { color: var(--molar-primitive-tool-audio); }       /* purple */
+.m-label--review     .m-label__nodeicon { color: var(--molar-primitive-tool-text); }        /* orange */
+.m-label--acceptance .m-label__nodeicon { color: var(--molar-primitive-tool-point-cloud); } /* teal */
+.m-label--passed     .m-label__nodeicon { color: var(--molar-system-status-success); }
+
+/* Tool Type pill (soft 8% bg + 80% colored text + icon) */
+.m-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 24px; padding: 4px 8px; border-radius: 8px;
+  font-size: 12px; line-height: 16px;
+}
+.m-pill__icon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* icon 14 (Figma) */
+.m-pill__icon svg { width: 100%; height: 100%; display: block; }
+.m-pill--image      { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+.m-pill--text       { background: rgba(212,159,85,0.08);  color: var(--molar-primitive-tool-text); }
+.m-pill--audio      { background: rgba(170,127,213,0.08); color: var(--molar-primitive-tool-audio); }
+.m-pill--pointcloud { background: rgba(68,218,185,0.08);  color: var(--molar-primitive-tool-point-cloud); }
+/* Text Content label (blue soft) */
+.m-pill--textlabel  { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+
+/* ============================================================
+   PAGINATION — exact replica (comp page pagination, full bar)
+   Container: #0B0D0E, radius8, pad4, gap8, h32
+   Page item: 28x28, radius8, font14, text #8894AE
+   Current page: bg #17191A, text #F2F2F2
+   Full bar also has: "跳至" + 页数 select + "页" + "N条/页" select
+   ============================================================ */
+.m-pagination {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  font-size: 14px; color: var(--molar-system-neutral-foreground-5);
+}
+.m-pagination__pages { display: inline-flex; align-items: center; gap: 4px; }
+.m-pagination__item {
+  min-width: 28px; height: 28px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4);   /* #8894AE */
+  background: transparent; border: none; cursor: pointer;
+}
+.m-pagination__item:hover, .m-pagination__item.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-pagination__item.is-active { background: var(--molar-system-neutral-background-3); color: var(--molar-system-neutral-foreground-2); } /* #17191A */
+.m-pagination__item:disabled { opacity: .4; cursor: not-allowed; }
+.m-pagination__item svg { width: 16px; height: 16px; }
+.m-pagination__jump { display: inline-flex; align-items: center; gap: 8px; }
+/* compact select used inside pagination (跳至/每页) */
+.m-pagination__select {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-1); border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-5); cursor: pointer;
+}
+.m-pagination__select svg { width: 14px; height: 14px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ============================================================
+   SEARCH — search input (icon before)
+   ============================================================ */
+.m-search { max-width: 240px; }
+
+/* ---------- Divider ---------- */
+.m-divider { height: 1px; background: var(--molar-system-neutral-stroke-1); border: none; margin: 0; }
+.m-divider--v { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+
+/* ============================================================
+   NODE CARD — exact replica (comp page Node Card)
+   Editable: 160x78, bg #101112, radius 12, pad 12x8, gap 8
+   Compact (start/end): 84x42, radius 16, pad 12x18
+   ============================================================ */
+.m-node {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 160px; padding: 12px 8px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1);
+  border-radius: 12px;
+}
+.m-node--compact {
+  width: auto; min-width: 84px; height: 42px; flex-direction: row;
+  align-items: center; justify-content: center;
+  padding: 12px 18px; border-radius: 16px; gap: 10px;
+}
+.m-node__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-node__title { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--molar-system-neutral-foreground-2); min-width: 0; }
+.m-node__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-node__foot {
+  display: flex; align-items: center; gap: 4px;
+  height: 26px; padding: 4px 8px 4px 0; border-radius: 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  font-size: 12px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-node__del {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none; border: none; border-radius: 6px; padding: 4px;
+  background: transparent; cursor: pointer; color: var(--molar-system-neutral-foreground-4);
+}
+.m-node__del:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+
+/* Node status icon chip (20x20, radius 6, soft bg by status) */
+.m-node-icon {
+  width: 20px; height: 20px; flex: none; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px;
+}
+.m-node-icon svg { width: 12px; height: 12px; }
+.m-node-icon--annotation   { background: rgba(0,106,255,0.2);  color: var(--molar-primitive-brand-primary); }      /* #006AFF */
+.m-node-icon--acceptance   { background: rgba(68,218,185,0.2); color: var(--molar-primitive-tool-point-cloud); }   /* qualified */
+.m-node-icon--review       { background: rgba(212,159,85,0.2); color: var(--molar-primitive-tool-text); }
+.m-node-icon--internal     { background: rgba(170,127,213,0.2);color: var(--molar-primitive-tool-audio); }
+
+/* Node status text label (dot + text) reuses .m-label */
+
+/* ============================================================
+   SELECT + DROPDOWN MENU — (comp page Dropdown Items)
+   Trigger = input-like h32. Menu item h32, radius8, pad 8×12,
+   rest text #AAAAAA, hover bg rgba(136,148,174,.1) + text #F2F2F2,
+   selected = primary.
+   ============================================================ */
+.m-select {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 80px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1);
+  border-radius: 8px; cursor: pointer; font-size: 12px;
+  color: var(--molar-system-neutral-foreground-2);
+  transition: border-color .12s ease;
+}
+.m-select:hover, .m-select.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-select.is-open, .m-select.is-focus { border-color: var(--system-brand-background-selected-control); }
+.m-select__placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-select__caret { width: 16px; height: 16px; flex: none; color: var(--molar-system-neutral-foreground-4); transition: transform .12s; }
+.m-select__caret svg { width: 100%; height: 100%; display: block; }
+.m-select.is-open .m-select__caret { transform: rotate(180deg); }
+
+/* ---- Menu container: radius8, pad4, item gap2, shadow y4 blur8.3 rgba(85,90,102,.08).
+   WIDTH ADAPTS to the trigger width (don't hardcode wide) — EXCEPT Regular which is
+   content-sized. Panel bg #242628 (Outline/Fill); simple menu bg #101112. ---- */
+.m-menu {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  box-shadow: 0 4px 8.3px rgba(85,90,102,0.08);
+  min-width: 180px;
+}
+/* ---- Menu item: h32, radius8, pad 8×12, font12, inner gap10 ----
+   rest text #AAAAAA → hover bg rgba(136,148,174,.1) + text #F2F2F2 ---- */
+.m-menu__item {
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 8px 12px;
+  border-radius: 8px; font-size: 12px; line-height: 18px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-menu__item:hover, .m-menu__item.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item:active, .m-menu__item.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item.is-disabled { color: var(--molar-system-neutral-foreground-5); cursor: not-allowed; }
+.m-menu__item .m-menu__grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-menu__item .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__item .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+/* Single-select: check mark on the right when selected */
+.m-menu__check { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-2); opacity: 0; }
+.m-menu__check svg { width: 100%; height: 100%; display: block; }
+.m-menu__item.is-selected .m-menu__check { opacity: 1; }
+/* Second level (L2) items indent */
+.m-menu__item--l2 { padding-left: 32px; }
+/* Multi-select: leading checkbox (reuse .m-checkbox box) */
+.m-menu__item .m-checkbox__box { margin: 0; }
+
+/* Header (group title): h24, pad 2×12, text #8894AE. Clickable → collapse its group.
+   Trailing caret rotates -90° when collapsed; grouped items get .is-hidden. */
+.m-menu__header {
+  display: flex; align-items: center; gap: 10px; height: 24px; padding: 2px 12px;
+  font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; user-select: none;
+}
+.m-menu__header .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__header .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+.m-menu__hcaret { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); transition: transform .15s; }
+.m-menu__hcaret svg { width: 100%; height: 100%; display: block; }
+.m-menu__header.is-collapsed .m-menu__hcaret { transform: rotate(-90deg); }
+.m-menu__item.is-hidden, .m-menu__divider.is-hidden { display: none; }
+
+/* Divider line #242628, with 8×12 breathing room (h via margin) */
+.m-menu__divider { height: 1px; margin: 4px 12px; background: var(--molar-system-neutral-stroke-1); }
+
+/* Button-type item (inline new-item): h28, text/icon #51A2FF → hover #006AFF → pressed 50% */
+.m-menu__btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 6px 12px;
+  border: none; background: transparent; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-brand-foreground-focus-select, #51A2FF);
+}
+.m-menu__btn .m-menu__icon { width: 16px; height: 16px; color: currentColor; }
+.m-menu__btn:hover { color: var(--system-brand-background-primary); } /* #006AFF */
+.m-menu__btn:active { color: rgba(81,162,255,0.5); }
+
+/* ============================================================
+   CHECKBOX — exact replica (comp page Checkbox, 20 variants)
+   Style:  Standard (square r4) · Circular (radio, round)
+   Status: Unchecked · Checked · Indeterminate (half)
+   Box 16px (inner 14). Unchecked border #5C5C63.
+   Checked/Indeterminate fill rgba(0,106,255,.8). Check mark #F2F2F2.
+   ============================================================ */
+.m-checkbox { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); user-select: none; } /* text #AAAAAA, gap 6 */
+.m-checkbox input { position: absolute; opacity: 0; width: 0; height: 0; }
+.m-checkbox__box {
+  position: relative; width: 14px; height: 14px; flex: none; border-radius: 4px;
+  border: 1px solid var(--molar-system-neutral-foreground-5); /* #5C5C63 unchecked, 1px */
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .12s, border-color .12s;
+}
+/* The mark (check) is a pure-CSS element, ALWAYS present, hidden until checked.
+   Uses the real check SVG as a mask so it's the true shape, tinted white. */
+.m-checkbox__box::after {
+  content: ""; position: absolute; width: 8px; height: 6px; opacity: 0;
+  background: #FFFFFF;
+  -webkit-mask: var(--m-check) center/contain no-repeat;
+          mask: var(--m-check) center/contain no-repeat;
+}
+:root {
+  --m-check: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 2.9L2.21429 4.5L6.5 0.5' stroke='black' stroke-width='1' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --m-minus: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 1L6.5 1' stroke='black' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+/* unchecked pressed → border #51A2FF */
+.m-checkbox:active .m-checkbox__box, .m-checkbox.is-pressed .m-checkbox__box { border-color: var(--system-brand-foreground-focus-select); }
+/* checked: fill rgba(0,106,255,.8), reveal check */
+.m-checkbox input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox input:checked + .m-checkbox__box::after { opacity: 1; }
+/* Standard checked hover → fill #006AFF (non-circular only) */
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio):hover input:checked + .m-checkbox__box,
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio).is-hover input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-primary); border-color: var(--system-brand-background-primary);
+}
+/* indeterminate: filled + minus mark (add .m-checkbox--indeterminate) */
+.m-checkbox--indeterminate .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--indeterminate .m-checkbox__box::after {
+  opacity: 1; width: 8px; height: 2px;
+  -webkit-mask: var(--m-minus) center/contain no-repeat; mask: var(--m-minus) center/contain no-repeat;
+}
+/* Circular (= radio): round box; checked = transparent fill + ring + center dot (no check mark) */
+.m-checkbox--circular .m-checkbox__box, .m-radio .m-checkbox__box { border-radius: 999px; }
+.m-checkbox--circular input:checked + .m-checkbox__box, .m-radio input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--circular input:checked + .m-checkbox__box::after, .m-radio input:checked + .m-checkbox__box::after {
+  opacity: 1; width: 6px; height: 6px; border-radius: 999px;
+  background: var(--system-brand-foreground-focus-select); /* #51A2FF dot */
+  -webkit-mask: none; mask: none; /* dot, not a check */
+}
+/* Circular checked hover: ring → #51A2FF, no fill */
+.m-checkbox--circular:hover input:checked + .m-checkbox__box, .m-checkbox--circular.is-hover input:checked + .m-checkbox__box,
+.m-radio:hover input:checked + .m-checkbox__box, .m-radio.is-hover input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-foreground-focus-select);
+}
+.m-checkbox.is-disabled { opacity: .4; cursor: not-allowed; } /* whole 0.4 */
+
+/* ============================================================
+   TOGGLE / SWITCH — exact replica (comp set 2148:2291)
+   Track 28×16 r999, pad2, thumb 12×12 #F2F2F2.
+   Off track #5C5C63 · On track #006AFF · thumb moves 12px · Disable opacity .5
+   ============================================================ */
+.m-toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.m-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.m-toggle__track {
+  width: 28px; height: 16px; border-radius: 999px; position: relative;
+  background: var(--molar-system-neutral-foreground-5); transition: background .18s; /* #5C5C63 off */
+}
+.m-toggle__thumb {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+  border-radius: 999px; background: var(--molar-system-neutral-foreground-2); transition: transform .18s; /* #F2F2F2 */
+}
+.m-toggle input:checked + .m-toggle__track { background: var(--system-brand-background-primary); } /* #006AFF on */
+.m-toggle input:checked + .m-toggle__track .m-toggle__thumb { transform: translateX(12px); }
+.m-toggle.is-disabled { opacity: .5; cursor: not-allowed; }
+
+/* Labeled toggle: label + switch, gap 8 (Label before / after) */
+.m-toggle-field { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--molar-system-neutral-foreground-2); }
+/* Bordered toggle: label+switch wrapped in a #242628 r8 chip (84×32, pad 6×12) — used beside a title */
+.m-toggle-box {
+  display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+  font-size: 12px; color: var(--molar-system-neutral-foreground-2);
+}
+
+/* ============================================================
+   CANVAS (node workflow) — zoom toolbar
+   ============================================================ */
+.m-canvas { position: relative; flex: 1; min-height: 0; overflow: auto; }
+.m-canvas__zoom {
+  position: absolute; left: 16px; bottom: 16px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-2);
+}
+.m-node-group { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.m-node-link { width: 1px; height: 60px; background: var(--molar-system-neutral-stroke-2); }
+
+/* ============================================================
+   WORKSPACE — full-screen tool/editor layout (工具内样例)
+   Not the floating-card shell: edge-to-edge, bg #17191A.
+   Header 40px (#0B0D0E), then toolbar + canvas + panel row.
+   ============================================================ */
+.m-workspace { display: flex; flex-direction: column; height: 100vh; background: var(--molar-system-neutral-background-3); }
+.m-wsheader {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 40px; padding: 8px 20px; flex: none;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+.m-wsheader__left, .m-wsheader__right { display: flex; align-items: center; gap: 16px; }
+.m-wsbody { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.m-wstoolbar {
+  width: 36px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 0 8px; background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+.m-wscanvas { flex: 1; min-width: 0; background: var(--molar-system-neutral-background-3); position: relative; }
+.m-wspanel { width: 320px; flex: none; background: var(--molar-system-neutral-background-1); overflow-y: auto; padding: 16px; }
+
+/* a labelled row with a toggle/control on the right (settings rows) */
+.m-setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.m-setrow__label { font-size: 12px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ============================================================
+   Generic helpers
+   ============================================================ */
+.m-row { display: flex; align-items: center; gap: 8px; }
+.m-col { display: flex; flex-direction: column; gap: 8px; }
+.m-between { justify-content: space-between; }
+.m-grow { flex: 1; min-width: 0; }
+.m-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Responsive: below 1024 collapse sidebar, fluid content ---------- */
+@media (max-width: 1024px) {
+  .m-sidebar { display: none; }
+  .m-container__col { width: 100%; }
+  .m-container { padding: 16px 12px 48px; }
+}
+
+.wrap{padding:40px;}h1{font-size:18px;font-weight:600;margin:0 0 4px;}
+.sub{font-size:12px;color:var(--molar-system-neutral-foreground-4);margin:0 0 24px;max-width:1040px;}
+h2{font-size:14px;font-weight:500;color:var(--molar-system-neutral-foreground-3);margin:28px 0 14px;border-top:1px solid var(--molar-system-neutral-stroke-1);padding-top:18px;}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.cell{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+.cl{font-size:11px;color:var(--molar-system-neutral-foreground-4);margin-bottom:8px;}
+.ti{width:16px;height:16px;display:inline-flex;}
+.ti svg{width:100%;height:100%;display:block;}
+.lblgrid{display:flex;flex-direction:column;gap:20px;}
+.m-table-wrap{border-radius:8px;overflow:hidden;}
+.m-label__nodeicon svg,.m-pill__icon svg,.m-ic svg,.m-th-icon svg{width:100%;height:100%;display:block;}
+.m-ic{width:16px;height:16px;display:inline-flex;}
+.m-th-icon{cursor:pointer;}</style></head><body><div class="wrap"><h1>Table + Table Label · 验收（2808:39568 / 2850:48564 / 2151:31860 · 样例 2795:38901）</h1><p class="sub">表头&单元格均 h40 · 表头#242628/边框#323638/文字#AAAAAA · 单元格#101112 · Label 图标14/圆点6(方r2)/pill图标14 · Table Icon 可点击</p><h2>Table Icon 状态（可点击）</h2><div class="row" style="gap:28px;"><div class="cell"><span class="cl">Sort Rest</span><span class="ti" style="color:var(--molar-system-neutral-foreground-3)"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></span></div><div class="cell"><span class="cl">Sort 升序</span><span class="ti" style="color:var(--system-brand-foreground-focus-select)"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.6462 5.85329L13.6464 5.85355C13.7402 5.94732 13.8674 6 14 6C14.1326 6 14.2598 5.94732 14.3536 5.85355C14.4473 5.75979 14.5 5.63261 14.5 5.5C14.5 5.36739 14.4473 5.24021 14.3536 5.14645L11.8536 2.64645C11.7598 2.55268 11.6326 2.5 11.5 2.5C11.3674 2.5 11.2402 2.55268 11.1464 2.64645L8.64663 5.14626L8.64645 5.14645C8.55268 5.24021 8.5 5.36739 8.5 5.5C8.5 5.63261 8.55268 5.75979 8.64645 5.85355C8.74021 5.94732 8.86739 6 9 6C9.13261 6 9.25979 5.94732 9.35355 5.85355L9.35374 5.85337L11.5 3.70711L13.6462 5.85329Z" fill="currentColor"/>
+<path d="M12 9V3C12 2.72386 11.7761 2.5 11.5 2.5C11.2239 2.5 11 2.72386 11 3V9C11 9.27614 11.2239 9.5 11.5 9.5C11.7761 9.5 12 9.27614 12 9Z" fill="currentColor"/>
+<path d="M3 8.5H7.5C7.77614 8.5 8 8.27614 8 8C8 7.72386 7.77614 7.5 7.5 7.5H3C2.72386 7.5 2.5 7.72386 2.5 8C2.5 8.27614 2.72386 8.5 3 8.5Z" fill="currentColor"/>
+<path d="M3 4.5H6.5C6.77614 4.5 7 4.27614 7 4C7 3.72386 6.77614 3.5 6.5 3.5H3C2.72386 3.5 2.5 3.72386 2.5 4C2.5 4.27614 2.72386 4.5 3 4.5Z" fill="currentColor"/>
+<path d="M3 12.5H11.5C11.7761 12.5 12 12.2761 12 12C12 11.7239 11.7761 11.5 11.5 11.5H3C2.72386 11.5 2.5 11.7239 2.5 12C2.5 12.2761 2.72386 12.5 3 12.5Z" fill="currentColor"/>
+</svg></span></div><div class="cell"><span class="cl">Sort 降序</span><span class="ti" style="color:var(--system-brand-foreground-focus-select)"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.3534 10.8537L14.3536 10.8536C14.4473 10.7598 14.5 10.6326 14.5 10.5C14.5 10.3674 14.4473 10.2402 14.3536 10.1464C14.2598 10.0527 14.1326 10 14 10C13.8674 10 13.7402 10.0527 13.6464 10.1464L13.6463 10.1466L11.5 12.2929L9.35361 10.1465C9.25979 10.0527 9.13261 10 9 10C8.86739 10 8.74021 10.0527 8.64645 10.1464C8.55268 10.2402 8.5 10.3674 8.5 10.5C8.5 10.6326 8.55268 10.7598 8.64645 10.8536L11.1464 13.3536C11.2402 13.4473 11.3674 13.5 11.5 13.5C11.6326 13.5 11.7598 13.4473 11.8536 13.3536L14.3534 10.8537Z" fill="currentColor"/>
+<path d="M11 7V13C11 13.2761 11.2239 13.5 11.5 13.5C11.7761 13.5 12 13.2761 12 13V7C12 6.72386 11.7761 6.5 11.5 6.5C11.2239 6.5 11 6.72386 11 7Z" fill="currentColor"/>
+<path d="M3 8.5H7.5C7.77614 8.5 8 8.27614 8 8C8 7.72386 7.77614 7.5 7.5 7.5H3C2.72386 7.5 2.5 7.72386 2.5 8C2.5 8.27614 2.72386 8.5 3 8.5Z" fill="currentColor"/>
+<path d="M3 4.5H11.5C11.7761 4.5 12 4.27614 12 4C12 3.72386 11.7761 3.5 11.5 3.5H3C2.72386 3.5 2.5 3.72386 2.5 4C2.5 4.27614 2.72386 4.5 3 4.5Z" fill="currentColor"/>
+<path d="M3 12.5H6.5C6.77614 12.5 7 12.2761 7 12C7 11.7239 6.77614 11.5 6.5 11.5H3C2.72386 11.5 2.5 11.7239 2.5 12C2.5 12.2761 2.72386 12.5 3 12.5Z" fill="currentColor"/>
+</svg></span></div><div class="cell"><span class="cl">Filter Rest</span><span class="ti" style="color:var(--molar-system-neutral-foreground-3)"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></span></div><div class="cell"><span class="cl">Filter Press</span><span class="ti" style="color:var(--system-brand-foreground-focus-select)"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></span></div></div><h2>Table Label · 四种类型</h2><div class="lblgrid"><div><div class="cl">Node Status 节点状态</div><div class="row"><span class="m-label m-label--active"><span class="m-label__dot"></span>进行中</span><span class="m-label m-label--not-started"><span class="m-label__dot"></span>未开始</span><span class="m-label m-label--completed"><span class="m-label__dot"></span>已完成</span><span class="m-label m-label--paused"><span class="m-label__dot"></span>已暂停</span><span class="m-label m-label--ended"><span class="m-label__dot"></span>已结束</span></div></div><div><div class="cl">Current Node 当前节点</div><div class="row"><span class="m-label m-label--annotation"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#006AFF" fill-opacity="0.2"/>
+<path d="M6.79003 9.15641L6.79004 9.15641L9.37859 6.56786C9.02628 6.42123 8.60901 6.18037 8.21438 5.78574C7.81968 5.39104 7.57881 4.9737 7.43219 4.62137L4.84359 7.20996L4.84358 7.20998C4.64158 7.41197 4.54058 7.51298 4.45371 7.62434C4.35125 7.75571 4.2634 7.89786 4.19172 8.04826C4.13096 8.17576 4.08579 8.31127 3.99545 8.58229L3.51906 10.0115C3.4746 10.1448 3.50931 10.2919 3.60872 10.3913C3.70813 10.4907 3.85517 10.5254 3.98854 10.4809L5.41771 10.0046C5.68873 9.91421 5.82424 9.86904 5.95174 9.80828C6.10214 9.7366 6.24429 9.64875 6.37566 9.54629C6.48702 9.45942 6.58804 9.35841 6.79003 9.15641Z" fill="#006AFF"/>
+<path d="M10.0969 5.84957C10.6344 5.31207 10.6344 4.44062 10.0969 3.90312C9.55938 3.36563 8.68793 3.36563 8.15043 3.90312L7.83997 4.21359L7.8532 4.25262C7.967 4.58062 8.18171 5.0106 8.58561 5.41451C8.98952 5.81841 9.41949 6.03312 9.74749 6.14692L9.78635 6.16009L10.0969 5.84957Z" fill="#006AFF"/>
+</svg></span>标注</span><span class="m-label m-label--internal"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#AA7FD5" fill-opacity="0.2"/>
+<path d="M4.26015 3.91005C3.8501 4.3201 3.8501 4.98007 3.8501 6.3V7.7C3.8501 9.01993 3.8501 9.6799 4.26015 10.0899C4.6702 10.5 5.33016 10.5 6.6501 10.5H7.3501C8.67003 10.5 9.33 10.5 9.74005 10.0899C10.1501 9.6799 10.1501 9.01993 10.1501 7.7V6.3C10.1501 4.98007 10.1501 4.3201 9.74005 3.91005C9.33 3.5 8.67003 3.5 7.3501 3.5H6.6501C5.33016 3.5 4.6702 3.5 4.26015 3.91005ZM5.6001 6.0375C5.45512 6.0375 5.3376 6.15503 5.3376 6.3C5.3376 6.44497 5.45512 6.5625 5.6001 6.5625H8.4001C8.54507 6.5625 8.6626 6.44497 8.6626 6.3C8.6626 6.15503 8.54507 6.0375 8.4001 6.0375H5.6001ZM5.6001 7.4375C5.45512 7.4375 5.3376 7.55503 5.3376 7.7C5.3376 7.84497 5.45512 7.9625 5.6001 7.9625H7.3501C7.49507 7.9625 7.6126 7.84497 7.6126 7.7C7.6126 7.55503 7.49507 7.4375 7.3501 7.4375H5.6001Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AA7FD5"/>
+</svg></span>标注内审</span><span class="m-label m-label--review"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#D49F55" fill-opacity="0.2"/>
+<path d="M6.1251 3.5C5.83515 3.5 5.6001 3.73505 5.6001 4.025V4.375C5.6001 4.66495 5.83515 4.9 6.1251 4.9H7.8751C8.16505 4.9 8.4001 4.66495 8.4001 4.375V4.025C8.4001 3.73505 8.16505 3.5 7.8751 3.5H6.1251Z" fill="#D49F55"/>
+<path d="M5.0751 4.21282C4.63483 4.23752 4.35689 4.30767 4.15764 4.50693C3.8501 4.81447 3.8501 5.30944 3.8501 6.29939V8.39939C3.8501 9.38934 3.8501 9.88432 4.15764 10.1919C4.46517 10.4994 4.96015 10.4994 5.9501 10.4994H8.0501C9.04005 10.4994 9.53502 10.4994 9.84256 10.1919C10.1501 9.88432 10.1501 9.38934 10.1501 8.39939V6.29939C10.1501 5.30944 10.1501 4.81447 9.84256 4.50693C9.6433 4.30767 9.36536 4.23752 8.9251 4.21282V4.375C8.9251 4.9549 8.455 5.425 7.8751 5.425H6.1251C5.5452 5.425 5.0751 4.9549 5.0751 4.375V4.21282ZM5.2501 7.6125C5.10512 7.6125 4.9876 7.73003 4.9876 7.875C4.9876 8.01997 5.10512 8.1375 5.2501 8.1375H8.0501C8.19507 8.1375 8.3126 8.01997 8.3126 7.875C8.3126 7.73003 8.19507 7.6125 8.0501 7.6125H5.2501ZM5.2501 8.8375C5.10512 8.8375 4.9876 8.95503 4.9876 9.1C4.9876 9.24497 5.10512 9.3625 5.2501 9.3625H7.1751C7.32007 9.3625 7.4376 9.24497 7.4376 9.1C7.4376 8.95503 7.32007 8.8375 7.1751 8.8375H5.2501Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D49F55"/>
+</svg></span>审核</span><span class="m-label m-label--acceptance"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#44DAB9" fill-opacity="0.2"/>
+<path d="M6.1251 3.5C5.83515 3.5 5.6001 3.73505 5.6001 4.025V4.375C5.6001 4.66495 5.83515 4.9 6.1251 4.9H7.8751C8.16505 4.9 8.4001 4.66495 8.4001 4.375V4.025C8.4001 3.73505 8.16505 3.5 7.8751 3.5H6.1251Z" fill="#44DAB9"/>
+<path d="M5.0751 4.21282C4.63483 4.23752 4.35689 4.30767 4.15764 4.50693C3.8501 4.81447 3.8501 5.30944 3.8501 6.29939V8.39939C3.8501 9.38934 3.8501 9.88432 4.15764 10.1919C4.46517 10.4994 4.96015 10.4994 5.9501 10.4994H8.0501C9.04005 10.4994 9.53502 10.4994 9.84256 10.1919C10.1501 9.88432 10.1501 9.38934 10.1501 8.39939V6.29939C10.1501 5.30944 10.1501 4.81447 9.84256 4.50693C9.6433 4.30767 9.36536 4.23752 8.9251 4.21282V4.375C8.9251 4.9549 8.455 5.425 7.8751 5.425H6.1251C5.5452 5.425 5.0751 4.9549 5.0751 4.375V4.21282ZM8.22921 7.1919C8.33519 7.09298 8.34092 6.92688 8.242 6.82089C8.14308 6.71491 7.97697 6.70918 7.87099 6.8081L6.5501 8.04093L6.12921 7.6481C6.02322 7.54918 5.85712 7.55491 5.7582 7.66089C5.65928 7.76688 5.66501 7.93298 5.77099 8.0319L6.37099 8.5919C6.47184 8.68603 6.62835 8.68603 6.72921 8.5919L8.22921 7.1919Z" fill-rule="evenodd" clip-rule="evenodd" fill="#44DAB9"/>
+</svg></span>验收</span></div></div><div><div class="cl">Tool Type / Text 工具类型</div><div class="row"><span class="m-pill m-pill--image"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.02102 2.02096C1.16675 2.87523 1.16675 4.25016 1.16675 7.00002C1.16675 9.74988 1.16675 11.1248 2.02102 11.9791C2.87529 12.8334 4.25022 12.8334 7.00008 12.8334C9.74994 12.8334 11.1249 12.8334 11.9791 11.9791C12.8334 11.1248 12.8334 9.74988 12.8334 7.00002C12.8334 4.25016 12.8334 2.87523 11.9791 2.02096C11.1249 1.16669 9.74994 1.16669 7.00008 1.16669C4.25022 1.16669 2.87529 1.16669 2.02102 2.02096ZM9.33342 5.83335C9.97775 5.83335 10.5001 5.31102 10.5001 4.66669C10.5001 4.02236 9.97775 3.50002 9.33342 3.50002C8.68908 3.50002 8.16675 4.02236 8.16675 4.66669C8.16675 5.31102 8.68908 5.83335 9.33342 5.83335ZM3.68728 7.64388C4.05134 7.30574 4.62003 7.32472 4.96073 7.68638L6.5051 9.32573C6.97145 9.82077 7.73487 9.88746 8.28 9.48079C8.63766 9.21397 9.13567 9.24429 9.45831 9.55253L10.7812 10.8164C10.9559 10.9833 11.2328 10.9769 11.3998 10.8022C11.5667 10.6275 11.5603 10.3506 11.3856 10.1837L10.0627 8.91985C9.43133 8.31663 8.45673 8.25729 7.75679 8.77945C7.56797 8.92031 7.30353 8.89721 7.14199 8.72574L5.59763 7.08639C4.92721 6.37474 3.80818 6.33739 3.09181 7.00276L2.61901 7.4419C2.44197 7.60633 2.43175 7.88315 2.59619 8.06019C2.76063 8.23723 3.03745 8.24745 3.21449 8.08302L3.68728 7.64388Z" fill-rule="evenodd" clip-rule="evenodd" fill="#51A2FF" fill-opacity="0.8"/>
+</svg></span>图像</span><span class="m-pill m-pill--text"><span class="m-pill__icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.2 18H12.8C10.5373 18 9.40589 18 8.70294 17.2971C8 16.5941 8 15.4627 8 13.2V10.8C8 8.53726 8 7.40589 8.70294 6.70294C9.40589 6 10.5432 6 12.8179 6C13.1815 6 13.4728 6 13.718 6.01C13.7099 6.05796 13.7057 6.10688 13.7055 6.15634L13.7 7.85698C13.6999 8.51524 13.6999 9.09698 13.7629 9.5659C13.8313 10.0742 13.9882 10.5824 14.4029 10.9971C14.8177 11.4119 15.3259 11.5688 15.8342 11.6371C16.3031 11.7002 16.8848 11.7001 17.5431 11.7001L17.6 11.7001H19.9744C20 12.0206 20 12.4141 20 12.9377V13.2C20 15.4627 20 16.5941 19.2971 17.2971C18.5941 18 17.4627 18 15.2 18Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+<path d="M18.411 9.36999L16.0358 7.23225C15.359 6.62321 15.0207 6.31869 14.6055 6.15938L14.6 7.80006C14.6 9.21428 14.6 9.92138 15.0393 10.3607C15.4787 10.8001 16.1858 10.8001 17.6 10.8001H19.7481C19.5305 10.3775 19.141 10.027 18.411 9.36999Z" fill="currentColor" />
+<path d="M24.768 8.224H29.736C29.412 7.588 29.016 6.988 28.536 6.424L29.4 6.112C29.856 6.688 30.264 7.396 30.648 8.224H35.232V9.088H33.36C32.772 10.984 31.884 12.58 30.708 13.852C31.98 14.932 33.576 15.82 35.496 16.528L35.028 17.248C33.036 16.504 31.404 15.58 30.108 14.464C28.74 15.724 27.036 16.648 24.996 17.236L24.54 16.48C26.556 15.94 28.212 15.088 29.508 13.912C28.116 12.544 27.156 10.936 26.616 9.088H24.768V8.224ZM27.468 9.088C27.984 10.708 28.86 12.112 30.108 13.312C31.176 12.148 31.956 10.744 32.46 9.088H27.468ZM36.864 8.404H41.556V6.232H42.444V8.404H47.124V9.232H43.212C44.016 11.14 45.456 12.844 47.52 14.344L46.932 15.088C44.82 13.36 43.356 11.404 42.54 9.232H42.444V13.912H45.012V14.74H42.444V17.2H41.556V14.74H39.084V13.912H41.556V9.232H41.472C40.584 11.668 39.072 13.672 36.936 15.244L36.444 14.44C38.46 13.096 39.9 11.356 40.788 9.232H36.864V8.404Z" fill="currentColor" />
+</svg></span>文本</span><span class="m-pill m-pill--audio"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.00008 1.16669C3.77842 1.16669 1.16675 3.77836 1.16675 7.00002C1.16675 10.2217 3.77842 12.8334 7.00008 12.8334C10.2217 12.8334 12.8334 10.2217 12.8334 7.00002C12.8334 3.77836 10.2217 1.16669 7.00008 1.16669ZM7.43758 4.08335C7.43758 3.84173 7.24171 3.64585 7.00008 3.64585C6.75846 3.64585 6.56258 3.84173 6.56258 4.08335V9.91669C6.56258 10.1583 6.75846 10.3542 7.00008 10.3542C7.24171 10.3542 7.43758 10.1583 7.43758 9.91669V4.08335ZM4.52092 5.25002C4.52092 5.0084 4.32504 4.81252 4.08342 4.81252C3.84179 4.81252 3.64591 5.0084 3.64591 5.25002V8.75002C3.64591 8.99165 3.84179 9.18752 4.08342 9.18752C4.32504 9.18752 4.52092 8.99165 4.52092 8.75002V5.25002ZM10.3542 5.83335C10.3542 5.59173 10.1584 5.39585 9.91675 5.39585C9.67512 5.39585 9.47925 5.59173 9.47925 5.83335V8.16669C9.47925 8.40831 9.67512 8.60419 9.91675 8.60419C10.1584 8.60419 10.3542 8.40831 10.3542 8.16669V5.83335Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AA7FD5" fill-opacity="0.8"/>
+</svg></span>音频</span><span class="m-pill m-pill--pointcloud"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.2537 2.58507L9.08708 1.97283C8.06296 1.4354 7.55091 1.16669 7.00008 1.16669C6.44926 1.16669 5.9372 1.4354 4.91309 1.97283L3.74642 2.58507C2.71173 3.12805 2.10352 3.44723 1.72657 3.87412L7.00008 6.51088L12.2736 3.87412C11.8966 3.44723 11.2884 3.12805 10.2537 2.58507Z" fill="#44DAB9" fill-opacity="0.8"/>
+<path d="M12.6866 4.64589L7.43758 7.27041V12.7774C7.85637 12.6731 8.33286 12.423 9.08708 12.0272L10.2537 11.415C11.5089 10.7563 12.1365 10.427 12.4849 9.83517C12.8334 9.24338 12.8334 8.50696 12.8334 7.03414V6.9659C12.8334 5.86185 12.8334 5.17161 12.6866 4.64589Z" fill="#44DAB9" fill-opacity="0.8"/>
+<path d="M6.56258 12.7774V7.27041L1.31354 4.64589C1.16675 5.17161 1.16675 5.86185 1.16675 6.9659V7.03414C1.16675 8.50696 1.16675 9.24338 1.51523 9.83517C1.86371 10.427 2.49128 10.7563 3.74642 11.415L4.91309 12.0272C5.6673 12.423 6.1438 12.6731 6.56258 12.7774Z" fill="#44DAB9" fill-opacity="0.8"/>
+</svg></span>点云3D</span><span class="m-pill m-pill--textlabel">帕梅拉</span></div></div></div><h2>应用示例 — 完整表格（点排序/筛选图标交互；行悬停变色）</h2><div class="m-table-wrap"><table class="m-table"><thead><tr><th><span class="m-th__inner"><span class="m-th__label">条目名称</span><button class="m-th-icon js-filter" data-on="0"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></button><button class="m-th-icon js-sort" data-sort="none"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></button></span></th><th><span class="m-th__inner"><span class="m-th__label">数据类型</span><button class="m-th-icon js-filter" data-on="0"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></button><button class="m-th-icon js-sort" data-sort="none"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></button></span></th><th><span class="m-th__inner"><span class="m-th__label">当前节点</span><button class="m-th-icon js-filter" data-on="0"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></button><button class="m-th-icon js-sort" data-sort="none"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></button></span></th><th><span class="m-th__inner"><span class="m-th__label">状态</span><button class="m-th-icon js-filter" data-on="0"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_2850_48647" fill="white">
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</mask>
+<path d="M2.63109 2.5C2.33385 2.50009 2.08491 2.66254 2.08491 2.66254C1.83598 2.82499 1.7162 3.09703 1.7162 3.09703C1.59642 3.36908 1.64468 3.66238 1.64468 3.66238C1.69295 3.95569 1.89359 4.175 1.89359 4.175L5.99871 8.69251L5.99927 8.69282C5.99999 8.69268 6.00003 8.68893 6.00003 8.68893L6 13.5688C6.00281 13.8483 6.14532 14.0829 6.14532 14.0829C6.28783 14.3175 6.53013 14.4464 6.53013 14.4464C6.77243 14.5754 7.04661 14.5626 7.04661 14.5626C7.3208 14.5498 7.55003 14.3988 7.55003 14.3988L9.55205 13.0662C9.761 12.9307 9.88166 12.7061 9.88166 12.7061C10.0023 12.4816 9.99998 12.2267 9.99998 12.2267L10 8.69386L14.1075 4.17376C14.3071 3.95568 14.3553 3.66238 14.3553 3.66238C14.4036 3.36908 14.2838 3.09703 14.2838 3.09703C14.164 2.82499 13.9151 2.66254 13.9151 2.66254C13.6662 2.50009 13.3689 2.5 13.3689 2.5H2.63109ZM6.73879 8.01999L2.63141 3.5L13.3686 3.5L13.3675 3.50124L9.26589 8.01491C8.99622 8.30356 9 8.69375 9 8.69375L9.00002 12.2325L8.99901 12.2331L8.99795 12.2338L7 13.5637L6.99998 8.69857C7.00378 8.30356 6.73879 8.01999 6.73879 8.01999Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_2850_48647)"/>
+</svg></button><button class="m-th-icon js-sort" data-sort="none"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></button></span></th><th class="m-cell-num"><span class="m-th__inner"><span class="m-th__label">处理条数</span><button class="m-th-icon js-sort" data-sort="none"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/>
+<path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/>
+<path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/>
+<path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/>
+</svg></button></span></th><th class="m-cell-actions">操作</th></tr></thead><tbody><tr><td>IMG-20240931-A.jpg</td><td><span class="m-pill m-pill--image"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.02102 2.02096C1.16675 2.87523 1.16675 4.25016 1.16675 7.00002C1.16675 9.74988 1.16675 11.1248 2.02102 11.9791C2.87529 12.8334 4.25022 12.8334 7.00008 12.8334C9.74994 12.8334 11.1249 12.8334 11.9791 11.9791C12.8334 11.1248 12.8334 9.74988 12.8334 7.00002C12.8334 4.25016 12.8334 2.87523 11.9791 2.02096C11.1249 1.16669 9.74994 1.16669 7.00008 1.16669C4.25022 1.16669 2.87529 1.16669 2.02102 2.02096ZM9.33342 5.83335C9.97775 5.83335 10.5001 5.31102 10.5001 4.66669C10.5001 4.02236 9.97775 3.50002 9.33342 3.50002C8.68908 3.50002 8.16675 4.02236 8.16675 4.66669C8.16675 5.31102 8.68908 5.83335 9.33342 5.83335ZM3.68728 7.64388C4.05134 7.30574 4.62003 7.32472 4.96073 7.68638L6.5051 9.32573C6.97145 9.82077 7.73487 9.88746 8.28 9.48079C8.63766 9.21397 9.13567 9.24429 9.45831 9.55253L10.7812 10.8164C10.9559 10.9833 11.2328 10.9769 11.3998 10.8022C11.5667 10.6275 11.5603 10.3506 11.3856 10.1837L10.0627 8.91985C9.43133 8.31663 8.45673 8.25729 7.75679 8.77945C7.56797 8.92031 7.30353 8.89721 7.14199 8.72574L5.59763 7.08639C4.92721 6.37474 3.80818 6.33739 3.09181 7.00276L2.61901 7.4419C2.44197 7.60633 2.43175 7.88315 2.59619 8.06019C2.76063 8.23723 3.03745 8.24745 3.21449 8.08302L3.68728 7.64388Z" fill-rule="evenodd" clip-rule="evenodd" fill="#51A2FF" fill-opacity="0.8"/>
+</svg></span>图像</span></td><td><span class="m-label m-label--annotation"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#006AFF" fill-opacity="0.2"/>
+<path d="M6.79003 9.15641L6.79004 9.15641L9.37859 6.56786C9.02628 6.42123 8.60901 6.18037 8.21438 5.78574C7.81968 5.39104 7.57881 4.9737 7.43219 4.62137L4.84359 7.20996L4.84358 7.20998C4.64158 7.41197 4.54058 7.51298 4.45371 7.62434C4.35125 7.75571 4.2634 7.89786 4.19172 8.04826C4.13096 8.17576 4.08579 8.31127 3.99545 8.58229L3.51906 10.0115C3.4746 10.1448 3.50931 10.2919 3.60872 10.3913C3.70813 10.4907 3.85517 10.5254 3.98854 10.4809L5.41771 10.0046C5.68873 9.91421 5.82424 9.86904 5.95174 9.80828C6.10214 9.7366 6.24429 9.64875 6.37566 9.54629C6.48702 9.45942 6.58804 9.35841 6.79003 9.15641Z" fill="#006AFF"/>
+<path d="M10.0969 5.84957C10.6344 5.31207 10.6344 4.44062 10.0969 3.90312C9.55938 3.36563 8.68793 3.36563 8.15043 3.90312L7.83997 4.21359L7.8532 4.25262C7.967 4.58062 8.18171 5.0106 8.58561 5.41451C8.98952 5.81841 9.41949 6.03312 9.74749 6.14692L9.78635 6.16009L10.0969 5.84957Z" fill="#006AFF"/>
+</svg></span>标注</span></td><td><span class="m-label m-label--active"><span class="m-label__dot"></span>进行中</span></td><td class="m-cell-num">1,284</td><td class="m-cell-actions"><button class="m-iconbtn"><span class="m-ic"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/></svg></span></button></td></tr><tr><td>语音转写质检</td><td><span class="m-pill m-pill--audio"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.00008 1.16669C3.77842 1.16669 1.16675 3.77836 1.16675 7.00002C1.16675 10.2217 3.77842 12.8334 7.00008 12.8334C10.2217 12.8334 12.8334 10.2217 12.8334 7.00002C12.8334 3.77836 10.2217 1.16669 7.00008 1.16669ZM7.43758 4.08335C7.43758 3.84173 7.24171 3.64585 7.00008 3.64585C6.75846 3.64585 6.56258 3.84173 6.56258 4.08335V9.91669C6.56258 10.1583 6.75846 10.3542 7.00008 10.3542C7.24171 10.3542 7.43758 10.1583 7.43758 9.91669V4.08335ZM4.52092 5.25002C4.52092 5.0084 4.32504 4.81252 4.08342 4.81252C3.84179 4.81252 3.64591 5.0084 3.64591 5.25002V8.75002C3.64591 8.99165 3.84179 9.18752 4.08342 9.18752C4.32504 9.18752 4.52092 8.99165 4.52092 8.75002V5.25002ZM10.3542 5.83335C10.3542 5.59173 10.1584 5.39585 9.91675 5.39585C9.67512 5.39585 9.47925 5.59173 9.47925 5.83335V8.16669C9.47925 8.40831 9.67512 8.60419 9.91675 8.60419C10.1584 8.60419 10.3542 8.40831 10.3542 8.16669V5.83335Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AA7FD5" fill-opacity="0.8"/>
+</svg></span>音频</span></td><td><span class="m-label m-label--review"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#D49F55" fill-opacity="0.2"/>
+<path d="M6.1251 3.5C5.83515 3.5 5.6001 3.73505 5.6001 4.025V4.375C5.6001 4.66495 5.83515 4.9 6.1251 4.9H7.8751C8.16505 4.9 8.4001 4.66495 8.4001 4.375V4.025C8.4001 3.73505 8.16505 3.5 7.8751 3.5H6.1251Z" fill="#D49F55"/>
+<path d="M5.0751 4.21282C4.63483 4.23752 4.35689 4.30767 4.15764 4.50693C3.8501 4.81447 3.8501 5.30944 3.8501 6.29939V8.39939C3.8501 9.38934 3.8501 9.88432 4.15764 10.1919C4.46517 10.4994 4.96015 10.4994 5.9501 10.4994H8.0501C9.04005 10.4994 9.53502 10.4994 9.84256 10.1919C10.1501 9.88432 10.1501 9.38934 10.1501 8.39939V6.29939C10.1501 5.30944 10.1501 4.81447 9.84256 4.50693C9.6433 4.30767 9.36536 4.23752 8.9251 4.21282V4.375C8.9251 4.9549 8.455 5.425 7.8751 5.425H6.1251C5.5452 5.425 5.0751 4.9549 5.0751 4.375V4.21282ZM5.2501 7.6125C5.10512 7.6125 4.9876 7.73003 4.9876 7.875C4.9876 8.01997 5.10512 8.1375 5.2501 8.1375H8.0501C8.19507 8.1375 8.3126 8.01997 8.3126 7.875C8.3126 7.73003 8.19507 7.6125 8.0501 7.6125H5.2501ZM5.2501 8.8375C5.10512 8.8375 4.9876 8.95503 4.9876 9.1C4.9876 9.24497 5.10512 9.3625 5.2501 9.3625H7.1751C7.32007 9.3625 7.4376 9.24497 7.4376 9.1C7.4376 8.95503 7.32007 8.8375 7.1751 8.8375H5.2501Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D49F55"/>
+</svg></span>审核</span></td><td><span class="m-label m-label--completed"><span class="m-label__dot"></span>已完成</span></td><td class="m-cell-num">356</td><td class="m-cell-actions"><button class="m-iconbtn"><span class="m-ic"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/></svg></span></button></td></tr><tr><td>三维点云分割</td><td><span class="m-pill m-pill--pointcloud"><span class="m-pill__icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.2537 2.58507L9.08708 1.97283C8.06296 1.4354 7.55091 1.16669 7.00008 1.16669C6.44926 1.16669 5.9372 1.4354 4.91309 1.97283L3.74642 2.58507C2.71173 3.12805 2.10352 3.44723 1.72657 3.87412L7.00008 6.51088L12.2736 3.87412C11.8966 3.44723 11.2884 3.12805 10.2537 2.58507Z" fill="#44DAB9" fill-opacity="0.8"/>
+<path d="M12.6866 4.64589L7.43758 7.27041V12.7774C7.85637 12.6731 8.33286 12.423 9.08708 12.0272L10.2537 11.415C11.5089 10.7563 12.1365 10.427 12.4849 9.83517C12.8334 9.24338 12.8334 8.50696 12.8334 7.03414V6.9659C12.8334 5.86185 12.8334 5.17161 12.6866 4.64589Z" fill="#44DAB9" fill-opacity="0.8"/>
+<path d="M6.56258 12.7774V7.27041L1.31354 4.64589C1.16675 5.17161 1.16675 5.86185 1.16675 6.9659V7.03414C1.16675 8.50696 1.16675 9.24338 1.51523 9.83517C1.86371 10.427 2.49128 10.7563 3.74642 11.415L4.91309 12.0272C5.6673 12.423 6.1438 12.6731 6.56258 12.7774Z" fill="#44DAB9" fill-opacity="0.8"/>
+</svg></span>点云3D</span></td><td><span class="m-label m-label--acceptance"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#44DAB9" fill-opacity="0.2"/>
+<path d="M6.1251 3.5C5.83515 3.5 5.6001 3.73505 5.6001 4.025V4.375C5.6001 4.66495 5.83515 4.9 6.1251 4.9H7.8751C8.16505 4.9 8.4001 4.66495 8.4001 4.375V4.025C8.4001 3.73505 8.16505 3.5 7.8751 3.5H6.1251Z" fill="#44DAB9"/>
+<path d="M5.0751 4.21282C4.63483 4.23752 4.35689 4.30767 4.15764 4.50693C3.8501 4.81447 3.8501 5.30944 3.8501 6.29939V8.39939C3.8501 9.38934 3.8501 9.88432 4.15764 10.1919C4.46517 10.4994 4.96015 10.4994 5.9501 10.4994H8.0501C9.04005 10.4994 9.53502 10.4994 9.84256 10.1919C10.1501 9.88432 10.1501 9.38934 10.1501 8.39939V6.29939C10.1501 5.30944 10.1501 4.81447 9.84256 4.50693C9.6433 4.30767 9.36536 4.23752 8.9251 4.21282V4.375C8.9251 4.9549 8.455 5.425 7.8751 5.425H6.1251C5.5452 5.425 5.0751 4.9549 5.0751 4.375V4.21282ZM8.22921 7.1919C8.33519 7.09298 8.34092 6.92688 8.242 6.82089C8.14308 6.71491 7.97697 6.70918 7.87099 6.8081L6.5501 8.04093L6.12921 7.6481C6.02322 7.54918 5.85712 7.55491 5.7582 7.66089C5.65928 7.76688 5.66501 7.93298 5.77099 8.0319L6.37099 8.5919C6.47184 8.68603 6.62835 8.68603 6.72921 8.5919L8.22921 7.1919Z" fill-rule="evenodd" clip-rule="evenodd" fill="#44DAB9"/>
+</svg></span>验收</span></td><td><span class="m-label m-label--paused"><span class="m-label__dot"></span>已暂停</span></td><td class="m-cell-num">42,018</td><td class="m-cell-actions"><button class="m-iconbtn"><span class="m-ic"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/></svg></span></button></td></tr><tr><td>文本情感标注</td><td><span class="m-pill m-pill--text"><span class="m-pill__icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15.2 18H12.8C10.5373 18 9.40589 18 8.70294 17.2971C8 16.5941 8 15.4627 8 13.2V10.8C8 8.53726 8 7.40589 8.70294 6.70294C9.40589 6 10.5432 6 12.8179 6C13.1815 6 13.4728 6 13.718 6.01C13.7099 6.05796 13.7057 6.10688 13.7055 6.15634L13.7 7.85698C13.6999 8.51524 13.6999 9.09698 13.7629 9.5659C13.8313 10.0742 13.9882 10.5824 14.4029 10.9971C14.8177 11.4119 15.3259 11.5688 15.8342 11.6371C16.3031 11.7002 16.8848 11.7001 17.5431 11.7001L17.6 11.7001H19.9744C20 12.0206 20 12.4141 20 12.9377V13.2C20 15.4627 20 16.5941 19.2971 17.2971C18.5941 18 17.4627 18 15.2 18Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" />
+<path d="M18.411 9.36999L16.0358 7.23225C15.359 6.62321 15.0207 6.31869 14.6055 6.15938L14.6 7.80006C14.6 9.21428 14.6 9.92138 15.0393 10.3607C15.4787 10.8001 16.1858 10.8001 17.6 10.8001H19.7481C19.5305 10.3775 19.141 10.027 18.411 9.36999Z" fill="currentColor" />
+<path d="M24.768 8.224H29.736C29.412 7.588 29.016 6.988 28.536 6.424L29.4 6.112C29.856 6.688 30.264 7.396 30.648 8.224H35.232V9.088H33.36C32.772 10.984 31.884 12.58 30.708 13.852C31.98 14.932 33.576 15.82 35.496 16.528L35.028 17.248C33.036 16.504 31.404 15.58 30.108 14.464C28.74 15.724 27.036 16.648 24.996 17.236L24.54 16.48C26.556 15.94 28.212 15.088 29.508 13.912C28.116 12.544 27.156 10.936 26.616 9.088H24.768V8.224ZM27.468 9.088C27.984 10.708 28.86 12.112 30.108 13.312C31.176 12.148 31.956 10.744 32.46 9.088H27.468ZM36.864 8.404H41.556V6.232H42.444V8.404H47.124V9.232H43.212C44.016 11.14 45.456 12.844 47.52 14.344L46.932 15.088C44.82 13.36 43.356 11.404 42.54 9.232H42.444V13.912H45.012V14.74H42.444V17.2H41.556V14.74H39.084V13.912H41.556V9.232H41.472C40.584 11.668 39.072 13.672 36.936 15.244L36.444 14.44C38.46 13.096 39.9 11.356 40.788 9.232H36.864V8.404Z" fill="currentColor" />
+</svg></span>文本</span></td><td><span class="m-label m-label--internal"><span class="m-label__nodeicon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="14" height="14" rx="4.2" fill="#AA7FD5" fill-opacity="0.2"/>
+<path d="M4.26015 3.91005C3.8501 4.3201 3.8501 4.98007 3.8501 6.3V7.7C3.8501 9.01993 3.8501 9.6799 4.26015 10.0899C4.6702 10.5 5.33016 10.5 6.6501 10.5H7.3501C8.67003 10.5 9.33 10.5 9.74005 10.0899C10.1501 9.6799 10.1501 9.01993 10.1501 7.7V6.3C10.1501 4.98007 10.1501 4.3201 9.74005 3.91005C9.33 3.5 8.67003 3.5 7.3501 3.5H6.6501C5.33016 3.5 4.6702 3.5 4.26015 3.91005ZM5.6001 6.0375C5.45512 6.0375 5.3376 6.15503 5.3376 6.3C5.3376 6.44497 5.45512 6.5625 5.6001 6.5625H8.4001C8.54507 6.5625 8.6626 6.44497 8.6626 6.3C8.6626 6.15503 8.54507 6.0375 8.4001 6.0375H5.6001ZM5.6001 7.4375C5.45512 7.4375 5.3376 7.55503 5.3376 7.7C5.3376 7.84497 5.45512 7.9625 5.6001 7.9625H7.3501C7.49507 7.9625 7.6126 7.84497 7.6126 7.7C7.6126 7.55503 7.49507 7.4375 7.3501 7.4375H5.6001Z" fill-rule="evenodd" clip-rule="evenodd" fill="#AA7FD5"/>
+</svg></span>标注内审</span></td><td><span class="m-label m-label--not-started"><span class="m-label__dot"></span>未开始</span></td><td class="m-cell-num">0</td><td class="m-cell-actions"><button class="m-iconbtn"><span class="m-ic"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/></svg></span></button></td></tr></tbody></table></div></div><script>
+var A='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.6462 5.85329L13.6464 5.85355C13.7402 5.94732 13.8674 6 14 6C14.1326 6 14.2598 5.94732 14.3536 5.85355C14.4473 5.75979 14.5 5.63261 14.5 5.5C14.5 5.36739 14.4473 5.24021 14.3536 5.14645L11.8536 2.64645C11.7598 2.55268 11.6326 2.5 11.5 2.5C11.3674 2.5 11.2402 2.55268 11.1464 2.64645L8.64663 5.14626L8.64645 5.14645C8.55268 5.24021 8.5 5.36739 8.5 5.5C8.5 5.63261 8.55268 5.75979 8.64645 5.85355C8.74021 5.94732 8.86739 6 9 6C9.13261 6 9.25979 5.94732 9.35355 5.85355L9.35374 5.85337L11.5 3.70711L13.6462 5.85329Z" fill="currentColor"/><path d="M12 9V3C12 2.72386 11.7761 2.5 11.5 2.5C11.2239 2.5 11 2.72386 11 3V9C11 9.27614 11.2239 9.5 11.5 9.5C11.7761 9.5 12 9.27614 12 9Z" fill="currentColor"/><path d="M3 8.5H7.5C7.77614 8.5 8 8.27614 8 8C8 7.72386 7.77614 7.5 7.5 7.5H3C2.72386 7.5 2.5 7.72386 2.5 8C2.5 8.27614 2.72386 8.5 3 8.5Z" fill="currentColor"/><path d="M3 4.5H6.5C6.77614 4.5 7 4.27614 7 4C7 3.72386 6.77614 3.5 6.5 3.5H3C2.72386 3.5 2.5 3.72386 2.5 4C2.5 4.27614 2.72386 4.5 3 4.5Z" fill="currentColor"/><path d="M3 12.5H11.5C11.7761 12.5 12 12.2761 12 12C12 11.7239 11.7761 11.5 11.5 11.5H3C2.72386 11.5 2.5 11.7239 2.5 12C2.5 12.2761 2.72386 12.5 3 12.5Z" fill="currentColor"/></svg>',D='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.3534 10.8537L14.3536 10.8536C14.4473 10.7598 14.5 10.6326 14.5 10.5C14.5 10.3674 14.4473 10.2402 14.3536 10.1464C14.2598 10.0527 14.1326 10 14 10C13.8674 10 13.7402 10.0527 13.6464 10.1464L13.6463 10.1466L11.5 12.2929L9.35361 10.1465C9.25979 10.0527 9.13261 10 9 10C8.86739 10 8.74021 10.0527 8.64645 10.1464C8.55268 10.2402 8.5 10.3674 8.5 10.5C8.5 10.6326 8.55268 10.7598 8.64645 10.8536L11.1464 13.3536C11.2402 13.4473 11.3674 13.5 11.5 13.5C11.6326 13.5 11.7598 13.4473 11.8536 13.3536L14.3534 10.8537Z" fill="currentColor"/><path d="M11 7V13C11 13.2761 11.2239 13.5 11.5 13.5C11.7761 13.5 12 13.2761 12 13V7C12 6.72386 11.7761 6.5 11.5 6.5C11.2239 6.5 11 6.72386 11 7Z" fill="currentColor"/><path d="M3 8.5H7.5C7.77614 8.5 8 8.27614 8 8C8 7.72386 7.77614 7.5 7.5 7.5H3C2.72386 7.5 2.5 7.72386 2.5 8C2.5 8.27614 2.72386 8.5 3 8.5Z" fill="currentColor"/><path d="M3 4.5H11.5C11.7761 4.5 12 4.27614 12 4C12 3.72386 11.7761 3.5 11.5 3.5H3C2.72386 3.5 2.5 3.72386 2.5 4C2.5 4.27614 2.72386 4.5 3 4.5Z" fill="currentColor"/><path d="M3 12.5H6.5C6.77614 12.5 7 12.2761 7 12C7 11.7239 6.77614 11.5 6.5 11.5H3C2.72386 11.5 2.5 11.7239 2.5 12C2.5 12.2761 2.72386 12.5 3 12.5Z" fill="currentColor"/></svg>',R='<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.33332 10.8333C7.60947 10.8333 7.83332 11.0572 7.83332 11.3333C7.83332 11.6095 7.60947 11.8333 7.33332 11.8333H2.66666C2.39051 11.8333 2.16666 11.6095 2.16666 11.3333C2.16666 11.0572 2.39051 10.8333 2.66666 10.8333H7.33332Z" fill="currentColor"/><path d="M7.33332 7.5C7.60947 7.5 7.83332 7.72386 7.83332 8C7.83332 8.27614 7.60947 8.5 7.33332 8.5L2.66666 8.5C2.39051 8.5 2.16666 8.27614 2.16666 8C2.16666 7.72386 2.39051 7.5 2.66666 7.5L7.33332 7.5Z" fill="currentColor"/><path d="M7.33332 4.16667C7.60947 4.16667 7.83332 4.39052 7.83332 4.66667C7.83332 4.94281 7.60947 5.16667 7.33332 5.16667L2.66666 5.16667C2.39051 5.16667 2.16666 4.94281 2.16666 4.66667C2.16666 4.39052 2.39051 4.16667 2.66666 4.16667L7.33332 4.16667Z" fill="currentColor"/><path d="M11.3333 13.8333C11.4906 13.8333 11.6386 13.7592 11.7331 13.6335L13.7331 10.9668C13.8987 10.746 13.8542 10.4327 13.6335 10.2669C13.4126 10.1013 13.0993 10.1458 12.9336 10.3665L11.8333 11.834V4.16667L12.9336 5.63346C13.0993 5.8542 13.4126 5.8987 13.6335 5.73307C13.8542 5.56734 13.8987 5.25405 13.7331 5.0332L11.7331 2.36654C11.6386 2.24076 11.4906 2.16667 11.3333 2.16667C11.176 2.16667 11.028 2.24076 10.9336 2.36654L8.93359 5.0332C8.76796 5.25405 8.81247 5.56735 9.0332 5.73307C9.25405 5.89871 9.56734 5.8542 9.73307 5.63346L10.8333 4.16667V11.834L9.73307 10.3665C9.56734 10.1458 9.25405 10.1013 9.0332 10.2669C8.81247 10.4327 8.76796 10.746 8.93359 10.9668L10.9336 13.6335L10.9714 13.6784C11.0651 13.7768 11.1957 13.8333 11.3333 13.8333Z" fill="currentColor"/></svg>';
+document.querySelectorAll('.js-sort').forEach(function(b){
+  b.addEventListener('click',function(){
+    var s=b.getAttribute('data-sort');
+    if(s==='none'){b.setAttribute('data-sort','asc');b.classList.add('is-asc');b.classList.remove('is-desc');b.innerHTML=A;}
+    else if(s==='asc'){b.setAttribute('data-sort','desc');b.classList.add('is-desc');b.classList.remove('is-asc');b.innerHTML=D;}
+    else {b.setAttribute('data-sort','none');b.classList.remove('is-asc','is-desc');b.innerHTML=R;}
+  });
+});
+document.querySelectorAll('.js-filter').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('data-on')==='1'; b.setAttribute('data-on',on?'0':'1'); b.classList.toggle('is-active',!on);
+  });
+});
+</script></body></html>

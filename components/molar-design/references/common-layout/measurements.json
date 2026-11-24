@@ -1,0 +1,4234 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "fileKey": "xV7pB7M24jcRkykUKas7pl",
+    "pageId": "2750:36102",
+    "url": "https://www.figma.com/design/xV7pB7M24jcRkykUKas7pl/?node-id=2750-36102",
+    "measuredOn": "2026-11-18",
+    "method": "Figma Plugin API read-only",
+    "units": "design pixels",
+    "regionCoordinates": "relative to each sample frame top-left",
+    "detailCoordinates": "relative to each immediate parent",
+    "scope": "five sample frames and selected descendants, excluding repeated rows and vector internals"
+  },
+  "baseline": {
+    "width": 1440,
+    "height": 900,
+    "padding": 20,
+    "gap": 12,
+    "headerHeight": 52,
+    "navigationWidth": 162,
+    "workflowPanelWidth": 250,
+    "settingsContentMaxWidth": 720
+  },
+  "recipes": [
+    {
+      "id": "task-list",
+      "nodeId": "2795:38901",
+      "screenshot": "task-list.png",
+      "components": [
+        "Header",
+        "Avatar",
+        "IconButton",
+        "Filter",
+        "Search",
+        "Button",
+        "Table",
+        "Pagination"
+      ]
+    },
+    {
+      "id": "data-entries",
+      "nodeId": "2813:41474",
+      "screenshot": "data-entries.png",
+      "components": [
+        "Header",
+        "Avatar",
+        "IconButton",
+        "Navigation",
+        "Filter",
+        "Search",
+        "Button",
+        "Table",
+        "Pagination"
+      ]
+    },
+    {
+      "id": "task-settings",
+      "nodeId": "2870:51766",
+      "screenshot": "task-settings.png",
+      "components": [
+        "Header",
+        "Avatar",
+        "IconButton",
+        "Navigation",
+        "Switcher",
+        "Field",
+        "Input",
+        "Label",
+        "Button"
+      ]
+    },
+    {
+      "id": "workflow-team",
+      "nodeId": "2893:55460",
+      "screenshot": "workflow-team.png",
+      "components": [
+        "Header",
+        "Avatar",
+        "IconButton",
+        "Navigation",
+        "NodeCard",
+        "NodeFlow",
+        "SidePanel",
+        "SidePanelTitleRow",
+        "Search",
+        "SidePanelTeam",
+        "Button"
+      ]
+    },
+    {
+      "id": "workflow-node",
+      "nodeId": "2893:57586",
+      "screenshot": "workflow-node.png",
+      "components": [
+        "Header",
+        "Avatar",
+        "IconButton",
+        "Navigation",
+        "NodeCard",
+        "NodeFlow",
+        "SidePanel",
+        "Field",
+        "Input",
+        "SidePanelCheckGroup",
+        "Checkbox",
+        "SidePanelDivider",
+        "SidePanelTitleRow",
+        "Button"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "2795:38901",
+      "name": "任务表单样例",
+      "type": "FRAME",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "layout": "VERTICAL",
+      "gap": 12,
+      "pad": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "radius": 0,
+      "clips": true,
+      "children": [
+        {
+          "id": "2795:38902",
+          "name": "Nav",
+          "type": "FRAME",
+          "xy": [
+            20,
+            20
+          ],
+          "size": [
+            1400,
+            52
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 0,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "radius": 16,
+          "clips": false,
+          "children": [
+            {
+              "id": "2795:39042",
+              "name": "Header",
+              "type": "FRAME",
+              "xy": [
+                40,
+                34
+              ],
+              "size": [
+                387.4288330078125,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 16,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2795:39043",
+                  "name": "Logo",
+                  "type": "FRAME",
+                  "xy": [
+                    40,
+                    34
+                  ],
+                  "size": [
+                    98.42884826660156,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2795:39064",
+                  "name": "Divider",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    154.4288330078125,
+                    40
+                  ],
+                  "size": [
+                    1,
+                    12
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 0
+                },
+                {
+                  "id": "2795:39065",
+                  "name": "Nav",
+                  "type": "FRAME",
+                  "xy": [
+                    171.4288330078125,
+                    34
+                  ],
+                  "size": [
+                    256,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2795:38933",
+              "name": "settings/notifs/profile",
+              "type": "FRAME",
+              "xy": [
+                1308,
+                32
+              ],
+              "size": [
+                92,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2795:39134",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1308,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2795:39139",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1340,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2795:38936",
+                  "name": "profile pic",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    1372,
+                    32
+                  ],
+                  "size": [
+                    28,
+                    28
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 13.777777671813965
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2795:39145",
+          "name": "Main Frame",
+          "type": "FRAME",
+          "xy": [
+            20,
+            84
+          ],
+          "size": [
+            1400,
+            796
+          ],
+          "layout": "VERTICAL",
+          "gap": 12,
+          "pad": [
+            12,
+            12,
+            8,
+            12
+          ],
+          "radius": 16,
+          "clips": true,
+          "children": [
+            {
+              "id": "2802:39203",
+              "name": "filter&button",
+              "type": "FRAME",
+              "xy": [
+                32,
+                96
+              ],
+              "size": [
+                1376,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 24,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2802:39201",
+                  "name": "Filter Group",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    96
+                  ],
+                  "size": [
+                    551,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 12,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2802:39202",
+                  "name": "Button group",
+                  "type": "FRAME",
+                  "xy": [
+                    1204,
+                    96
+                  ],
+                  "size": [
+                    204,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 12,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2811:40691",
+              "name": "Table",
+              "type": "FRAME",
+              "xy": [
+                32,
+                140
+              ],
+              "size": [
+                1376,
+                680
+              ],
+              "layout": "VERTICAL",
+              "gap": 0,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 8,
+              "clips": true,
+              "children": [
+                {
+                  "id": "2811:40580",
+                  "name": "Table title",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    140
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2811:40584",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    180
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46606",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    220
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46573",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    260
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46672",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    300
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46837",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    340
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46804",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    380
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46540",
+                  "name": "Table line",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    420
+                  ],
+                  "size": [
+                    1376,
+                    40
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2813:42280",
+              "name": "Pagination",
+              "type": "FRAME",
+              "xy": [
+                32,
+                832
+              ],
+              "size": [
+                1376,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 12,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2813:42282",
+                  "name": "Pagination",
+                  "type": "FRAME",
+                  "xy": [
+                    1064,
+                    832
+                  ],
+                  "size": [
+                    344,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    4,
+                    4,
+                    4,
+                    4
+                  ],
+                  "radius": 8,
+                  "clips": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2813:41474",
+      "name": "数据条目样例",
+      "type": "FRAME",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "layout": "VERTICAL",
+      "gap": 12,
+      "pad": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "radius": 0,
+      "clips": true,
+      "children": [
+        {
+          "id": "2813:41475",
+          "name": "Nav",
+          "type": "FRAME",
+          "xy": [
+            20,
+            20
+          ],
+          "size": [
+            1400,
+            52
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 0,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "radius": 16,
+          "clips": false,
+          "children": [
+            {
+              "id": "2813:41476",
+              "name": "Header",
+              "type": "FRAME",
+              "xy": [
+                40,
+                34
+              ],
+              "size": [
+                387.4288330078125,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 16,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2813:41477",
+                  "name": "Logo",
+                  "type": "FRAME",
+                  "xy": [
+                    40,
+                    34
+                  ],
+                  "size": [
+                    98.42884826660156,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2813:41498",
+                  "name": "Divider",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    154.4288330078125,
+                    40
+                  ],
+                  "size": [
+                    1,
+                    12
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 0
+                },
+                {
+                  "id": "2813:41499",
+                  "name": "Nav",
+                  "type": "FRAME",
+                  "xy": [
+                    171.4288330078125,
+                    34
+                  ],
+                  "size": [
+                    256,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2813:41503",
+              "name": "settings/notifs/profile",
+              "type": "FRAME",
+              "xy": [
+                1308,
+                32
+              ],
+              "size": [
+                92,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2813:41504",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1308,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2813:41505",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1340,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2813:41506",
+                  "name": "profile pic",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    1372,
+                    32
+                  ],
+                  "size": [
+                    28,
+                    28
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 13.777777671813965
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2813:42278",
+          "name": "Main Frame",
+          "type": "FRAME",
+          "xy": [
+            20,
+            84
+          ],
+          "size": [
+            1400,
+            796
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "clips": false,
+          "children": [
+            {
+              "id": "2813:42156",
+              "name": "Nav",
+              "type": "FRAME",
+              "xy": [
+                20,
+                84
+              ],
+              "size": [
+                162,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                12,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2813:42157",
+                  "name": "Button group",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    96
+                  ],
+                  "size": [
+                    138,
+                    732
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 4,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2813:42165",
+                  "name": "Collapse",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    840
+                  ],
+                  "size": [
+                    138,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    4,
+                    8,
+                    12
+                  ],
+                  "radius": 16,
+                  "clips": true
+                }
+              ]
+            },
+            {
+              "id": "2813:41507",
+              "name": "Main Table Frame",
+              "type": "FRAME",
+              "xy": [
+                194,
+                84
+              ],
+              "size": [
+                1226,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                16,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": true,
+              "children": [
+                {
+                  "id": "2824:43115",
+                  "name": "Back/breadcrumb/icon button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    100
+                  ],
+                  "size": [
+                    1202,
+                    18
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 10,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2813:41508",
+                  "name": "filter&button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    130
+                  ],
+                  "size": [
+                    1202,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 24,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2843:46904",
+                  "name": "Table",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    174
+                  ],
+                  "size": [
+                    1202,
+                    640
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 0,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 8,
+                  "clips": true
+                },
+                {
+                  "id": "2813:41619",
+                  "name": "Pagination",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    826
+                  ],
+                  "size": [
+                    1202,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 12,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2870:51766",
+      "name": "任务设置样例",
+      "type": "FRAME",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "layout": "VERTICAL",
+      "gap": 12,
+      "pad": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "radius": 0,
+      "clips": true,
+      "children": [
+        {
+          "id": "2870:51767",
+          "name": "Nav",
+          "type": "FRAME",
+          "xy": [
+            20,
+            20
+          ],
+          "size": [
+            1400,
+            52
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 0,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "radius": 16,
+          "clips": false,
+          "children": [
+            {
+              "id": "2870:51768",
+              "name": "Header",
+              "type": "FRAME",
+              "xy": [
+                40,
+                34
+              ],
+              "size": [
+                387.4288330078125,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 16,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2870:51769",
+                  "name": "Logo",
+                  "type": "FRAME",
+                  "xy": [
+                    40,
+                    34
+                  ],
+                  "size": [
+                    98.42884826660156,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51790",
+                  "name": "Divider",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    154.4288330078125,
+                    40
+                  ],
+                  "size": [
+                    1,
+                    12
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 0
+                },
+                {
+                  "id": "2870:51791",
+                  "name": "Nav",
+                  "type": "FRAME",
+                  "xy": [
+                    171.4288330078125,
+                    34
+                  ],
+                  "size": [
+                    256,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2870:51795",
+              "name": "settings/notifs/profile",
+              "type": "FRAME",
+              "xy": [
+                1308,
+                32
+              ],
+              "size": [
+                92,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2870:51796",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1308,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51797",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1340,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51798",
+                  "name": "profile pic",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    1372,
+                    32
+                  ],
+                  "size": [
+                    28,
+                    28
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 13.777777671813965
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2870:51799",
+          "name": "Main Frame",
+          "type": "FRAME",
+          "xy": [
+            20,
+            84
+          ],
+          "size": [
+            1400,
+            796
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "clips": false,
+          "children": [
+            {
+              "id": "2870:51800",
+              "name": "Nav",
+              "type": "FRAME",
+              "xy": [
+                20,
+                84
+              ],
+              "size": [
+                162,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                12,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2870:51801",
+                  "name": "Button group",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    96
+                  ],
+                  "size": [
+                    138,
+                    732
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 4,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51808",
+                  "name": "Collapse",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    840
+                  ],
+                  "size": [
+                    138,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    4,
+                    8,
+                    12
+                  ],
+                  "radius": 16,
+                  "clips": true
+                }
+              ]
+            },
+            {
+              "id": "2870:51810",
+              "name": "Main Table Frame",
+              "type": "FRAME",
+              "xy": [
+                194,
+                84
+              ],
+              "size": [
+                1226,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                16,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": true,
+              "children": [
+                {
+                  "id": "2870:51811",
+                  "name": "Back/breadcrumb/icon button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    100
+                  ],
+                  "size": [
+                    1202,
+                    18
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 10,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51816",
+                  "name": "filter&button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    130
+                  ],
+                  "size": [
+                    1202,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 24,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2870:51821",
+                  "name": "Container",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    174
+                  ],
+                  "size": [
+                    1202,
+                    638
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 32,
+                  "pad": [
+                    24,
+                    241,
+                    89,
+                    241
+                  ],
+                  "radius": 0,
+                  "clips": true
+                },
+                {
+                  "id": "2870:51860",
+                  "name": "Fixed Bar",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    824
+                  ],
+                  "size": [
+                    1202,
+                    48
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    0,
+                    8,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:55460",
+      "name": "工作流样例-团队配置",
+      "type": "FRAME",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "layout": "VERTICAL",
+      "gap": 12,
+      "pad": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "radius": 0,
+      "clips": true,
+      "children": [
+        {
+          "id": "2893:55461",
+          "name": "Nav",
+          "type": "FRAME",
+          "xy": [
+            20,
+            20
+          ],
+          "size": [
+            1400,
+            52
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 0,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "radius": 16,
+          "clips": false,
+          "children": [
+            {
+              "id": "2893:55462",
+              "name": "Header",
+              "type": "FRAME",
+              "xy": [
+                40,
+                34
+              ],
+              "size": [
+                387.4288330078125,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 16,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:55463",
+                  "name": "Logo",
+                  "type": "FRAME",
+                  "xy": [
+                    40,
+                    34
+                  ],
+                  "size": [
+                    98.42884826660156,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55484",
+                  "name": "Divider",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    154.428955078125,
+                    40
+                  ],
+                  "size": [
+                    1,
+                    12
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 0
+                },
+                {
+                  "id": "2893:55485",
+                  "name": "Nav",
+                  "type": "FRAME",
+                  "xy": [
+                    171.428955078125,
+                    34
+                  ],
+                  "size": [
+                    256,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2893:55489",
+              "name": "settings/notifs/profile",
+              "type": "FRAME",
+              "xy": [
+                1308,
+                32
+              ],
+              "size": [
+                92,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:55490",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1308,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55491",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1340,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55492",
+                  "name": "profile pic",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    1372,
+                    32
+                  ],
+                  "size": [
+                    28,
+                    28
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 13.777777671813965
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2893:55493",
+          "name": "Main Frame",
+          "type": "FRAME",
+          "xy": [
+            20,
+            84
+          ],
+          "size": [
+            1400,
+            796
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "clips": false,
+          "children": [
+            {
+              "id": "2893:55494",
+              "name": "Nav",
+              "type": "FRAME",
+              "xy": [
+                20,
+                84
+              ],
+              "size": [
+                162,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                12,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:55495",
+                  "name": "Button group",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    96
+                  ],
+                  "size": [
+                    138,
+                    732
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 4,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55502",
+                  "name": "Collapse",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    840
+                  ],
+                  "size": [
+                    138,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    4,
+                    8,
+                    12
+                  ],
+                  "radius": 16,
+                  "clips": true
+                }
+              ]
+            },
+            {
+              "id": "2893:55504",
+              "name": "Main Table Frame",
+              "type": "FRAME",
+              "xy": [
+                194,
+                84
+              ],
+              "size": [
+                1226,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                16,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": true,
+              "children": [
+                {
+                  "id": "2893:55505",
+                  "name": "Back/breadcrumb/icon button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    100
+                  ],
+                  "size": [
+                    1202,
+                    18
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 10,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55510",
+                  "name": "Container",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    130
+                  ],
+                  "size": [
+                    1202,
+                    682
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 32,
+                  "pad": [
+                    24,
+                    241,
+                    0,
+                    241
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:55523",
+                  "name": "Fixed Bar",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    824
+                  ],
+                  "size": [
+                    1202,
+                    48
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    0,
+                    8,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57274",
+                  "name": "side panel",
+                  "type": "FRAME",
+                  "xy": [
+                    1162,
+                    92
+                  ],
+                  "size": [
+                    250,
+                    780
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 16,
+                  "pad": [
+                    16,
+                    16,
+                    16,
+                    16
+                  ],
+                  "radius": 16,
+                  "clips": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:57586",
+      "name": "工作流样例-节点配置",
+      "type": "FRAME",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1440,
+        900
+      ],
+      "layout": "VERTICAL",
+      "gap": 12,
+      "pad": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "radius": 0,
+      "clips": true,
+      "children": [
+        {
+          "id": "2893:57587",
+          "name": "Nav",
+          "type": "FRAME",
+          "xy": [
+            20,
+            20
+          ],
+          "size": [
+            1400,
+            52
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 0,
+          "pad": [
+            12,
+            20,
+            12,
+            20
+          ],
+          "radius": 16,
+          "clips": false,
+          "children": [
+            {
+              "id": "2893:57588",
+              "name": "Header",
+              "type": "FRAME",
+              "xy": [
+                40,
+                34
+              ],
+              "size": [
+                387.4288330078125,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 16,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:57589",
+                  "name": "Logo",
+                  "type": "FRAME",
+                  "xy": [
+                    40,
+                    34
+                  ],
+                  "size": [
+                    98.42884826660156,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57610",
+                  "name": "Divider",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    154.428955078125,
+                    40
+                  ],
+                  "size": [
+                    1,
+                    12
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 0
+                },
+                {
+                  "id": "2893:57611",
+                  "name": "Nav",
+                  "type": "FRAME",
+                  "xy": [
+                    171.428955078125,
+                    34
+                  ],
+                  "size": [
+                    256,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                }
+              ]
+            },
+            {
+              "id": "2893:57615",
+              "name": "settings/notifs/profile",
+              "type": "FRAME",
+              "xy": [
+                1308,
+                32
+              ],
+              "size": [
+                92,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:57616",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1308,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57617",
+                  "name": "Button",
+                  "type": "INSTANCE",
+                  "xy": [
+                    1340,
+                    34
+                  ],
+                  "size": [
+                    24,
+                    24
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 4,
+                  "pad": [
+                    6,
+                    12,
+                    6,
+                    12
+                  ],
+                  "radius": 8,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57618",
+                  "name": "profile pic",
+                  "type": "RECTANGLE",
+                  "xy": [
+                    1372,
+                    32
+                  ],
+                  "size": [
+                    28,
+                    28
+                  ],
+                  "pad": [
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "radius": 13.777777671813965
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2893:57619",
+          "name": "Main Frame",
+          "type": "FRAME",
+          "xy": [
+            20,
+            84
+          ],
+          "size": [
+            1400,
+            796
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "clips": false,
+          "children": [
+            {
+              "id": "2893:57620",
+              "name": "Nav",
+              "type": "FRAME",
+              "xy": [
+                20,
+                84
+              ],
+              "size": [
+                162,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                12,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": false,
+              "children": [
+                {
+                  "id": "2893:57621",
+                  "name": "Button group",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    96
+                  ],
+                  "size": [
+                    138,
+                    732
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 4,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57628",
+                  "name": "Collapse",
+                  "type": "FRAME",
+                  "xy": [
+                    32,
+                    840
+                  ],
+                  "size": [
+                    138,
+                    32
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    4,
+                    8,
+                    12
+                  ],
+                  "radius": 16,
+                  "clips": true
+                }
+              ]
+            },
+            {
+              "id": "2893:57630",
+              "name": "Main Table Frame",
+              "type": "FRAME",
+              "xy": [
+                194,
+                84
+              ],
+              "size": [
+                1226,
+                796
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                16,
+                12,
+                8,
+                12
+              ],
+              "radius": 16,
+              "clips": true,
+              "children": [
+                {
+                  "id": "2893:57631",
+                  "name": "Back/breadcrumb/icon button",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    100
+                  ],
+                  "size": [
+                    1202,
+                    18
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 10,
+                  "pad": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57636",
+                  "name": "Container",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    130
+                  ],
+                  "size": [
+                    1202,
+                    682
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 32,
+                  "pad": [
+                    24,
+                    241,
+                    0,
+                    241
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57649",
+                  "name": "Fixed Bar",
+                  "type": "FRAME",
+                  "xy": [
+                    206,
+                    824
+                  ],
+                  "size": [
+                    1202,
+                    48
+                  ],
+                  "layout": "HORIZONTAL",
+                  "gap": 8,
+                  "pad": [
+                    8,
+                    0,
+                    8,
+                    0
+                  ],
+                  "radius": 0,
+                  "clips": false
+                },
+                {
+                  "id": "2893:57832",
+                  "name": "side panel",
+                  "type": "FRAME",
+                  "xy": [
+                    1162,
+                    92
+                  ],
+                  "size": [
+                    250,
+                    780
+                  ],
+                  "layout": "VERTICAL",
+                  "gap": 16,
+                  "pad": [
+                    16,
+                    16,
+                    16,
+                    16
+                  ],
+                  "radius": 16,
+                  "clips": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "details": [
+    {
+      "id": "2870:51816",
+      "name": "filter&button",
+      "type": "FRAME",
+      "xy": [
+        12,
+        46
+      ],
+      "size": [
+        1202,
+        32
+      ],
+      "layout": "HORIZONTAL",
+      "gap": 24,
+      "pad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "CENTER",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2870:51817",
+          "name": "Switcher",
+          "type": "FRAME",
+          "xy": [
+            473,
+            0
+          ],
+          "size": [
+            256,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 4,
+          "pad": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "radius": 8,
+          "position": "AUTO",
+          "align": [
+            "CENTER",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "2870:51818",
+              "name": "Switcher",
+              "type": "INSTANCE",
+              "xy": [
+                4,
+                4
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 10,
+              "pad": [
+                4,
+                16,
+                4,
+                16
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Type": "Text",
+                "State": "Select"
+              }
+            },
+            {
+              "id": "2870:51819",
+              "name": "Component 2",
+              "type": "INSTANCE",
+              "xy": [
+                88,
+                4
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 10,
+              "pad": [
+                4,
+                16,
+                4,
+                16
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Type": "Text",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2870:51820",
+              "name": "Component 3",
+              "type": "INSTANCE",
+              "xy": [
+                172,
+                4
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 10,
+              "pad": [
+                4,
+                16,
+                4,
+                16
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Type": "Text",
+                "State": "Rest"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2870:51821",
+      "name": "Container",
+      "type": "FRAME",
+      "xy": [
+        12,
+        90
+      ],
+      "size": [
+        1202,
+        638
+      ],
+      "layout": "VERTICAL",
+      "gap": 32,
+      "pad": [
+        24,
+        241,
+        89,
+        241
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "MIN",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2870:51822",
+          "name": "Setting Info",
+          "type": "FRAME",
+          "xy": [
+            241,
+            24
+          ],
+          "size": [
+            720,
+            440
+          ],
+          "layout": "VERTICAL",
+          "gap": 16,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "MIN"
+          ],
+          "children": [
+            {
+              "id": "2870:51823",
+              "name": "Setting title",
+              "type": "FRAME",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                720,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            {
+              "id": "2870:51826",
+              "name": "Card",
+              "type": "FRAME",
+              "xy": [
+                0,
+                40
+              ],
+              "size": [
+                720,
+                264
+              ],
+              "layout": "VERTICAL",
+              "gap": 16,
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            {
+              "id": "2870:51830",
+              "name": "Card",
+              "type": "FRAME",
+              "xy": [
+                0,
+                320
+              ],
+              "size": [
+                720,
+                120
+              ],
+              "layout": "VERTICAL",
+              "gap": 16,
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2870:51849",
+          "name": "Setting Info",
+          "type": "FRAME",
+          "xy": [
+            241,
+            496
+          ],
+          "size": [
+            720,
+            180
+          ],
+          "layout": "VERTICAL",
+          "gap": 16,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "MIN"
+          ],
+          "children": [
+            {
+              "id": "2870:51850",
+              "name": "Setting title",
+              "type": "FRAME",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                720,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            {
+              "id": "2870:51853",
+              "name": "Card",
+              "type": "FRAME",
+              "xy": [
+                0,
+                40
+              ],
+              "size": [
+                720,
+                140
+              ],
+              "layout": "VERTICAL",
+              "gap": 16,
+              "pad": [
+                16,
+                24,
+                16,
+                24
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2870:51860",
+      "name": "Fixed Bar",
+      "type": "FRAME",
+      "xy": [
+        12,
+        740
+      ],
+      "size": [
+        1202,
+        48
+      ],
+      "layout": "HORIZONTAL",
+      "gap": 8,
+      "pad": [
+        8,
+        0,
+        8,
+        0
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "MAX",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2870:51861",
+          "name": "Button",
+          "type": "INSTANCE",
+          "xy": [
+            1034,
+            8
+          ],
+          "size": [
+            80,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 4,
+          "pad": [
+            6,
+            12,
+            6,
+            12
+          ],
+          "radius": 8,
+          "position": "AUTO",
+          "align": [
+            "CENTER",
+            "CENTER"
+          ],
+          "props": {
+            "Chevron#10300:11": false,
+            "Icon#10296:2": false,
+            "Type": "Text",
+            "Style": "Secondary",
+            "State": "Rest",
+            "Size": "Large"
+          },
+          "children": [
+            {
+              "id": "I2870:51861;2002:2743",
+              "name": "Frame 2090054597",
+              "type": "FRAME",
+              "xy": [
+                28,
+                7
+              ],
+              "size": [
+                24,
+                18
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2870:51862",
+          "name": "Button",
+          "type": "INSTANCE",
+          "xy": [
+            1122,
+            8
+          ],
+          "size": [
+            80,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 4,
+          "pad": [
+            6,
+            12,
+            6,
+            12
+          ],
+          "radius": 8,
+          "position": "AUTO",
+          "align": [
+            "CENTER",
+            "CENTER"
+          ],
+          "props": {
+            "Chevron#10300:11": false,
+            "Icon#10296:2": false,
+            "Type": "Text",
+            "Style": "Primary",
+            "State": "Rest",
+            "Size": "Large"
+          },
+          "children": [
+            {
+              "id": "I2870:51862;2002:2671",
+              "name": "Frame 2090054597",
+              "type": "FRAME",
+              "xy": [
+                28,
+                7
+              ],
+              "size": [
+                24,
+                18
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:55510",
+      "name": "Container",
+      "type": "FRAME",
+      "xy": [
+        12,
+        46
+      ],
+      "size": [
+        1202,
+        682
+      ],
+      "layout": "VERTICAL",
+      "gap": 32,
+      "pad": [
+        24,
+        241,
+        0,
+        241
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "MIN",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2893:55511",
+          "name": "Node Card Group",
+          "type": "FRAME",
+          "xy": [
+            521,
+            24
+          ],
+          "size": [
+            160,
+            696
+          ],
+          "layout": "VERTICAL",
+          "gap": 0,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "2893:55512",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                38,
+                0
+              ],
+              "size": [
+                84,
+                42
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 10,
+              "pad": [
+                12,
+                18,
+                12,
+                18
+              ],
+              "radius": 16,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Style": "Default",
+                "State": "Read only"
+              }
+            },
+            {
+              "id": "2893:55514",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                102
+              ],
+              "size": [
+                160,
+                78
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                12,
+                8,
+                12,
+                8
+              ],
+              "radius": 12,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Style": "Editable",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2893:55516",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                240
+              ],
+              "size": [
+                160,
+                78
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                12,
+                8,
+                12,
+                8
+              ],
+              "radius": 12,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Style": "Editable",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2893:55518",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                378
+              ],
+              "size": [
+                160,
+                78
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                12,
+                8,
+                12,
+                8
+              ],
+              "radius": 12,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Style": "Editable",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2893:55520",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                516
+              ],
+              "size": [
+                160,
+                78
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                12,
+                8,
+                12,
+                8
+              ],
+              "radius": 12,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Style": "Editable",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2893:55522",
+              "name": "Node Card",
+              "type": "INSTANCE",
+              "xy": [
+                38,
+                654
+              ],
+              "size": [
+                84,
+                42
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 10,
+              "pad": [
+                12,
+                18,
+                12,
+                18
+              ],
+              "radius": 16,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Style": "Default",
+                "State": "Read only"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:55523",
+      "name": "Fixed Bar",
+      "type": "FRAME",
+      "xy": [
+        12,
+        740
+      ],
+      "size": [
+        1202,
+        48
+      ],
+      "layout": "HORIZONTAL",
+      "gap": 8,
+      "pad": [
+        8,
+        0,
+        8,
+        0
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "MIN",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2893:55524",
+          "name": "Floating Bar",
+          "type": "FRAME",
+          "xy": [
+            0,
+            4
+          ],
+          "size": [
+            175,
+            40
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 8,
+          "pad": [
+            8,
+            12,
+            8,
+            12
+          ],
+          "radius": 8,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "2893:55525",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                12,
+                8
+              ],
+              "size": [
+                24,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Icon#10296:2": true,
+                "Chevron#10300:11": false,
+                "Type": "Icon only",
+                "Style": "Subtle Grey",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            },
+            {
+              "id": "2893:55526",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                44,
+                8
+              ],
+              "size": [
+                24,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Icon#10296:2": true,
+                "Chevron#10300:11": false,
+                "Type": "Icon only",
+                "Style": "Subtle Grey",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            },
+            {
+              "id": "2893:55527",
+              "name": "input",
+              "type": "INSTANCE",
+              "xy": [
+                76,
+                8
+              ],
+              "size": [
+                55,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 157,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ],
+              "props": {
+                "Icon after#2004:33": false,
+                "Icon before#2004:30": false,
+                "State": "Rest",
+                "Type": "Fill",
+                "Size": "Large"
+              }
+            },
+            {
+              "id": "2893:55528",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                139,
+                8
+              ],
+              "size": [
+                24,
+                24
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Icon#10296:2": true,
+                "Chevron#10300:11": false,
+                "Type": "Icon only",
+                "Style": "Subtle Grey",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:57274",
+      "name": "side panel",
+      "type": "FRAME",
+      "xy": [
+        968,
+        8
+      ],
+      "size": [
+        250,
+        780
+      ],
+      "layout": "VERTICAL",
+      "gap": 16,
+      "pad": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "radius": 16,
+      "position": "ABSOLUTE",
+      "align": [
+        "MIN",
+        "MIN"
+      ],
+      "children": [
+        {
+          "id": "3058:59774",
+          "name": "Tab",
+          "type": "FRAME",
+          "xy": [
+            16,
+            16
+          ],
+          "size": [
+            132,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 20,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "3058:59778",
+              "name": "Global Tab",
+              "type": "FRAME",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                56,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 24,
+              "pad": [
+                6,
+                0,
+                6,
+                0
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            {
+              "id": "3058:59775",
+              "name": "Global Tab",
+              "type": "FRAME",
+              "xy": [
+                76,
+                0
+              ],
+              "size": [
+                56,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 24,
+              "pad": [
+                6,
+                0,
+                6,
+                0
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2893:57280",
+          "name": "frame",
+          "type": "FRAME",
+          "xy": [
+            16,
+            64
+          ],
+          "size": [
+            218,
+            700
+          ],
+          "layout": "VERTICAL",
+          "gap": 16,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "SPACE_BETWEEN",
+            "MIN"
+          ],
+          "children": [
+            {
+              "id": "2893:57281",
+              "name": "content",
+              "type": "FRAME",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                218,
+                128
+              ],
+              "layout": "VERTICAL",
+              "gap": 12,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            {
+              "id": "2893:57297",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                668
+              ],
+              "size": [
+                218,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Chevron#10300:11": false,
+                "Icon#10296:2": false,
+                "Type": "Text",
+                "Style": "Secondary",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2893:57832",
+      "name": "side panel",
+      "type": "FRAME",
+      "xy": [
+        968,
+        8
+      ],
+      "size": [
+        250,
+        780
+      ],
+      "layout": "VERTICAL",
+      "gap": 16,
+      "pad": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "radius": 16,
+      "position": "ABSOLUTE",
+      "align": [
+        "MIN",
+        "MIN"
+      ],
+      "children": [
+        {
+          "id": "3058:59788",
+          "name": "Tab",
+          "type": "FRAME",
+          "xy": [
+            16,
+            16
+          ],
+          "size": [
+            132,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 20,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "3058:59789",
+              "name": "Global Tab",
+              "type": "FRAME",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                56,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 24,
+              "pad": [
+                6,
+                0,
+                6,
+                0
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            },
+            {
+              "id": "3058:59792",
+              "name": "Global Tab",
+              "type": "FRAME",
+              "xy": [
+                76,
+                0
+              ],
+              "size": [
+                56,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 24,
+              "pad": [
+                6,
+                0,
+                6,
+                0
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2893:57838",
+          "name": "content",
+          "type": "FRAME",
+          "xy": [
+            16,
+            64
+          ],
+          "size": [
+            218,
+            700
+          ],
+          "layout": "VERTICAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "MIN"
+          ],
+          "children": [
+            {
+              "id": "2893:57839",
+              "name": "Form",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                218,
+                116
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Extra Info#2620:5": false,
+                "Require#2620:0": false,
+                "Description#2312:9": false,
+                "content#3179:0": true,
+                "Error Message#2312:4": false,
+                "Layout": "Vertical",
+                "Type": "Regular"
+              }
+            },
+            {
+              "id": "2893:57840",
+              "name": "Frame 2117131822",
+              "type": "FRAME",
+              "xy": [
+                0,
+                128
+              ],
+              "size": [
+                218,
+                46
+              ],
+              "layout": "VERTICAL",
+              "gap": 8,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ]
+            },
+            {
+              "id": "2893:57846",
+              "name": "divider",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                186
+              ],
+              "size": [
+                218,
+                0
+              ],
+              "layout": "NONE",
+              "gap": 0,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "MIN"
+              ],
+              "props": {
+                "Property 1": "primary",
+                "Property 2": "default"
+              }
+            },
+            {
+              "id": "2893:57847",
+              "name": "title/button",
+              "type": "FRAME",
+              "xy": [
+                0,
+                198
+              ],
+              "size": [
+                218,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 104,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "SPACE_BETWEEN",
+                "CENTER"
+              ]
+            },
+            {
+              "id": "2893:57850",
+              "name": "title/button",
+              "type": "FRAME",
+              "xy": [
+                0,
+                238
+              ],
+              "size": [
+                218,
+                28
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 104,
+              "pad": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "radius": 0,
+              "position": "AUTO",
+              "align": [
+                "SPACE_BETWEEN",
+                "CENTER"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2813:41508",
+      "name": "filter&button",
+      "type": "FRAME",
+      "xy": [
+        12,
+        46
+      ],
+      "size": [
+        1202,
+        32
+      ],
+      "layout": "HORIZONTAL",
+      "gap": 24,
+      "pad": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "radius": 0,
+      "position": "AUTO",
+      "align": [
+        "SPACE_BETWEEN",
+        "CENTER"
+      ],
+      "children": [
+        {
+          "id": "2813:41509",
+          "name": "Filter Group",
+          "type": "FRAME",
+          "xy": [
+            0,
+            0
+          ],
+          "size": [
+            551,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "2813:41510",
+              "name": "Filter",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                136,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 6,
+              "pad": [
+                7,
+                12,
+                7,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ],
+              "props": {
+                "Icon#2012:38": true,
+                "Type": "Default",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2813:41511",
+              "name": "Filter",
+              "type": "INSTANCE",
+              "xy": [
+                148,
+                0
+              ],
+              "size": [
+                136,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 6,
+              "pad": [
+                7,
+                12,
+                7,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "MIN",
+                "CENTER"
+              ],
+              "props": {
+                "Icon#2012:38": true,
+                "Type": "Default",
+                "State": "Rest"
+              }
+            },
+            {
+              "id": "2813:41512",
+              "name": "Search",
+              "type": "INSTANCE",
+              "xy": [
+                296,
+                0
+              ],
+              "size": [
+                255,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 157,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "SPACE_BETWEEN",
+                "CENTER"
+              ],
+              "props": {
+                "Icon before#2092:17": true,
+                "State": "Rest",
+                "Type": "Outline"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2813:41513",
+          "name": "Button group",
+          "type": "FRAME",
+          "xy": [
+            998,
+            0
+          ],
+          "size": [
+            204,
+            32
+          ],
+          "layout": "HORIZONTAL",
+          "gap": 12,
+          "pad": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "radius": 0,
+          "position": "AUTO",
+          "align": [
+            "MIN",
+            "CENTER"
+          ],
+          "children": [
+            {
+              "id": "2813:41514",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                0,
+                0
+              ],
+              "size": [
+                96,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Chevron#10300:11": false,
+                "Icon#10296:2": true,
+                "Type": "Text",
+                "Style": "Secondary",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            },
+            {
+              "id": "2813:41515",
+              "name": "Button",
+              "type": "INSTANCE",
+              "xy": [
+                108,
+                0
+              ],
+              "size": [
+                96,
+                32
+              ],
+              "layout": "HORIZONTAL",
+              "gap": 4,
+              "pad": [
+                6,
+                12,
+                6,
+                12
+              ],
+              "radius": 8,
+              "position": "AUTO",
+              "align": [
+                "CENTER",
+                "CENTER"
+              ],
+              "props": {
+                "Chevron#10300:11": false,
+                "Icon#10296:2": true,
+                "Type": "Text",
+                "Style": "Primary",
+                "State": "Rest",
+                "Size": "Large"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretations": {
+    "scrolling": "Keep shell and footer reachable; scroll settings content independently. Inferred implementation strategy.",
+    "responsive": "Only the 1440x900 baseline is measured. Smaller breakpoint behavior requires separate validation.",
+    "workflowViewport": "Camera behavior is page-level unless an appropriate library API is added. Scale diagram content separately from shell and panel."
+  },
+  "knownDifferences": [
+    {
+      "region": "Header tabs",
+      "figma": "height24",
+      "react": "height32"
+    },
+    {
+      "region": "Editable NodeCard",
+      "figma": "height78",
+      "react": "height80"
+    },
+    {
+      "region": "Workflow node-name field",
+      "figma": "label12, Input height90",
+      "react": "regular Field label14, Input height32"
+    },
+    {
+      "region": "Filter instance",
+      "figma": "width136",
+      "react": "default width150"
+    },
+    {
+      "region": "SidePanelTeam",
+      "figma": "height20",
+      "react": "documented height24"
+    },
+    {
+      "region": "Zoom Input",
+      "figma": "55x24",
+      "react": "default Input min-width80"
+    }
+  ]
+}

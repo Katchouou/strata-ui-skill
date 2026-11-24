@@ -1,0 +1,36 @@
+/* 主题：海蓝（ocean，默认主题）
+ * 由 scripts/make-theme.py 从主色 #1E63C4 生成。只放与品牌色相关的变量，
+ * 其余 token 在 tokens.css。切换主题：页面里把这个文件换成另一个主题文件即可。
+ */
+:root {
+  --primary-00: #F5F9FF;
+  --primary-10: #EAF2FF;
+  --primary-20: #CBE0FE;
+  --primary-30: #9EC4FC;
+  --primary-40: #77A9F4;
+  --primary-50: #5590E7;
+  --primary-60: #3979D7;
+  --primary-70: #1E63C4;
+  --primary-80: #1751A3;
+  --primary-90: #153B74;
+  --primary-100: #112C53;
+  --primary-110: #0A1B33;
+
+  /* 品牌色 RGB 分量，供带透明度的阴影 / 焦点光圈使用 */
+  --brand-rgb: 30, 99, 196;
+  --shadow-rgb: 17, 44, 83;
+
+  /* 品牌区域：Logo 资产位底色（接入真实 Logo 后可不用） */
+  --brand-mark-bg: linear-gradient(145deg, #5590E7, #1751A3);
+
+  /* 氛围渐变：顶部导航、弹窗标题栏、概要卡、指标卡 */
+  --header-bg-gradient: linear-gradient(90deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.40) 34.59%, rgba(245, 249, 255,.50) 100%);
+  --modal-header-gradient: linear-gradient(0deg, #FFF 0%, rgba(255,255,255,.65) 46.15%, rgba(234, 242, 255,.35) 100%);
+  --card-gradient-normal: linear-gradient(166deg, #EEF5FF 0%, #FBFCFD 100%);
+  --card-gradient-success: linear-gradient(166deg, #EEF5FF 0%, #FAFCFF 100%);
+
+  /* 图表主序列中与品牌相关的三档 */
+  --chart-series-1: #1E63C4;
+  --chart-series-4: #77A9F4;
+  --chart-series-6: #CBE0FE;
+}

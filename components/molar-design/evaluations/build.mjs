@@ -1,0 +1,12 @@
+import {build} from 'esbuild';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const here=dirname(fileURLToPath(import.meta.url));
+const output=process.argv[2];if(!output)throw new Error('Pass an isolated output HTML path');
+const result=await build({entryPoints:[resolve(here,process.argv[3] ?? 'fixtures.tsx')],outdir:resolve(here,'temporary-bundle'),bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'}});
+const js=result.outputFiles.find(f=>f.path.endsWith('.js')).text.replaceAll('</script','<\\/script');
+const css=result.outputFiles.find(f=>f.path.endsWith('.css')).text.replace(/@import\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')\s*;/g,'');
+await mkdir(dirname(resolve(output)),{recursive:true});
+await writeFile(output,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Molar Skill 状态评估</title><style>${css}main{padding:24px}.matrix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}article{padding:16px;min-width:0;border:1px solid var(--molar-system-neutral-stroke-1);border-radius:8px}article form{display:grid;gap:12px}h1{margin-bottom:24px}h2{margin-bottom:12px;font-size:14px}</style><div id="root"></div><script>${js}</script></html>`);
+console.log(output);

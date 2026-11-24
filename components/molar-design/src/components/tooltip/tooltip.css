@@ -1,0 +1,42 @@
+/* ---------- Tooltip (2483:33699): DARK tooltip (colors bound to Figma vars; dark-mode
+   resolved values confirmed by design). width 240 · pad 8 8 10 8 · gap4 · bg #2D3036 ·
+   1px stroke #646B78@20% · radius4 · double shadow (0 0 2 rgba(0,0,0,.12) + 0 4 8 rgba(0,0,0,.14)).
+   Label: title 14/600/#F2F2F2 + body 12/400/lh16/#F2F2F2. Arrow = 12×8 triangle matching bg,
+   with a 1px stroke edge; positionable on any of 4 sides × start/center/end. */
+.m-tooltip {
+  position: relative; display: flex; flex-direction: column; gap: 4px;
+  width: 240px; box-sizing: border-box;
+  padding: 8px 8px 10px 8px;
+  background: var(--system-neutral-background-button); /* #2D3036 */
+  border: 1px solid rgba(100,107,120,0.2); /* #646B78 @20% */
+  border-radius: 4px;
+  box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.14);
+}
+.m-tooltip__title { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-tooltip__body  { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--molar-system-neutral-foreground-2); }
+/* arrow: two stacked CSS triangles — a stroke-colored one behind, the bg-colored one in front (1px smaller offset) */
+.m-tooltip__arrow { position: absolute; width: 0; height: 0; }
+.m-tooltip__arrow::after { content: ""; position: absolute; width: 0; height: 0; }
+/* side bottom (default): points down. stroke triangle = base; fill triangle sits 1px up */
+.m-tooltip__arrow--bottom { bottom: -8px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid rgba(100,107,120,0.2); }
+.m-tooltip__arrow--bottom::after { top: -8px; left: -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--system-neutral-background-button); }
+.m-tooltip__arrow--top { top: -8px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid rgba(100,107,120,0.2); }
+.m-tooltip__arrow--top::after { top: 1px; left: -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid var(--system-neutral-background-button); }
+.m-tooltip__arrow--right { right: -8px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid rgba(100,107,120,0.2); }
+.m-tooltip__arrow--right::after { top: -5px; left: -8px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid var(--system-neutral-background-button); }
+.m-tooltip__arrow--left { left: -8px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 8px solid rgba(100,107,120,0.2); }
+.m-tooltip__arrow--left::after { top: -5px; left: 1px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 7px solid var(--system-neutral-background-button); }
+/* alignment along the edge (horizontal arrows: start/center/end; vertical arrows: above/center/below) */
+.m-tooltip__arrow--start  { left: 16px; }
+.m-tooltip__arrow--center { left: 50%; transform: translateX(-50%); }
+.m-tooltip__arrow--end    { right: 16px; }
+.m-tooltip__arrow--above  { top: 16px; }
+.m-tooltip__arrow--vcenter{ top: 50%; transform: translateY(-50%); }
+.m-tooltip__arrow--below  { bottom: 16px; }
+
+/* ---------- React additions: hover trigger + floating panel ---------- */
+.m-tooltip-trigger { display: inline-flex; }
+.m-tooltip--floating { position: fixed; z-index: 600; animation: m-tooltip-in .12s ease; }
+/* fit: width follows the text, still wraps at the Figma 240 */
+.m-tooltip--fit { width: max-content; max-width: 240px; }
+@keyframes m-tooltip-in { from { opacity: 0; } }

@@ -1,0 +1,82 @@
+/* ---------- Input — exact replica of component page (2061:4891) ----------
+   Container holds optional [icon before] + <input value> + optional [icon after].
+   Boolean parts: add/remove .m-input__icon elements (= Figma "Icon before/after").
+   Type:  default = Outline (#101112 + border #242628) · --fill (#242628, no border)
+   Size:  default = Large h32 · --sm h24
+   State: rest / :hover (border #51A2FF@.5) / :focus=typing/active (border #006AFF@.8)
+          / .is-error (border #D44D64) / disabled
+---------------------------------------------------------------- */
+.m-input {
+  display: flex; align-items: center; gap: 6px; /* inner icon↔text gap = 6 (Figma) */
+  width: 100%; min-width: 80px; max-width: 800px; /* component constraints */
+  height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 Outline */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 rest */
+  border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font-size: 14px; line-height: 20px;
+  transition: border-color .12s ease;
+  cursor: text;
+}
+/* Outline state borders: hover #51A2FF@.5 · active/typing(focus) #006AFF@.8 · error #D44D64 */
+.m-input:hover, .m-input.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-input:focus-within, .m-input.is-focus, .m-input.is-active { border-color: var(--system-brand-background-selected-control); }
+.m-input.is-error { border-color: var(--molar-system-status-error); }
+.m-input.is-disabled { opacity: .4; cursor: not-allowed; } /* whole-component 0.4 */
+.m-input.is-disabled .m-input__value { pointer-events: none; }
+
+/* Fill type: no border in normal states. Base bg #242628.
+   Hover/Active/Typing overlay a highlight layer rgba(136,148,174,0.1) ON TOP of #242628
+   (Figma stacks two fills). Rest/RestValue/Disable/Error = plain #242628.
+   Error uses a red border; value and placeholder retain their normal colors. */
+.m-input--fill { background: var(--molar-system-neutral-background-4); border-color: transparent; }
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active { border-color: transparent; }
+.m-input--fill.is-error { border-color: var(--molar-system-status-error); }
+/* highlight overlay on hover/active/typing: #242628 base + 10% cool-grey on top */
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active {
+  background:
+    linear-gradient(var(--system-neutral-overlay-hover), var(--system-neutral-overlay-hover)),
+    var(--molar-system-neutral-background-4);
+}
+.m-input--fill .m-input__value::placeholder { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA (not #5C5C63) */
+/* Approved error presentation: only the stroke changes, never value/placeholder color. */
+
+/* Small size h24, font 12/18 (Large is 14/20) */
+.m-input--sm { height: 24px; font-size: 12px; line-height: 18px; }
+
+/* value / placeholder: placeholder #5C5C63, typed value #F2F2F2 */
+.m-input__value { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--molar-system-neutral-foreground-2); font: inherit; }
+.m-input__value::placeholder { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+/* leading icon #AAAAAA (constant); trailing/expand icon #5C5C63, turns #F2F2F2 in Active */
+.m-input__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA lead */
+.m-input__icon--after { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 trailing (rest/hover/error/disable) */
+.m-input.is-active .m-input__icon--after, .m-input:focus-within .m-input__icon--after { color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 active */
+.m-input__icon svg { width: 100%; height: 100%; display: block; }
+.m-input__icon--clickable { cursor: pointer; }
+.m-input__icon--clickable:hover { color: var(--molar-system-neutral-foreground-2); }
+/* Clear button (Typing state): circular chip rgba(100,107,120,.2) + ✕ #AAAAAA.
+   Functional — clicking it clears the input's typed content.
+   Typically shown only while the field has content/focus. */
+.m-input__clear { width: 14px; height: 14px; flex: none; display: inline-flex; cursor: pointer; border: none; background: none; padding: 0; }
+.m-input__clear svg { width: 100%; height: 100%; display: block; }
+.m-input__clear:hover { opacity: .85; }
+
+/* textarea variant */
+.m-textarea {
+  display: block; width: 100%; min-height: 72px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2);
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font: 400 14px/20px inherit; font-family: inherit; resize: vertical;
+}
+.m-textarea::placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-textarea:hover { border-color: var(--system-brand-stroke-focus); }
+.m-textarea:focus { outline: none; border-color: var(--system-brand-background-selected-control); }
+
+/* allowClear: the clear chip only shows while the field has a value, and replaces the
+   trailing icon. Previously page-level CSS on the Form acceptance page — same behavior. */
+.m-input--clearable .m-input__clear { display: none; }
+.m-input--clearable.has-value .m-input__clear { display: inline-flex; }
+.m-input--clearable.has-value .m-input__icon--after { display: none; }

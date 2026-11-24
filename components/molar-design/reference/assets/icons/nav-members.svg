@@ -1,0 +1,8 @@
+<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="7.99998" cy="4.00004" r="2.66667" stroke="currentColor"/>
+<path d="M12 5.99996C13.1046 5.99996 14 5.25377 14 4.33329C14 3.41282 13.1046 2.66663 12 2.66663" stroke-linecap="round" stroke="currentColor"/>
+<path d="M4 5.99996C2.89543 5.99996 2 5.25377 2 4.33329C2 3.41282 2.89543 2.66663 4 2.66663" stroke-linecap="round" stroke="currentColor"/>
+<ellipse cx="8" cy="11.3333" rx="4" ry="2.66667" stroke="currentColor"/>
+<path d="M13.3333 12.6667C14.5028 12.4102 15.3333 11.7608 15.3333 11C15.3333 10.2393 14.5028 9.58984 13.3333 9.33337" stroke-linecap="round" stroke="currentColor"/>
+<path d="M2.66669 12.6667C1.49719 12.4102 0.666687 11.7608 0.666687 11C0.666687 10.2393 1.49719 9.58984 2.66669 9.33337" stroke-linecap="round" stroke="currentColor"/>
+</svg>

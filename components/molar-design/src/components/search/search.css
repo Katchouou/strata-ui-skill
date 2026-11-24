@@ -1,0 +1,38 @@
+/* ============================================================
+   SEARCH — exact replica (comp set 2074:9531)
+   255×32, bg #0B0D0E, r8, search icon + placeholder + clear.
+   Outline/Fill · Rest/Hover(border #51A2FF@.5)/Active|Typing(border #006AFF@.8)/Disable
+   ============================================================ */
+.m-search {
+  display: inline-flex; align-items: center; gap: 6px;
+  width: 255px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid var(--molar-system-neutral-background-1); /* no visible border at rest */
+  border-radius: 8px; color: var(--molar-system-neutral-foreground-2);
+  font-size: 12px; line-height: 18px; transition: border-color .12s ease; cursor: text;
+}
+.m-search__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* #8894AE rest */
+.m-search__icon svg { width: 100%; height: 100%; display: block; }
+.m-search__input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--molar-system-neutral-foreground-2); font: inherit; caret-color: #B7BEC9; }
+.m-search__input::placeholder { color: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+/* blinking caret element for STATIC demos of active/typing (real inputs use native caret) */
+@keyframes m-caret-blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+.m-caret { display: inline-block; width: 1px; height: 18px; background: #B7BEC9; vertical-align: middle; animation: m-caret-blink 1s step-end infinite; }
+
+/* OUTLINE: border changes with state; icon brightens at active/typing */
+.m-search:not(.m-search--fill):hover, .m-search:not(.m-search--fill).is-hover { border-color: var(--system-brand-stroke-focus); }       /* #51A2FF@.5 */
+.m-search:not(.m-search--fill):focus-within, .m-search:not(.m-search--fill).is-active { border-color: var(--system-brand-background-selected-control); } /* #006AFF@.8 */
+.m-search.is-active .m-search__icon, .m-search:focus-within .m-search__icon { color: var(--molar-system-neutral-foreground-2); } /* magnifier #F2F2F2 */
+
+/* FILL: NO border ever (stays #0B0D0E). State shown via icon+text color:
+   Hover → icon+text #F2F2F2 · Active → icon #F2F2F2 · Typing → all #F2F2F2 */
+.m-search--fill, .m-search--fill.is-hover, .m-search--fill.is-active, .m-search--fill:focus-within { border-color: var(--molar-system-neutral-background-1); }
+.m-search--fill.is-hover .m-search__icon, .m-search--fill:hover .m-search__icon { color: var(--molar-system-neutral-foreground-2); }
+.m-search--fill.is-hover .m-search__input::placeholder, .m-search--fill:hover .m-search__input::placeholder { color: var(--molar-system-neutral-foreground-2); }
+
+/* Disable: dim + NO hover */
+.m-search.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+/* clear-X: hidden by default, shown ONLY when there is typed content (.is-typing / .has-value) */
+.m-search__clear { width: 14px; height: 14px; flex: none; display: none; cursor: pointer; border: none; background: none; padding: 0; color: var(--molar-system-neutral-foreground-3); }
+.m-search__clear svg { width: 100%; height: 100%; display: block; }
+.m-search.is-typing .m-search__clear, .m-search.has-value .m-search__clear { display: inline-flex; }

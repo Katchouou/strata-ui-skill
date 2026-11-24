@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+.env
+.env.*
+
+# A nested component snapshot is intentionally source-only.
+components/molar-design/.git/
+

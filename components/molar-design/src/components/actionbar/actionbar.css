@@ -1,0 +1,28 @@
+/* ---------- Action bar (2125:1016): floating bulk-action bar on multi-select ----------
+   Container: flex row · pad 6×12 · gap4 · bg #242628 · radius8 · drop-shadow 0 4 8.3 rgba(49,53,62,.2).
+   Count pill: pad 4×8 · gap10 · bg #101112 · radius8 · text #51A2FF 12/500.
+   Action btn: pad 6×12 · gap4 · bg #17191A · stroke #323638 1px · radius8 · text #F2F2F2 12/400 · h24.
+   Close X: 12×12 · #AAAAAA. */
+.m-actionbar {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 12px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-radius: 8px;
+  box-shadow: 0 4px 8.3px rgba(49,53,62,0.2);
+  width: max-content;
+}
+/* count pill: Figma bg fill is visible:false → NO background, just blue text + padding */
+.m-actionbar__count {
+  display: inline-flex; align-items: center; height: 28px;
+  padding: 4px 8px; box-sizing: border-box;
+  background: transparent; border-radius: 8px;
+  font-size: 12px; line-height: 20px; font-weight: 500;
+  color: #51A2FF; white-space: nowrap;
+}
+/* action buttons reuse the real small outline Button (.m-btn.m-btn--outline.m-btn--sm) */
+.m-actionbar__close {
+  width: 12px; height: 12px; flex: none; display: inline-flex; margin-left: 4px;
+  border: none; background: transparent; padding: 0; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-actionbar__close svg { width: 12px; height: 12px; display: block; }

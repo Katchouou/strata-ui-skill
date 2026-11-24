@@ -1,0 +1,34 @@
+/* ============================================================
+   MOLAR — Base: reset + generic layout helpers.
+   Copied verbatim from the replicated design-system.css.
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  color: var(--molar-system-neutral-foreground-2);      /* #F2F2F2 */
+  /* Inter first so latin/numerals use it; PingFang SC covers CJK glyphs */
+  font-family: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+::placeholder { color: var(--molar-system-neutral-foreground-5); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--system-neutral-background-button); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* numerals / latin use Inter first */
+.m-num { font-family: "Inter", "PingFang SC", sans-serif; }
+
+/* ============================================================
+   Generic helpers
+   ============================================================ */
+.m-row { display: flex; align-items: center; gap: 8px; }
+.m-col { display: flex; flex-direction: column; gap: 8px; }
+.m-between { justify-content: space-between; }
+.m-grow { flex: 1; min-width: 0; }
+.m-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "F01",
+      "component": "Field/Input",
+      "scenario": "Caption和Error独立并存",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "全部表单",
+      "recommendation": "保留此代码能力证据；新页面按FORM-FEEDBACK-001分流，不默认追加Field.error",
+      "evidence": [
+        {
+          "path": "src/components/field/Field.tsx",
+          "line": 39,
+          "anchor": "{invalid &&"
+        },
+        {
+          "path": "src/components/field/Field.tsx",
+          "line": 40,
+          "anchor": "{description != null"
+        },
+        {
+          "path": "src/components/field/index.md",
+          "line": 54,
+          "anchor": "`error`"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "component": "Field/Input",
+      "scenario": "错误外观不会由Field.error自动传播",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "字段错误反馈",
+      "recommendation": "Input.status独立控制外观；错误原因展示按FORM-FEEDBACK-001，不再一律同时接Field.error",
+      "evidence": [
+        {
+          "path": "src/components/input/Input.tsx",
+          "line": 37,
+          "anchor": "const isError = status"
+        },
+        {
+          "path": "src/components/field/index.md",
+          "line": 66,
+          "anchor": "同时写"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "component": "Input",
+      "scenario": "disabled/readOnly与allowClear组合",
+      "status": "CONFLICT",
+      "risk": "High",
+      "impact": "只读或禁用数据可能被清空",
+      "recommendation": "页面按任务避开clear组合，组件修复提请批准",
+      "evidence": [
+        {
+          "path": "src/components/input/Input.tsx",
+          "line": 44,
+          "anchor": "const handleClear"
+        },
+        {
+          "path": "src/components/input/Input.tsx",
+          "line": 89,
+          "anchor": "onClick={handleClear}"
+        },
+        {
+          "path": "src/components/input/interface.ts",
+          "line": 1,
+          "anchor": "InputHTMLAttributes"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "component": "Input",
+      "scenario": "Focus+Error优先级",
+      "status": "CODE_ONLY",
+      "risk": "Medium",
+      "impact": "字段视觉反馈",
+      "recommendation": "运行检查Outline红边和Fill背景；全局优先级未批准",
+      "evidence": [
+        {
+          "path": "src/components/input/input.css",
+          "line": 23,
+          "anchor": ".m-input:focus-within"
+        },
+        {
+          "path": "src/components/input/input.css",
+          "line": 24,
+          "anchor": ".m-input.is-error { border-color"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "component": "Field",
+      "scenario": "required不自动约束输入",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "必填校验",
+      "recommendation": "页面根据真实规则传native required或业务校验",
+      "evidence": [
+        {
+          "path": "src/components/field/Field.tsx",
+          "line": 28,
+          "anchor": "{required &&"
+        },
+        {
+          "path": "src/components/field/interface.ts",
+          "line": 12,
+          "anchor": "Red asterisk"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "component": "Field/Input",
+      "scenario": "帮助文字/错误ARIA关联",
+      "status": "UNDEFINED",
+      "risk": "Medium",
+      "impact": "读屏获取错误上下文",
+      "recommendation": "在具体页面接描述ID；公共自动关联方案需要批准",
+      "evidence": [
+        {
+          "path": "src/components/field/Field.tsx",
+          "line": 37,
+          "anchor": "const messages"
+        },
+        {
+          "path": "src/components/input/Input.tsx",
+          "line": 77,
+          "anchor": "aria-invalid"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "component": "Input",
+      "scenario": "默认验证时机与页面级校验",
+      "status": "UNDEFINED",
+      "risk": "High",
+      "impact": "输入/提交业务语义",
+      "recommendation": "结合任务确认触发策略，caption不作为条件",
+      "evidence": [
+        {
+          "path": "src/components/input/interface.ts",
+          "line": 1,
+          "anchor": "InputHTMLAttributes"
+        },
+        {
+          "path": "src/components/field/index.md",
+          "line": 54,
+          "anchor": "不会自动"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "component": "Input",
+      "scenario": "Success/Warning/Loading作为内置Input状态",
+      "status": "NOT_APPLICABLE",
+      "risk": "Low",
+      "impact": "API选择",
+      "recommendation": "使用实际status枚举，页面反馈另行组合",
+      "evidence": [
+        {
+          "path": "src/components/input/interface.ts",
+          "line": 16,
+          "anchor": "status?: 'default' | 'error'"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "component": "Button/Dialog/Toast",
+      "scenario": "请求等待与防重复提交",
+      "status": "UNDEFINED",
+      "risk": "High",
+      "impact": "保存和重试",
+      "recommendation": "页面pending guard+disabled+反馈，保留输入",
+      "evidence": [
+        {
+          "path": "src/components/button/interface.ts",
+          "line": 29,
+          "anchor": "ButtonProps"
+        },
+        {
+          "path": "src/components/dialog/interface.ts",
+          "line": 46,
+          "anchor": "onOk?"
+        },
+        {
+          "path": "src/components/toast/Toast.tsx",
+          "line": 130,
+          "anchor": "loading: (c, o)"
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "component": "Dialog",
+      "scenario": "焦点锁定、恢复、Esc",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "所有模态交互",
+      "recommendation": "复用已有Dialog并测试嵌套菜单",
+      "evidence": [
+        {
+          "path": "src/components/dialog/Dialog.tsx",
+          "line": 112,
+          "anchor": "if (e.key === 'Escape'"
+        },
+        {
+          "path": "src/components/dialog/Dialog.tsx",
+          "line": 131,
+          "anchor": "previous?.focus"
+        },
+        {
+          "path": "src/components/dialog/index.md",
+          "line": 91,
+          "anchor": "Tab 只在弹窗内循环"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "component": "Dropdown",
+      "scenario": "弹出层限高、翻转、Esc层级",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "小视口与嵌套弹层",
+      "recommendation": "复用useFloating/useDismiss能力，验证具体布局",
+      "evidence": [
+        {
+          "path": "src/utils/floating.tsx",
+          "line": 19,
+          "anchor": "FIT_MIN_HEIGHT"
+        },
+        {
+          "path": "src/utils/floating.tsx",
+          "line": 117,
+          "anchor": "layers[layers.length - 1].dismiss()"
+        },
+        {
+          "path": "src/components/dropdown/index.md",
+          "line": 13,
+          "anchor": "弹层通用行为"
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "component": "Table",
+      "scenario": "空/加载/失败/权限页面状态",
+      "status": "UNDEFINED",
+      "risk": "High",
+      "impact": "数据页面完整性",
+      "recommendation": "在页面状态层组合，不杜撰Table props",
+      "evidence": [
+        {
+          "path": "src/components/table/Table.tsx",
+          "line": 117,
+          "anchor": "rows.map"
+        },
+        {
+          "path": "src/components/table/interface.ts",
+          "line": 45,
+          "anchor": "TableProps"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "component": "FilterPanel",
+      "scenario": "草稿与应用分离",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "筛选任务",
+      "recommendation": "编辑条件不直接改变已应用列表",
+      "evidence": [
+        {
+          "path": "src/components/filter/FilterPanel.tsx",
+          "line": 143,
+          "anchor": "onApply?."
+        },
+        {
+          "path": "src/components/filter/index.md",
+          "line": 130,
+          "anchor": "先存为草稿"
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "component": "NodeCard",
+      "scenario": "readOnly只改变外观",
+      "status": "CONFIRMED",
+      "risk": "High",
+      "impact": "节点权限",
+      "recommendation": "权限逻辑独立控制回调",
+      "evidence": [
+        {
+          "path": "src/components/nodecard/NodeCard.tsx",
+          "line": 42,
+          "anchor": "readOnly && 'is-readonly'"
+        },
+        {
+          "path": "src/components/nodecard/index.md",
+          "line": 108,
+          "anchor": "只降低透明度"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "component": "NodeCard",
+      "scenario": "点击取消与空白清空",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "工作流选择",
+      "recommendation": "页面可空ID，不fallback到首节点",
+      "evidence": [
+        {
+          "path": "playground/demos/NodeCardDemo.tsx",
+          "line": 86,
+          "anchor": "cur === n.key ? null"
+        },
+        {
+          "path": "src/components/nodecard/index.md",
+          "line": 35,
+          "anchor": "点同一张卡取消"
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "component": "Common Layout",
+      "scenario": "Figma尺寸与React差异",
+      "status": "CONFLICT",
+      "risk": "Medium",
+      "impact": "Header/SidePanel/NodeFlow",
+      "recommendation": "保留测量与差异记录，公共组件修改需批准",
+      "evidence": [
+        {
+          "path": "references/common-layout/layouts.md",
+          "line": 116,
+          "anchor": "当前设计与 React 实现差异"
+        },
+        {
+          "path": "references/common-layout/react-workflow-regression.json",
+          "line": 66,
+          "anchor": "panelTabs"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "component": "Common Layout",
+      "scenario": "未定义的全局小屏断点",
+      "status": "UNDEFINED",
+      "risk": "Medium",
+      "impact": "响应式",
+      "recommendation": "区分具体实现假设与Figma依据",
+      "evidence": [
+        {
+          "path": "references/common-layout/layouts.md",
+          "line": 114,
+          "anchor": "不能声称Figma已定义"
+        }
+      ]
+    },
+    {
+      "id": "DOC01",
+      "component": "Input/Select",
+      "scenario": "Select后续提供的陈旧说明",
+      "status": "CONFLICT",
+      "risk": "Low",
+      "impact": "组件检索",
+      "recommendation": "采用当前导出，文档修订记录为建议",
+      "evidence": [
+        {
+          "path": "src/components/input/index.md",
+          "line": 88,
+          "anchor": "后续批次提供"
+        },
+        {
+          "path": "src/index.ts",
+          "line": 106,
+          "anchor": "Menu, Dropdown, Select"
+        }
+      ]
+    },
+    {
+      "id": "FORM-FEEDBACK-001",
+      "component": "Field/Input/Tooltip",
+      "scenario": "已批准错误展示与组件调用文档对齐",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "后续表单原型；不自动迁移现有页面",
+      "recommendation": "按已批准矩阵分流，不新增下方错误行",
+      "evidence": [
+        {
+          "path": "references/audit/input-state-rules.md",
+          "line": 26,
+          "anchor": "已批准"
+        },
+        {
+          "path": "src/components/field/index.md",
+          "line": 66,
+          "anchor": "同时写"
+        }
+      ],
+      "previousFinding": "旧文档同时写Field.error与Input.status的默认要求已同步"
+    },
+    {
+      "id": "INPUT-ERROR-TEXT-001",
+      "component": "Input",
+      "scenario": "错误态只改描边，输入文字和占位文字原色",
+      "status": "CONFIRMED",
+      "risk": "Medium",
+      "impact": "outline错误展示",
+      "recommendation": "按INPUT-ERROR-COLOR-001；组件错误染字冲突已修复",
+      "evidence": [
+        {
+          "path": "src/components/input/input.css",
+          "line": 44,
+          "anchor": "Approved error presentation"
+        },
+        {
+          "path": "references/audit/input-state-rules.md",
+          "line": 45,
+          "anchor": "用户进一步明确"
+        }
+      ],
+      "previousFinding": "原错误文字/placeholder染红冲突，用户明确批准后修复"
+    }
+  ]
+}

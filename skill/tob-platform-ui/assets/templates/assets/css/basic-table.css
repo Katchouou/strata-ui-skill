@@ -1,0 +1,7 @@
+.basic-table-page .query-compact .query-field>input[name="name"]{width:200px;flex-basis:200px}
+.basic-table-page .query-compact .query-field>input[name="code"]{width:160px;flex-basis:160px}
+.basic-table-page .basic-example-table{width:100%;min-width:1112px;table-layout:fixed}
+.basic-example-table td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.basic-example-table .operation-column{overflow:visible}
+.basic-example-table .table-actions{gap:16px;white-space:nowrap}
+@media(max-width:700px){.basic-table-page .query-compact .query-field>input[name]{width:0;flex:1}}

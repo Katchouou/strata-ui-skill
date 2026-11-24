@@ -1,0 +1,73 @@
+{
+  "viewport": [
+    1440,
+    900
+  ],
+  "header": {
+    "x": 20,
+    "y": 20,
+    "width": 1400,
+    "height": 52
+  },
+  "navigation": {
+    "x": 20,
+    "y": 84,
+    "width": 162,
+    "height": 796
+  },
+  "content": {
+    "x": 194,
+    "y": 84,
+    "width": 1226,
+    "height": 796
+  },
+  "panel": {
+    "x": 1162,
+    "y": 92,
+    "width": 250,
+    "height": 780
+  },
+  "flow": {
+    "x": 727,
+    "y": 154,
+    "width": 160,
+    "height": 704
+  },
+  "node": {
+    "x": 727,
+    "y": 256,
+    "width": 160,
+    "height": 80
+  },
+  "compact": {
+    "x": 764,
+    "y": 154,
+    "width": 86,
+    "height": 42
+  },
+  "zoomBar": {
+    "x": 206,
+    "y": 828,
+    "width": 175,
+    "height": 40
+  },
+  "zoomInput": {
+    "x": 282,
+    "y": 836,
+    "width": 55,
+    "height": 24
+  },
+  "nameInput": {
+    "x": 1178,
+    "y": 174,
+    "width": 218,
+    "height": 90
+  },
+  "panelTabs": {
+    "x": 1178,
+    "y": 108,
+    "width": 218,
+    "height": 24
+  },
+  "fieldLabelFont": "14px"
+}

@@ -1,0 +1,93 @@
+/* ============================================================
+   TOOL · AUDIO / VIDEO PLAYER — verbatim from reference/assets/css/design-system.css
+   (lines 1372–1420), then React additions (real media, hover / focus, seekable bar).
+   ============================================================ */
+/* Component Preview — Audio / Video player (node 2878:52760). r4.
+   component name header (h32 #17191A, icon + name #F2F2F2) +
+   component content (#0B0D0E pad8): settings = button row + time + progress bar. */
+.m-avplayer { display: flex; flex-direction: column; width: 554px; box-sizing: border-box; border-radius: 4px; overflow: hidden; }
+.m-avplayer__name {
+  display: flex; align-items: center; gap: 4px; height: 32px; padding: 4px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); border: 1px solid var(--molar-system-neutral-stroke-1); /* #17191A / #242628 */
+}
+.m-avplayer__name-ic {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+.m-avplayer__name-ic svg { width: 12px; height: 12px; display: block; }
+.m-avplayer__name-text { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+.m-avplayer__content {
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: 348px;
+  padding: 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-top: none;
+}
+.m-avplayer__settings { display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px; box-sizing: border-box; }
+.m-avplayer__controls { display: flex; align-items: center; justify-content: space-between; }
+.m-avplayer__btns { display: inline-flex; align-items: center; gap: 8px; }
+/* play/pause — 24×24, r4, 1px #242628 */
+.m-avplayer__play {
+  width: 24px; height: 24px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 4px; background: transparent; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-avplayer__play svg { width: 10px; height: 10px; flex: none; display: block; }
+/* small control icon buttons — 24×24 r4, 0.75px #242628 border */
+.m-avplayer__ctrl {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: 0.75px solid var(--molar-system-neutral-stroke-1); border-radius: 4px; background: transparent; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-avplayer__ctrl svg { width: 12px; height: 12px; display: block; }
+/* speed selector "1x ▾" — auto width, r4 1px #242628, pad 2×8 */
+.m-avplayer__speed {
+  display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 2px 8px; box-sizing: border-box;
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 4px; background: transparent; cursor: pointer;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-avplayer__speed svg { width: 12px; height: 12px; display: block; }
+.m-avplayer__time { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+.m-avplayer__progress { position: relative; height: 10px; display: flex; align-items: center; }
+.m-avplayer__track { position: relative; height: 4px; width: 100%; border-radius: 22px; background: var(--molar-system-neutral-background-3); } /* #17191A */
+.m-avplayer__fill { position: absolute; left: 0; top: 0; height: 4px; border-radius: 22px; background: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+.m-avplayer__cursor { position: absolute; top: -3px; width: 2px; height: 10px; border-radius: 999px; background: #FFFFFF; }
+
+/* ---------- Additions ---------- */
+.m-avplayer audio { display: none; }
+/* video fills the content area above the controls (content keeps its 348 min height) */
+.m-avplayer__media {
+  flex: 1 1 0; min-height: 0; width: 100%; height: 0; display: block; margin-bottom: 8px;
+  object-fit: contain; background: transparent; cursor: pointer;
+}
+.m-avplayer__play, .m-avplayer__ctrl, .m-avplayer__speed { transition: background-color .12s, color .12s; }
+.m-avplayer__play:hover, .m-avplayer__ctrl:hover, .m-avplayer__speed:hover,
+.m-avplayer__speed[aria-expanded="true"] { background: var(--system-neutral-overlay-hover); }
+.m-avplayer__play:focus-visible, .m-avplayer__ctrl:focus-visible, .m-avplayer__speed:focus-visible {
+  outline: none; border-color: var(--system-brand-foreground-focus-select);
+}
+/* repeat on */
+.m-avplayer__ctrl.is-on { color: var(--system-brand-foreground-focus-select); } /* #51A2FF */
+.m-avplayer__speed svg { transition: transform .12s; }
+.m-avplayer__speed[aria-expanded="true"] svg { transform: rotate(180deg); }
+.m-avplayer__time { font-variant-numeric: tabular-nums; }
+/* speed menu hugs its short labels (0.5x … 2x) instead of the 180 Regular min-width */
+.m-menu.m-avplayer__speedmenu { min-width: 0; }
+/* seek bar: the whole 10px row is the hit area */
+.m-avplayer__progress { cursor: pointer; touch-action: none; outline: none; }
+.m-avplayer__progress:focus-visible .m-avplayer__track { box-shadow: 0 0 0 1px var(--system-brand-foreground-focus-select); }
+.m-avplayer.is-disabled .m-avplayer__progress { cursor: default; }
+/* fullscreen (video ⤢): the player fills the screen, the video takes the free height */
+/* 展示标题 off: no name row, the content box closes its own top edge */
+.m-avplayer--noname .m-avplayer__content { border-top: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 4px; }
+/* fill: inside a parent slot (ToolCanvas preview). No own width / outer strokes; the name row
+   keeps its bottom line. Audio body 237 high as in Figma Component Preview (2190:27530); the video
+   picture takes its own aspect ratio instead of sharing a fixed height. */
+.m-avplayer.m-avplayer--fill { width: auto; border-radius: 0; }
+.m-avplayer--fill .m-avplayer__name { border-width: 0 0 1px; }
+.m-avplayer--fill .m-avplayer__content,
+.m-avplayer--fill.m-avplayer--noname .m-avplayer__content { flex: 1 0 auto; min-height: 0; border: 0; border-radius: 0; }
+.m-avplayer--fill.m-avplayer--audio .m-avplayer__content { min-height: 237px; }
+.m-avplayer--fill .m-avplayer__media { flex: none; height: auto; max-height: 480px; }
+.m-avplayer--fill:fullscreen .m-avplayer__media { flex: 1 1 0; height: 0; max-height: none; }
+.m-avplayer:fullscreen { width: 100%; height: 100%; border-radius: 0; }
+.m-avplayer:fullscreen .m-avplayer__content { flex: 1; }

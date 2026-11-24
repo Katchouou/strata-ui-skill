@@ -1,0 +1,83 @@
+/* ============================================================
+   BUTTON — exact replica of component page (node 2002:2669), 44 variants
+   Base: radius 8, font 12/400, padding 6×12, gap 4, text #F2F2F2, minW80
+   Signature: most styles carry an inner-shadow highlight
+     inset 0 -2px 13.4px rgba(14,56,88,.17)  (Outline is the exception)
+   Type:   Text (default) · Icon only (--icon, square)
+   Style:  Primary · Secondary · Subtle Grey(--subtle) · Transparency(--ghost) · Outline · Icon fill(--iconfill)
+   State:  Rest / :hover|.is-hover / :active|.is-pressed / :disabled|.is-disabled
+   Size:   Large h32(default) · Medium h28(--md) · MediumMedium h16(--mm, icon) · Small h24(--sm)
+   Boolean: Icon (leading icon) · Chevron (--chevron, trailing ⌄)
+   ============================================================ */
+.m-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; /* icon↔label gap = 8 (Figma inner frame) */
+  min-width: 80px; height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  border: 1px solid transparent; white-space: nowrap;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  background: transparent;
+  box-shadow: inset 0 -2px 13.4px -2px rgba(14,56,88,0.17); /* signature highlight */
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.m-btn__icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__icon svg { width: 100%; height: 100%; display: block; }
+.m-btn__chevron { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__chevron svg { width: 100%; height: 100%; display: block; }
+.m-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--system-brand-stroke-focus); }
+
+/* sizes */
+.m-btn--md { height: 28px; }
+.m-btn--sm { height: 24px; }
+
+/* Primary: rest/pressed #006AFF · hover rgba(0,106,255,.8) */
+.m-btn--primary { background: var(--system-brand-background-primary); }
+.m-btn--primary:hover, .m-btn--primary.is-hover { background: var(--system-brand-background-selected-control); }
+.m-btn--primary:active, .m-btn--primary.is-pressed { background: var(--system-brand-background-primary); }
+
+/* Secondary: rest/pressed #2D3036 · hover #242628 */
+.m-btn--secondary { background: var(--system-neutral-background-button); }
+.m-btn--secondary:hover, .m-btn--secondary.is-hover { background: var(--molar-system-neutral-background-4); }
+.m-btn--secondary:active, .m-btn--secondary.is-pressed { background: var(--system-neutral-background-button); }
+
+/* Outline: bg #17191A border #323638 · hover border #5C5C63 · pressed bg #101112 (NO inner shadow) */
+.m-btn--outline { background: var(--molar-system-neutral-background-3); border-color: var(--molar-system-neutral-stroke-2); box-shadow: none; }
+.m-btn--outline:hover, .m-btn--outline.is-hover { border-color: var(--system-neutral-stroke-3); }
+.m-btn--outline:active, .m-btn--outline.is-pressed { background: var(--molar-system-neutral-background-2); border-color: var(--molar-system-neutral-stroke-2); }
+
+/* Transparency (ghost): rest text #8894AE · hover/pressed text #F2F2F2, transparent bg */
+.m-btn--ghost { background: transparent; color: var(--molar-system-neutral-foreground-4); }
+.m-btn--ghost:hover, .m-btn--ghost.is-hover { color: var(--molar-system-neutral-foreground-2); }
+.m-btn--ghost:active, .m-btn--ghost.is-pressed { color: var(--molar-system-neutral-foreground-2); }
+/* brand-text ghost (e.g. 添加团队 / 新建任务, component 2102:7617): transparent bg, brand-blue icon+text.
+   rest #51A2FF · hover #006CFF (brighter brand) · pressed back to brand · disabled .4 */
+.m-btn--brandtext { background: transparent; color: #51A2FF; }
+.m-btn--brandtext .m-btn__icon { color: #51A2FF; }
+.m-btn--brandtext:hover, .m-btn--brandtext.is-hover { color: #006CFF; }
+.m-btn--brandtext:hover .m-btn__icon, .m-btn--brandtext.is-hover .m-btn__icon { color: #006CFF; }
+.m-btn--brandtext:active, .m-btn--brandtext.is-pressed { color: var(--system-brand-background-primary); } /* #006AFF */
+.m-btn--brandtext:active .m-btn__icon, .m-btn--brandtext.is-pressed .m-btn__icon { color: var(--system-brand-background-primary); }
+.m-btn--brandtext:disabled, .m-btn--brandtext.is-disabled { opacity: .4; cursor: not-allowed; }
+
+/* Subtle Grey (icon btn): icon #AAAAAA · rest transparent · hover rgba(136,148,174,.1) · pressed rgba(100,107,120,.2) */
+.m-btn--subtle { background: transparent; color: var(--molar-system-neutral-foreground-3); } /* icon #AAAAAA */
+.m-btn--subtle:hover, .m-btn--subtle.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-btn--subtle:active, .m-btn--subtle.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+
+/* Icon fill: filled grey chip rgba(100,107,120,.2), icon #AAAAAA */
+.m-btn--iconfill { --icon-fill: var(--molar-primitive-node-status-original-subtle); background: var(--icon-fill); color: var(--molar-system-neutral-foreground-3); }
+.m-btn--iconfill:not(:disabled):is(:hover,.is-hover) { background: linear-gradient(var(--icon-fill), var(--icon-fill)), var(--icon-fill); color: var(--molar-system-neutral-foreground-2); }
+
+/* icon-only square (width follows height per size) */
+.m-btn--icon { min-width: 0; width: 32px; padding: 0; }
+.m-btn--icon.m-btn--md { width: 28px; }
+.m-btn--icon.m-btn--sm { width: 24px; }
+.m-btn--icon.m-btn--mm { width: 16px; height: 16px; }
+
+/* Disable = whole component opacity 0.4 (not a color swap) — matches Figma */
+.m-btn:disabled, .m-btn.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+/* ---------- React additions (design feedback) ----------
+   Transparency / Subtle Grey / brandText have NO container color: the inner-shadow highlight
+   read as a dark block on dark panels, so these three drop it in every state.
+   Subtle Grey keeps its hover / pressed grey fill. Focus ring (.m-btn:focus-visible) still wins. */
+.m-btn--ghost:not(:focus-visible), .m-btn--subtle:not(:focus-visible), .m-btn--brandtext:not(:focus-visible) { box-shadow: none; }

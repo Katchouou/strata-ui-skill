@@ -1,0 +1,124 @@
+/* ============================================================
+   SELECT + DROPDOWN MENU — (comp page Dropdown Items)
+   Trigger = input-like h32. Menu item h32, radius8, pad 8×12,
+   rest text #AAAAAA, hover bg rgba(136,148,174,.1) + text #F2F2F2,
+   selected = primary.
+   ============================================================ */
+.m-select {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 80px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1);
+  border-radius: 8px; cursor: pointer; font-size: 12px;
+  color: var(--molar-system-neutral-foreground-2);
+  transition: border-color .12s ease;
+}
+.m-select:hover, .m-select.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-select.is-open, .m-select.is-focus { border-color: var(--system-brand-background-selected-control); }
+.m-select__placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-select__caret { width: 16px; height: 16px; flex: none; color: var(--molar-system-neutral-foreground-4); transition: transform .12s; }
+.m-select__caret svg { width: 100%; height: 100%; display: block; }
+.m-select.is-open .m-select__caret { transform: rotate(180deg); }
+
+/* ---- Menu container (reference): radius8, pad4, item gap2, shadow y4 blur8.3 rgba(85,90,102,.08).
+   WIDTH ADAPTS to the trigger width (don't hardcode wide) — EXCEPT Regular which is
+   content-sized. Base .m-menu bg #101112; the React panels override it below. ---- */
+.m-menu {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  box-shadow: 0 4px 8.3px rgba(85,90,102,0.08);
+  min-width: 180px;
+}
+/* ---- Menu item: h32, radius8, pad 8×12, font12, inner gap10 ----
+   rest text #AAAAAA → hover bg rgba(136,148,174,.1) + text #F2F2F2 ---- */
+.m-menu__item {
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 8px 12px;
+  border-radius: 8px; font-size: 12px; line-height: 18px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-menu__item:hover, .m-menu__item.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item:active, .m-menu__item.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item.is-disabled { color: var(--molar-system-neutral-foreground-5); cursor: not-allowed; }
+.m-menu__item .m-menu__grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-menu__item .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__item .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+/* Single-select: check mark on the right when selected */
+.m-menu__check { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-2); opacity: 0; }
+.m-menu__check svg { width: 100%; height: 100%; display: block; }
+.m-menu__item.is-selected .m-menu__check { opacity: 1; }
+/* Second level (L2) items indent */
+.m-menu__item--l2 { padding-left: 32px; }
+/* Multi-select: leading checkbox (reuse .m-checkbox box) */
+.m-menu__item .m-checkbox__box { margin: 0; }
+
+/* Header (group title): h24, pad 2×12, text #8894AE. Clickable → collapse its group.
+   Trailing caret rotates -90° when collapsed; grouped items get .is-hidden. */
+.m-menu__header {
+  display: flex; align-items: center; gap: 10px; height: 24px; padding: 2px 12px;
+  font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; user-select: none;
+}
+.m-menu__header .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__header .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+.m-menu__hcaret { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); transition: transform .15s; }
+.m-menu__hcaret svg { width: 100%; height: 100%; display: block; }
+.m-menu__header.is-collapsed .m-menu__hcaret { transform: rotate(-90deg); }
+.m-menu__item.is-hidden, .m-menu__divider.is-hidden { display: none; }
+
+/* Divider line #242628, with 8×12 breathing room (h via margin) */
+.m-menu__divider { height: 1px; margin: 4px 12px; background: var(--molar-system-neutral-stroke-1); }
+
+/* Button-type item (inline new-item): h28, text/icon #51A2FF → hover #006AFF → pressed 50% */
+.m-menu__btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 6px 12px;
+  border: none; background: transparent; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-brand-foreground-focus-select, #51A2FF);
+}
+.m-menu__btn .m-menu__icon { width: 16px; height: 16px; color: currentColor; }
+.m-menu__btn:hover { color: var(--system-brand-background-primary); } /* #006AFF */
+.m-menu__btn:active { color: rgba(81,162,255,0.5); }
+
+/* ---------- React additions (not in design-system.css) ----------
+   Panel container, list and search row: copied from the _accept-dropdown.html page styles.
+   The search row is a real <input> here (the reference shows a placeholder <span>). */
+/* Live Figma (Outline 2102:7827 / Fill 2102:8113 / Regular 2940:57995): 1px #242628 INSIDE
+   stroke (content starts at 4 + 1), no drop shadow. */
+.m-menu--panel { background: var(--molar-system-neutral-background-4); border: 1px solid var(--molar-system-neutral-stroke-1); box-shadow: none; } /* #242628 */
+.m-menu--outline { background: var(--molar-system-neutral-background-1); border-color: var(--molar-system-neutral-background-1); } /* #0B0D0E fill + stroke */
+.m-menu--fill .m-menu__divider { background: var(--molar-system-neutral-stroke-2); } /* #323638 */
+/* Dark Regular (Figma 3143:6997): #0B0D0E fill + 1px INSIDE stroke, rows same as Regular.
+   Used when the trigger sits in a panel whose color would merge with #242628. */
+.m-menu--dark { background: var(--molar-system-neutral-background-1); border-color: var(--molar-system-neutral-background-1); } /* #0B0D0E */
+.m-menu__list { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.m-menu__icon svg { width: 100%; height: 100%; display: block; }
+/* Search row = the Search component (Figma Outline 2102:7711 / Fill 2102:8114 are Search instances),
+   full width. Outline keeps its states (hover #51A2FF@.5 / focus #006AFF@.8 border). In a Fill menu
+   the Search Fill instance is #17191A with no border (Figma override). */
+.m-menu .m-menu__search { width: auto; align-self: stretch; }
+.m-menu--fill .m-search.m-menu__search { background: var(--molar-system-neutral-background-3); border-color: var(--molar-system-neutral-background-3); } /* #17191A */
+/* nothing matches the search text */
+.m-menu__empty { padding: 8px 12px; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-5); }
+/* long lists scroll inside the panel (maxHeight prop) */
+.m-menu__scroll { overflow-y: auto; }
+/* Dropdown: wrapper around any trigger element */
+.m-dropdown-trigger { display: inline-flex; }
+/* A box trigger (Select) fills its container like an input (Figma: FILL); a fixed width set with
+   style={{ width }} still wins. Button triggers keep their own width. */
+.m-dropdown-trigger:has(> .m-select) { display: flex; min-width: 0; }
+.m-dropdown-trigger > .m-select { flex: 1 1 auto; min-width: 0; }
+.m-dropdown-trigger > .m-select[style*="width"] { flex: none; }
+/* Select trigger: value text left-aligned with ellipsis; disabled like the other controls */
+.m-select { font-family: inherit; text-align: left; }
+.m-select__value, .m-select__placeholder { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-select.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+/* "+ 新建任务" row inside a menu spans the full width (reference: inline style on the button) */
+.m-menu > .m-menu__btn, .m-menu__list > .m-menu__btn { width: 100%; justify-content: flex-start; flex: none; }
+/* dividers and the search row never shrink when the menu scrolls */
+.m-menu__divider, .m-menu__search { flex: none; }
+/* matchWidth (box triggers): the menu is exactly as wide as the box, even below the 180 minimum */
+.m-floating--match > .m-menu { min-width: 0; }
+/* Inside a shrunk floating panel (not enough room below): the list scrolls, the search row stays */
+.m-floating--fit > .m-menu { overflow-y: auto; }
+.m-floating--fit > .m-menu--outline, .m-floating--fit > .m-menu--fill { overflow: hidden; }
+.m-floating--fit .m-menu__list { min-height: 0; flex: 0 1 auto; overflow-y: auto; }

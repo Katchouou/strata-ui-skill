@@ -1,0 +1,79 @@
+/* ==========================================================
+   MOLAR DESIGN SYSTEM — Color Tokens (Dark)
+   Source of truth: Dark.tokens.json (official Figma export)
+   Variable names are the teams own codeSyntax WEB names.
+   DO NOT rename or alter values. Regenerate from the token file.
+   ========================================================== */
+:root {
+  /* ---------- Primitive (atomic palette) ---------- */
+  --primitive-neutral-1: #FFFFFF;
+  --primitive-neutral-2: #F2F2F2;
+  --primitive-neutral-3: #AAAAAA;
+  --primitive-neutral-4: #8894AE;
+  --primitive-neutral-5: #5C5C63;
+  --primitive-neutral-6: #323638;
+  --primitive-neutral-7: #242628;
+  --primitive-neutral-8: #17191A;
+  --primitive-neutral-9: #101112;
+  --primitive-neutral-10: #0B0D0E;
+  --primitive-button-background: #2D3036;
+  --primitive-button-disabled: rgba(45, 48, 54, 0.6);
+  --molar-primitive-alpha-hover: rgba(136, 148, 174, 0.1);
+  --primitive-alpha-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-primitive-brand-primary: #006AFF;
+  --primitive-brand-focus-select: #51A2FF;
+  --primitive-brand-soft: rgba(0, 106, 255, 0.2);
+  --primitive-brand-focus-stroke: rgba(81, 162, 255, 0.5);
+  --primitive-brand-selected-control: rgba(0, 106, 255, 0.8);
+  --molar-primitive-status-error: #D44D64;
+  --primitive-status-warning: #FFA314;
+  --molar-primitive-status-paused: #AE7929;
+  --molar-primitive-status-completed: #1E9F56;
+  --molar-primitive-status-success: #44DAB9;
+  --molar-primitive-tool-image: rgba(81, 162, 255, 0.8);
+  --molar-primitive-tool-text: rgba(212, 159, 85, 0.8);
+  --molar-primitive-tool-audio: rgba(170, 127, 213, 0.8);
+  --molar-primitive-tool-point-cloud: rgba(68, 218, 185, 0.8);
+  --molar-primitive-node-status-original: #646B78;
+  --molar-primitive-node-status-original-subtle: rgba(100, 107, 120, 0.2);
+  --molar-primitive-node-status-annotation: #006AFF;
+  --molar-primitive-node-status-annotation-subtle: rgba(0, 106, 255, 0.2);
+  --molar-primitive-node-status-internal-review: #AA7FD5;
+  --molar-primitive-node-status-internal-review-subtle: rgba(170, 127, 213, 0.2);
+  --molar-primitive-node-status-review: #D49F55;
+  --molar-primitive-node-status-review-subtle: rgba(212, 159, 85, 0.2);
+  --molar-primitive-node-status-qualified: #44DAB9;
+  --molar-primitive-node-status-qualified-subtle: rgba(68, 218, 185, 0.2);
+
+  /* ---------- System (semantic — USE THESE in components) ---------- */
+  --molar-system-neutral-foreground-1: #FFFFFF;
+  --molar-system-neutral-foreground-2: #F2F2F2;
+  --molar-system-neutral-foreground-3: #AAAAAA;
+  --molar-system-neutral-foreground-4: #8894AE;
+  --molar-system-neutral-foreground-5: #5C5C63;
+  --system-neutral-foreground-disabled: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-background-1: #0B0D0E;
+  --molar-system-neutral-background-2: #101112;
+  --molar-system-neutral-background-3: #17191A;
+  --molar-system-neutral-background-4: #242628;
+  --system-neutral-background-button-disabled: rgba(45, 48, 54, 0.6);
+  --system-neutral-background-button: #2D3036;
+  --system-neutral-overlay-hover: rgba(136, 148, 174, 0.1);
+  --system-neutral-overlay-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-stroke-1: #242628;
+  --molar-system-neutral-stroke-2: #323638;
+  --system-neutral-stroke-3: #5C5C63;
+  --system-brand-background-primary: #006AFF;
+  --system-brand-background-soft: rgba(0, 106, 255, 0.2);
+  --system-brand-background-selected-control: rgba(0, 106, 255, 0.8);
+  --system-brand-foreground-focus-select: #51A2FF;
+  --system-brand-foreground-on-brand: #FFFFFF;
+  --system-brand-stroke-focus: rgba(81, 162, 255, 0.5);
+  --molar-system-status-error: #D44D64;
+  --system-status-warning: #FFA314;
+  --molar-system-status-success: #44DAB9;
+  --molar-system-status-task-in-progress: #006AFF;
+  --molar-system-status-task-paused: #AE7929;
+  --molar-system-status-task-completed: #1E9F56;
+  --system-status-task-not-started: #AAAAAA;
+}

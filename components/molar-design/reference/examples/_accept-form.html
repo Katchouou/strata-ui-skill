@@ -1,0 +1,1012 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>Form 验收</title><style>@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+/* ==========================================================
+   MOLAR DESIGN SYSTEM — Color Tokens (Dark)
+   Source of truth: Dark.tokens.json (official Figma export)
+   Variable names are the teams own codeSyntax WEB names.
+   DO NOT rename or alter values. Regenerate from the token file.
+   ========================================================== */
+:root {
+  /* ---------- Primitive (atomic palette) ---------- */
+  --primitive-neutral-1: #FFFFFF;
+  --primitive-neutral-2: #F2F2F2;
+  --primitive-neutral-3: #AAAAAA;
+  --primitive-neutral-4: #8894AE;
+  --primitive-neutral-5: #5C5C63;
+  --primitive-neutral-6: #323638;
+  --primitive-neutral-7: #242628;
+  --primitive-neutral-8: #17191A;
+  --primitive-neutral-9: #101112;
+  --primitive-neutral-10: #0B0D0E;
+  --primitive-button-background: #2D3036;
+  --primitive-button-disabled: rgba(45, 48, 54, 0.6);
+  --molar-primitive-alpha-hover: rgba(136, 148, 174, 0.1);
+  --primitive-alpha-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-primitive-brand-primary: #006AFF;
+  --primitive-brand-focus-select: #51A2FF;
+  --primitive-brand-soft: rgba(0, 106, 255, 0.2);
+  --primitive-brand-focus-stroke: rgba(81, 162, 255, 0.5);
+  --primitive-brand-selected-control: rgba(0, 106, 255, 0.8);
+  --molar-primitive-status-error: #D44D64;
+  --primitive-status-warning: #FFA314;
+  --molar-primitive-status-paused: #AE7929;
+  --molar-primitive-status-completed: #1E9F56;
+  --molar-primitive-status-success: #44DAB9;
+  --molar-primitive-tool-image: rgba(81, 162, 255, 0.8);
+  --molar-primitive-tool-text: rgba(212, 159, 85, 0.8);
+  --molar-primitive-tool-audio: rgba(170, 127, 213, 0.8);
+  --molar-primitive-tool-point-cloud: rgba(68, 218, 185, 0.8);
+  --molar-primitive-node-status-original: #646B78;
+  --molar-primitive-node-status-original-subtle: rgba(100, 107, 120, 0.2);
+  --molar-primitive-node-status-annotation: #006AFF;
+  --molar-primitive-node-status-annotation-subtle: rgba(0, 106, 255, 0.2);
+  --molar-primitive-node-status-internal-review: #AA7FD5;
+  --molar-primitive-node-status-internal-review-subtle: rgba(170, 127, 213, 0.2);
+  --molar-primitive-node-status-review: #D49F55;
+  --molar-primitive-node-status-review-subtle: rgba(212, 159, 85, 0.2);
+  --molar-primitive-node-status-qualified: #44DAB9;
+  --molar-primitive-node-status-qualified-subtle: rgba(68, 218, 185, 0.2);
+
+  /* ---------- System (semantic — USE THESE in components) ---------- */
+  --molar-system-neutral-foreground-1: #FFFFFF;
+  --molar-system-neutral-foreground-2: #F2F2F2;
+  --molar-system-neutral-foreground-3: #AAAAAA;
+  --molar-system-neutral-foreground-4: #8894AE;
+  --molar-system-neutral-foreground-5: #5C5C63;
+  --system-neutral-foreground-disabled: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-background-1: #0B0D0E;
+  --molar-system-neutral-background-2: #101112;
+  --molar-system-neutral-background-3: #17191A;
+  --molar-system-neutral-background-4: #242628;
+  --system-neutral-background-button-disabled: rgba(45, 48, 54, 0.6);
+  --system-neutral-background-button: #2D3036;
+  --system-neutral-overlay-hover: rgba(136, 148, 174, 0.1);
+  --system-neutral-overlay-disabled-foreground: rgba(242, 242, 242, 0.6);
+  --molar-system-neutral-stroke-1: #242628;
+  --molar-system-neutral-stroke-2: #323638;
+  --system-neutral-stroke-3: #5C5C63;
+  --system-brand-background-primary: #006AFF;
+  --system-brand-background-soft: rgba(0, 106, 255, 0.2);
+  --system-brand-background-selected-control: rgba(0, 106, 255, 0.8);
+  --system-brand-foreground-focus-select: #51A2FF;
+  --system-brand-foreground-on-brand: #FFFFFF;
+  --system-brand-stroke-focus: rgba(81, 162, 255, 0.5);
+  --molar-system-status-error: #D44D64;
+  --system-status-warning: #FFA314;
+  --molar-system-status-success: #44DAB9;
+  --molar-system-status-task-in-progress: #006AFF;
+  --molar-system-status-task-paused: #AE7929;
+  --molar-system-status-task-completed: #1E9F56;
+  --system-status-task-not-started: #AAAAAA;
+}
+
+/* ============================================================
+   MOLAR DESIGN SYSTEM — Components (Dark)
+   Depends on tokens.css (official color variables). Load it first.
+   Every geometric value (size / padding / gap / radius) is taken
+   1:1 from the Figma "Common Layout" sample frames — do not guess.
+   Class prefix: .m-
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  color: var(--molar-system-neutral-foreground-2);      /* #F2F2F2 */
+  /* Inter first so latin/numerals use it; PingFang SC covers CJK glyphs */
+  font-family: "Inter", "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4,p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+::placeholder { color: var(--molar-system-neutral-foreground-5); }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--system-neutral-background-button); border-radius: 999px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* numerals / latin use Inter first */
+.m-num { font-family: "Inter", "PingFang SC", sans-serif; }
+
+/* ============================================================
+   APP LAYOUT — floating card shell (from 任务设置样例)
+   Outer: bg-1, padding 20, column, gap 12
+   ============================================================ */
+.m-app {
+  display: flex; flex-direction: column;
+  gap: 12px; padding: 20px;
+  height: 100vh; overflow: hidden;
+  background: var(--molar-system-neutral-background-1);
+}
+
+/* ---------- Top Nav bar (floating rounded card) ---------- */
+.m-topnav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 12px 20px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+  flex: none;
+}
+.m-topnav__left { display: flex; align-items: center; gap: 16px; }
+.m-topnav__logo { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--molar-system-neutral-foreground-1); font-weight: 500; }
+.m-topnav__logo-mark { width: 24px; height: 24px; border-radius: 6px; background: #fff; flex: none; }
+.m-topnav__divider { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+.m-topnav__right { display: flex; align-items: center; gap: 8px; }
+.m-avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--system-neutral-background-button); flex: none; object-fit: cover; }
+
+/* ---------- Top Tabs (工作台 / 任务中心 / 团队中心) ---------- */
+.m-toptabs { display: flex; align-items: center; gap: 8px; }
+.m-toptab {
+  position: relative; display: inline-flex; align-items: center;
+  height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-toptab:hover { color: var(--molar-system-neutral-foreground-2); }
+.m-toptab.is-active { color: var(--molar-system-neutral-foreground-1); }
+.m-toptab.is-active::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 24px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 4px #006CFF;
+}
+
+/* ============================================================
+   MAIN AREA — sidebar card + content card, gap 12
+   ============================================================ */
+.m-main { display: flex; gap: 12px; flex: 1; min-height: 0; }
+
+/* ---------- Left sidebar (floating card) ---------- */
+.m-sidebar {
+  width: 162px; flex: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12px 12px 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+}
+.m-nav { display: flex; flex-direction: column; gap: 4px; }
+.m-nav__item {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 8px 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none; width: 100%; text-align: left;
+}
+.m-nav__item:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-nav__item.is-active { color: var(--molar-system-neutral-foreground-1); }
+.m-nav__item.is-active::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 24px; border-radius: 2px;
+  /* exact replica: linear gradient + outer glow (DROP_SHADOW #006CFF blur4) */
+  background: linear-gradient(180deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 4px #006CFF;
+}
+.m-nav__icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+
+/* ---------- Main content card ---------- */
+.m-content {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 12px 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* content inner horizontal padding matches sample (content items inset ~12px) */
+.m-content__row { padding: 0 12px; }
+
+/* ---------- Breadcrumb / back bar ---------- */
+.m-pagebar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px; height: 18px;
+}
+.m-pagebar__left { display: flex; align-items: center; gap: 10px; }
+.m-pagebar__title { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ---------- Switcher (segmented control). Container #101112 r8 pad4 gap4.
+   Smooth slide: a floating indicator slides under the active item. ---------- */
+.m-switcher {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border-radius: 8px;
+}
+/* sliding-indicator variant: .m-switcher--slide with a .m-switcher__ind element */
+.m-switcher--slide { position: relative; }
+.m-switcher--slide .m-switcher__ind {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  border-radius: 8px; background: var(--molar-system-neutral-background-4); /* #242628 select */
+  transition: transform .22s cubic-bezier(.4,0,.2,1), width .22s cubic-bezier(.4,0,.2,1);
+  z-index: 0;
+}
+.m-switcher--slide .m-switcher__item { position: relative; z-index: 1; background: transparent !important; }
+.m-switcher--slide .m-switcher__item.is-active { background: transparent !important; }
+.m-switcher__item {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 80px; height: 24px; padding: 4px 16px; border-radius: 8px;
+  font-size: 12px; line-height: 18px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-switcher__item:hover, .m-switcher__item.is-hover {
+  background: var(--system-neutral-background-button); /* #2D3036 hover */
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-switcher__item.is-active {
+  background: var(--molar-system-neutral-background-4); /* #242628 select */
+  color: var(--molar-system-neutral-foreground-2);
+}
+
+/* ---------- Content container (centered column, width 720) ---------- */
+.m-container {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 32px;
+  padding: 24px 12px 89px;
+}
+.m-container__col { width: 720px; max-width: 100%; display: flex; flex-direction: column; gap: 32px; }
+
+/* ---------- Setting section (title + cards) ---------- */
+.m-section { display: flex; flex-direction: column; gap: 16px; }
+.m-section__title {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 16px; line-height: 24px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-section__title .m-section__icon { width: 16px; height: 16px; color: currentColor; }
+
+/* ---------- Card (inner, uses the DEEPEST bg for contrast) ---------- */
+.m-card {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px 24px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E — deeper than container */
+  border-radius: 8px;
+}
+/* a nested raised block inside a card (e.g. task-status / statistic) */
+.m-subcard {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 8px;
+}
+
+/* ============================================================
+   FORM FIELD (from Form instance: label + input + caption)
+   ============================================================ */
+/* FORM FIELD (comp set 2312:9835) — label + input(.m-input) + optional error/description.
+   Booleans: Require(*) · Extra Info(icon) · Error Message · Description.
+   Layout: Vertical(default, label above) / Horizontal(--h, label left).
+   Type: Regular(label #AAAAAA) / Log in(--login, label #F2F2F2). */
+.m-field { display: flex; flex-direction: column; gap: 8px; }
+.m-field__label {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 14px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); /* #AAAAAA Regular */
+}
+.m-field--login .m-field__label { color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 Log in */
+.m-field__req { color: var(--molar-system-status-error); } /* #D44D64 required * */
+.m-field__info { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* extra info icon */
+.m-field__info svg { width: 100%; height: 100%; display: block; }
+.m-field__caption { font-size: 10px; line-height: 18px; color: var(--molar-system-neutral-foreground-5); } /* description #5C5C63 */
+.m-field__error   { font-size: 10px; line-height: 18px; color: var(--molar-system-status-error); } /* error #D44D64 */
+/* Horizontal layout: label column left, input right */
+.m-field--h { flex-direction: row; align-items: flex-start; gap: 12px; }
+.m-field--h .m-field__label { flex: none; width: 96px; padding-top: 7px; }
+.m-field--h .m-field__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Input — exact replica of component page (2061:4891) ----------
+   Container holds optional [icon before] + <input value> + optional [icon after].
+   Boolean parts: add/remove .m-input__icon elements (= Figma "Icon before/after").
+   Type:  default = Outline (#101112 + border #242628) · --fill (#242628, no border)
+   Size:  default = Large h32 · --sm h24
+   State: rest / :hover (border #51A2FF@.5) / :focus=typing/active (border #006AFF@.8)
+          / .is-error (border #D44D64) / disabled
+---------------------------------------------------------------- */
+.m-input {
+  display: flex; align-items: center; gap: 6px; /* inner icon↔text gap = 6 (Figma) */
+  width: 100%; min-width: 80px; max-width: 800px; /* component constraints */
+  height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 Outline */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 rest */
+  border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font-size: 14px; line-height: 20px;
+  transition: border-color .12s ease;
+  cursor: text;
+}
+/* Outline state borders: hover #51A2FF@.5 · active/typing(focus) #006AFF@.8 · error #D44D64 */
+.m-input:hover, .m-input.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-input:focus-within, .m-input.is-focus, .m-input.is-active { border-color: var(--system-brand-background-selected-control); }
+.m-input.is-error { border-color: var(--molar-system-status-error); }
+.m-input.is-disabled { opacity: .4; cursor: not-allowed; } /* whole-component 0.4 */
+.m-input.is-disabled .m-input__value { pointer-events: none; }
+
+/* Fill type: NO border in any state. Base bg #242628.
+   Hover/Active/Typing overlay a highlight layer rgba(136,148,174,0.1) ON TOP of #242628
+   (Figma stacks two fills). Rest/RestValue/Disable/Error = plain #242628.
+   Text color also shifts: placeholder #AAAAAA · value/Typing #F2F2F2 · Error #D44D64. */
+.m-input--fill { background: var(--molar-system-neutral-background-4); border-color: transparent; }
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active,
+.m-input--fill.is-error { border-color: transparent; } /* Fill never shows a border */
+/* highlight overlay on hover/active/typing: #242628 base + 10% cool-grey on top */
+.m-input--fill:hover, .m-input--fill.is-hover,
+.m-input--fill:focus-within, .m-input--fill.is-focus, .m-input--fill.is-active {
+  background:
+    linear-gradient(var(--system-neutral-overlay-hover), var(--system-neutral-overlay-hover)),
+    var(--molar-system-neutral-background-4);
+}
+.m-input--fill .m-input__value::placeholder { color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA (not #5C5C63) */
+/* Fill Error: text AND placeholder turn red #D44D64 */
+.m-input--fill.is-error .m-input__value { color: var(--molar-system-status-error); }
+.m-input--fill.is-error .m-input__value::placeholder { color: var(--molar-system-status-error); }
+/* Outline Error likewise reddens both (value + placeholder) when you want the errored content shown red */
+.m-input.is-error .m-input__value::placeholder { color: var(--molar-system-status-error); }
+
+/* Small size h24, font 12/18 (Large is 14/20) */
+.m-input--sm { height: 24px; font-size: 12px; line-height: 18px; }
+
+/* value / placeholder: placeholder #5C5C63, typed value #F2F2F2 */
+.m-input__value { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--molar-system-neutral-foreground-2); font: inherit; }
+.m-input__value::placeholder { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+.m-input.is-error .m-input__value { color: var(--molar-system-status-error); }
+/* leading icon #AAAAAA (constant); trailing/expand icon #5C5C63, turns #F2F2F2 in Active */
+.m-input__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA lead */
+.m-input__icon--after { color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 trailing (rest/hover/error/disable) */
+.m-input.is-active .m-input__icon--after, .m-input:focus-within .m-input__icon--after { color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 active */
+.m-input__icon svg { width: 100%; height: 100%; display: block; }
+.m-input__icon--clickable { cursor: pointer; }
+.m-input__icon--clickable:hover { color: var(--molar-system-neutral-foreground-2); }
+/* Clear button (Typing state): circular chip rgba(100,107,120,.2) + ✕ #AAAAAA.
+   Functional — clicking it clears the input's typed content.
+   Typically shown only while the field has content/focus. */
+.m-input__clear { width: 14px; height: 14px; flex: none; display: inline-flex; cursor: pointer; border: none; background: none; padding: 0; }
+.m-input__clear svg { width: 100%; height: 100%; display: block; }
+.m-input__clear:hover { opacity: .85; }
+
+/* textarea variant */
+.m-textarea {
+  display: block; width: 100%; min-height: 72px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2);
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-2);
+  font: 400 14px/20px inherit; font-family: inherit; resize: vertical;
+}
+.m-textarea::placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-textarea:hover { border-color: var(--system-brand-stroke-focus); }
+.m-textarea:focus { outline: none; border-color: var(--system-brand-background-selected-control); }
+
+/* ============================================================
+   BUTTON — exact replica of component page (node 2002:2669), 44 variants
+   Base: radius 8, font 12/400, padding 6×12, gap 4, text #F2F2F2, minW80
+   Signature: most styles carry an inner-shadow highlight
+     inset 0 -2px 13.4px rgba(14,56,88,.17)  (Outline is the exception)
+   Type:   Text (default) · Icon only (--icon, square)
+   Style:  Primary · Secondary · Subtle Grey(--subtle) · Transparency(--ghost) · Outline · Icon fill(--iconfill)
+   State:  Rest / :hover|.is-hover / :active|.is-pressed / :disabled|.is-disabled
+   Size:   Large h32(default) · Medium h28(--md) · MediumMedium h16(--mm, icon) · Small h24(--sm)
+   Boolean: Icon (leading icon) · Chevron (--chevron, trailing ⌄)
+   ============================================================ */
+.m-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; /* icon↔label gap = 8 (Figma inner frame) */
+  min-width: 80px; height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; line-height: 18px; font-weight: 400;
+  border: 1px solid transparent; white-space: nowrap;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  background: transparent;
+  box-shadow: inset 0 -2px 13.4px -2px rgba(14,56,88,0.17); /* signature highlight */
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.m-btn__icon { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__icon svg { width: 100%; height: 100%; display: block; }
+.m-btn__chevron { width: 16px; height: 16px; flex: none; color: currentColor; }
+.m-btn__chevron svg { width: 100%; height: 100%; display: block; }
+.m-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--system-brand-stroke-focus); }
+
+/* sizes */
+.m-btn--md { height: 28px; }
+.m-btn--sm { height: 24px; }
+
+/* Primary: rest/pressed #006AFF · hover rgba(0,106,255,.8) */
+.m-btn--primary { background: var(--system-brand-background-primary); }
+.m-btn--primary:hover, .m-btn--primary.is-hover { background: var(--system-brand-background-selected-control); }
+.m-btn--primary:active, .m-btn--primary.is-pressed { background: var(--system-brand-background-primary); }
+
+/* Secondary: rest/pressed #2D3036 · hover #242628 */
+.m-btn--secondary { background: var(--system-neutral-background-button); }
+.m-btn--secondary:hover, .m-btn--secondary.is-hover { background: var(--molar-system-neutral-background-4); }
+.m-btn--secondary:active, .m-btn--secondary.is-pressed { background: var(--system-neutral-background-button); }
+
+/* Outline: bg #17191A border #323638 · hover border #5C5C63 · pressed bg #101112 (NO inner shadow) */
+.m-btn--outline { background: var(--molar-system-neutral-background-3); border-color: var(--molar-system-neutral-stroke-2); box-shadow: none; }
+.m-btn--outline:hover, .m-btn--outline.is-hover { border-color: var(--system-neutral-stroke-3); }
+.m-btn--outline:active, .m-btn--outline.is-pressed { background: var(--molar-system-neutral-background-2); border-color: var(--molar-system-neutral-stroke-2); }
+
+/* Transparency (ghost): rest text #8894AE · hover/pressed text #F2F2F2, transparent bg */
+.m-btn--ghost { background: transparent; color: var(--molar-system-neutral-foreground-4); }
+.m-btn--ghost:hover, .m-btn--ghost.is-hover { color: var(--molar-system-neutral-foreground-2); }
+.m-btn--ghost:active, .m-btn--ghost.is-pressed { color: var(--molar-system-neutral-foreground-2); }
+
+/* Subtle Grey (icon btn): icon #AAAAAA · rest transparent · hover rgba(136,148,174,.1) · pressed rgba(100,107,120,.2) */
+.m-btn--subtle { background: transparent; color: var(--molar-system-neutral-foreground-3); } /* icon #AAAAAA */
+.m-btn--subtle:hover, .m-btn--subtle.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-btn--subtle:active, .m-btn--subtle.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+
+/* Icon fill: filled grey chip rgba(100,107,120,.2), icon #AAAAAA */
+.m-btn--iconfill { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-3); } /* icon #AAAAAA */
+.m-btn--iconfill:hover, .m-btn--iconfill.is-hover { color: var(--molar-system-neutral-foreground-2); }
+
+/* icon-only square (width follows height per size) */
+.m-btn--icon { min-width: 0; width: 32px; padding: 0; }
+.m-btn--icon.m-btn--md { width: 28px; }
+.m-btn--icon.m-btn--sm { width: 24px; }
+.m-btn--icon.m-btn--mm { width: 16px; height: 16px; }
+
+/* Disable = whole component opacity 0.4 (not a color swap) — matches Figma */
+.m-btn:disabled, .m-btn.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+
+/* icon-only subtle button used in top nav / toolbars (24×24) */
+.m-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 8px; border: none;
+  background: transparent; color: var(--molar-system-neutral-foreground-3);
+}
+.m-iconbtn:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-iconbtn svg { width: 16px; height: 16px; }
+
+/* ============================================================
+   FIXED BAR (bottom action row)
+   ============================================================ */
+.m-fixedbar {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  padding: 8px 12px; flex: none;
+}
+
+/* ============================================================
+   TABLE — exact replica (comp page 2808:39568)
+   Header row (Table-title): h40, bg #242628, pad 10×12
+   Body cell (Table-cell):   h40, bg #101112, pad 10×12
+   ============================================================ */
+.m-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.m-table thead th, .m-table tbody td { box-sizing: border-box; height: 40px; } /* both rows exactly 40 */
+.m-table thead th {
+  padding: 0 12px; text-align: left; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-3);           /* #AAAAAA header label */
+  background: var(--molar-system-neutral-background-4);       /* #242628 */
+  border-right: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 — column divider only */
+  white-space: nowrap; vertical-align: middle;
+}
+.m-table thead th:last-child { border-right: none; } /* no outer edge line */
+.m-table tbody td {
+  padding: 0 12px; vertical-align: middle;
+  color: var(--molar-system-neutral-foreground-2);           /* #F2F2F2 */
+  background: var(--molar-system-neutral-background-2);       /* #101112 */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1); /* row separator */
+}
+.m-table tbody tr:hover td, .m-table tbody tr.is-hover td { background: var(--system-neutral-overlay-hover); } /* subtle rgba(136,148,174,.1) */
+.m-table tbody tr.is-selected td { background: rgba(81,162,255,0.08); }
+.m-table th.m-th--sortable { cursor: pointer; }
+/* header inner: label on the left, filter/sort icons pushed to the cell's right edge */
+.m-table .m-th__inner { display: flex; align-items: center; gap: 4px; width: 100%; }
+.m-table .m-th__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-table .m-cell-num { text-align: right; font-family: "Inter","PingFang SC",sans-serif; }
+.m-table .m-cell-actions { text-align: right; white-space: nowrap; }
+/* header filter / sort icon buttons — rest #8894AE, hover #F2F2F2, active(applied) primary */
+.m-th-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA rest */
+  background: transparent; border: none; padding: 0;
+}
+.m-th-icon svg { width: 16px; height: 16px; display: block; }
+/* NO hover effect on sort/filter (per spec). Applied sort/filter = #51A2FF only. */
+.m-th-icon.is-active, .m-th-icon.is-asc, .m-th-icon.is-desc { color: var(--system-brand-foreground-focus-select); } /* #51A2FF applied */
+
+/* ============================================================
+   LABEL / STATUS — exact replica (comp page Label, 16 variants)
+   Node Status: dot + text (status-task-* colors)
+   Tool Type:   soft bg (8% alpha) + text (80% alpha), radius 8
+   ============================================================ */
+.m-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+}
+/* Node Status: text stays #F2F2F2, only the dot carries the status color */
+.m-label__dot { width: 6px; height: 6px; border-radius: 2px; background: var(--molar-system-neutral-foreground-4); flex: none; } /* 6×6 rounded square r2 */
+.m-label--in-progress .m-label__dot { background: var(--molar-system-status-task-in-progress); } /* #006AFF */
+.m-label--paused      .m-label__dot { background: var(--molar-system-status-task-paused); }      /* #AE7929 */
+.m-label--completed   .m-label__dot { background: var(--molar-system-status-task-completed); }   /* #1E9F56 */
+.m-label--not-started .m-label__dot { background: var(--system-status-task-not-started); }       /* #AAAAAA */
+.m-label--active      .m-label__dot { background: var(--molar-system-status-task-in-progress); }
+.m-label--ended       .m-label__dot { background: var(--molar-system-neutral-foreground-5); }
+.m-label--success     .m-label__dot { background: var(--molar-system-status-success); }          /* #44DAB9 */
+.m-label--error       .m-label__dot { background: var(--molar-system-status-error); }            /* #D44D64 */
+
+/* Current Node label: colored square icon (16x16) + white text */
+.m-label__nodeicon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* real 14×14 */
+.m-label__nodeicon svg { width: 100%; height: 100%; display: block; }
+.m-label--annotation .m-label__nodeicon { color: var(--molar-primitive-brand-primary); }   /* #006AFF */
+.m-label--internal   .m-label__nodeicon { color: var(--molar-primitive-tool-audio); }       /* purple */
+.m-label--review     .m-label__nodeicon { color: var(--molar-primitive-tool-text); }        /* orange */
+.m-label--acceptance .m-label__nodeicon { color: var(--molar-primitive-tool-point-cloud); } /* teal */
+.m-label--passed     .m-label__nodeicon { color: var(--molar-system-status-success); }
+
+/* Tool Type pill (soft 8% bg + 80% colored text + icon) */
+.m-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 24px; padding: 4px 8px; border-radius: 8px;
+  font-size: 12px; line-height: 16px;
+}
+.m-pill__icon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* icon 14 (Figma) */
+.m-pill__icon svg { width: 100%; height: 100%; display: block; }
+.m-pill--image      { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+.m-pill--text       { background: rgba(212,159,85,0.08);  color: var(--molar-primitive-tool-text); }
+.m-pill--audio      { background: rgba(170,127,213,0.08); color: var(--molar-primitive-tool-audio); }
+.m-pill--pointcloud { background: rgba(68,218,185,0.08);  color: var(--molar-primitive-tool-point-cloud); }
+/* Text Content label (blue soft) */
+.m-pill--textlabel  { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+
+/* ============================================================
+   PAGINATION — exact replica (comp page pagination, full bar)
+   Container: #0B0D0E, radius8, pad4, gap8, h32
+   Page item: 28x28, radius8, font14, text #8894AE
+   Current page: bg #17191A, text #F2F2F2
+   Full bar also has: "跳至" + 页数 select + "页" + "N条/页" select
+   ============================================================ */
+.m-pagination {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  font-size: 14px; color: var(--molar-system-neutral-foreground-5);
+}
+.m-pagination__pages { display: inline-flex; align-items: center; gap: 4px; }
+.m-pagination__item {
+  min-width: 28px; height: 28px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4);   /* #8894AE */
+  background: transparent; border: none; cursor: pointer;
+}
+.m-pagination__item:hover, .m-pagination__item.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-pagination__item.is-active { background: var(--molar-system-neutral-background-3); color: var(--molar-system-neutral-foreground-2); } /* #17191A */
+.m-pagination__item:disabled { opacity: .4; cursor: not-allowed; }
+.m-pagination__item svg { width: 16px; height: 16px; }
+.m-pagination__jump { display: inline-flex; align-items: center; gap: 8px; }
+/* compact select used inside pagination (跳至/每页) */
+.m-pagination__select {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-1); border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-5); cursor: pointer;
+}
+.m-pagination__select svg { width: 14px; height: 14px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ============================================================
+   SEARCH — search input (icon before)
+   ============================================================ */
+/* ============================================================
+   SEARCH — exact replica (comp set 2074:9531)
+   255×32, bg #0B0D0E, r8, search icon + placeholder + clear.
+   Outline/Fill · Rest/Hover(border #51A2FF@.5)/Active|Typing(border #006AFF@.8)/Disable
+   ============================================================ */
+.m-search {
+  display: inline-flex; align-items: center; gap: 6px;
+  width: 255px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid var(--molar-system-neutral-background-1); /* no visible border at rest */
+  border-radius: 8px; color: var(--molar-system-neutral-foreground-2);
+  font-size: 12px; line-height: 18px; transition: border-color .12s ease; cursor: text;
+}
+.m-search__icon { width: 14px; height: 14px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); } /* #8894AE rest */
+.m-search__icon svg { width: 100%; height: 100%; display: block; }
+.m-search__input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--molar-system-neutral-foreground-2); font: inherit; caret-color: #B7BEC9; }
+.m-search__input::placeholder { color: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+/* blinking caret element for STATIC demos of active/typing (real inputs use native caret) */
+@keyframes m-caret-blink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+.m-caret { display: inline-block; width: 1px; height: 18px; background: #B7BEC9; vertical-align: middle; animation: m-caret-blink 1s step-end infinite; }
+
+/* OUTLINE: border changes with state; icon brightens at active/typing */
+.m-search:not(.m-search--fill):hover, .m-search:not(.m-search--fill).is-hover { border-color: var(--system-brand-stroke-focus); }       /* #51A2FF@.5 */
+.m-search:not(.m-search--fill):focus-within, .m-search:not(.m-search--fill).is-active { border-color: var(--system-brand-background-selected-control); } /* #006AFF@.8 */
+.m-search.is-active .m-search__icon, .m-search:focus-within .m-search__icon { color: var(--molar-system-neutral-foreground-2); } /* magnifier #F2F2F2 */
+
+/* FILL: NO border ever (stays #0B0D0E). State shown via icon+text color:
+   Hover → icon+text #F2F2F2 · Active → icon #F2F2F2 · Typing → all #F2F2F2 */
+.m-search--fill, .m-search--fill.is-hover, .m-search--fill.is-active, .m-search--fill:focus-within { border-color: var(--molar-system-neutral-background-1); }
+.m-search--fill.is-hover .m-search__icon, .m-search--fill:hover .m-search__icon { color: var(--molar-system-neutral-foreground-2); }
+.m-search--fill.is-hover .m-search__input::placeholder, .m-search--fill:hover .m-search__input::placeholder { color: var(--molar-system-neutral-foreground-2); }
+
+/* Disable: dim + NO hover */
+.m-search.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+/* clear-X: hidden by default, shown ONLY when there is typed content (.is-typing / .has-value) */
+.m-search__clear { width: 14px; height: 14px; flex: none; display: none; cursor: pointer; border: none; background: none; padding: 0; color: var(--molar-system-neutral-foreground-3); }
+.m-search__clear svg { width: 100%; height: 100%; display: block; }
+.m-search.is-typing .m-search__clear, .m-search.has-value .m-search__clear { display: inline-flex; }
+
+/* ============================================================
+   FILTER — exact replica (comp set 2081:7611)
+   Default(150×32: icon + label + caret) · Multi Group(84×32: icon + label + count)
+   bg #0B0D0E r8 pad 7×12 gap6, text #8894AE.
+   Rest(no border)/Hover(#51A2FF@.5)/Active(#006AFF@.8)/Selected(border #51A2FF@.5 + all #51A2FF)/Disable(.4)
+   ============================================================ */
+.m-filter {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 7px 12px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid transparent; border-radius: 8px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; transition: border-color .12s ease, color .12s ease;
+}
+/* Default (select) type: fixed 150 wide, label left + caret pushed right */
+.m-filter--default { width: 150px; }
+.m-filter--default .m-filter__label { flex: 1; min-width: 0; text-align: left; }
+/* Multi Group type: fixed 84 wide */
+.m-filter--multi { width: 84px; }
+.m-filter__icon, .m-filter__caret { width: 16px; height: 16px; flex: none; display: inline-flex; color: currentColor; }
+.m-filter__icon svg, .m-filter__caret svg { width: 100%; height: 100%; display: block; }
+/* count: hidden by default, only shown when Selected (inherits #51A2FF via is-selected) */
+.m-filter__count { display: none; font-family: "Inter","PingFang SC",sans-serif; color: inherit; }
+.m-filter.is-selected .m-filter__count { display: inline; }
+.m-filter:hover, .m-filter.is-hover { border-color: var(--system-brand-stroke-focus); }       /* #51A2FF@.5 */
+.m-filter.is-active { border-color: var(--system-brand-background-selected-control); }          /* #006AFF@.8 */
+.m-filter.is-selected { border-color: var(--system-brand-stroke-focus); color: var(--system-brand-foreground-focus-select); } /* #51A2FF text+icon */
+/* Disable: dim + NO hover */
+.m-filter.is-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.m-filter.is-disabled:hover { border-color: transparent; }
+
+/* Filter Group: a row of filters with gap (container) */
+.m-filter-group { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Divider ---------- */
+.m-divider { height: 1px; background: var(--molar-system-neutral-stroke-1); border: none; margin: 0; }
+.m-divider--v { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+
+/* ============================================================
+   NODE CARD — exact replica (comp page Node Card)
+   Editable: 160x78, bg #101112, radius 12, pad 12x8, gap 8
+   Compact (start/end): 84x42, radius 16, pad 12x18
+   ============================================================ */
+.m-node {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 160px; padding: 12px 8px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid transparent; /* rest: no visible border */
+  border-radius: 12px;
+}
+/* States (apply to BOTH Editable and compact):
+   Read only = opacity .4 · Hover = border #5C5C63 · Active/Selected = border rgba(0,106,255,.8) */
+.m-node { cursor: pointer; }
+.m-node.is-readonly { opacity: .4; }
+.m-node:hover, .m-node.is-hover { border-color: var(--system-neutral-stroke-3); } /* #5C5C63 */
+.m-node.is-active, .m-node.is-selected { border-color: var(--system-brand-background-selected-control); } /* rgba(0,106,255,.8) selected */
+.m-node--compact {
+  width: auto; min-width: 84px; height: 42px; flex-direction: row;
+  align-items: center; justify-content: center;
+  padding: 12px 18px; border-radius: 16px; gap: 10px;
+}
+.m-node__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-node__title { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--molar-system-neutral-foreground-2); min-width: 0; }
+.m-node__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-node__foot {
+  display: flex; align-items: center; gap: 6px;
+  height: 26px; padding: 4px 8px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  font-size: 12px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-node__foot .m-node__user { width: 12px; height: 12px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-2); }
+.m-node__foot .m-node__user svg { width: 100%; height: 100%; display: block; }
+.m-node__del {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none; border: none; border-radius: 6px; padding: 4px;
+  background: transparent; cursor: pointer; color: var(--molar-system-neutral-foreground-2);
+  opacity: 0; transition: opacity .12s ease;  /* hidden by default */
+}
+.m-node:hover .m-node__del, .m-node.is-hover .m-node__del { opacity: 1; } /* appears on card hover */
+.m-node__del:hover { background: var(--system-neutral-overlay-hover); }
+
+/* Node status icon chip (20x20, radius 6, soft bg by status) */
+.m-node-icon {
+  width: 20px; height: 20px; flex: none; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px;
+}
+.m-node-icon svg { width: 12px; height: 12px; }
+.m-node-icon--annotation   { background: rgba(0,106,255,0.2);  color: var(--molar-primitive-brand-primary); }      /* #006AFF */
+.m-node-icon--acceptance   { background: rgba(68,218,185,0.2); color: var(--molar-primitive-tool-point-cloud); }   /* qualified */
+.m-node-icon--review       { background: rgba(212,159,85,0.2); color: var(--molar-primitive-tool-text); }
+.m-node-icon--internal     { background: rgba(170,127,213,0.2);color: var(--molar-primitive-tool-audio); }
+
+/* Node status text label (dot + text) reuses .m-label */
+
+/* ============================================================
+   SELECT + DROPDOWN MENU — (comp page Dropdown Items)
+   Trigger = input-like h32. Menu item h32, radius8, pad 8×12,
+   rest text #AAAAAA, hover bg rgba(136,148,174,.1) + text #F2F2F2,
+   selected = primary.
+   ============================================================ */
+.m-select {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 80px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1);
+  border-radius: 8px; cursor: pointer; font-size: 12px;
+  color: var(--molar-system-neutral-foreground-2);
+  transition: border-color .12s ease;
+}
+.m-select:hover, .m-select.is-hover { border-color: var(--system-brand-stroke-focus); }
+.m-select.is-open, .m-select.is-focus { border-color: var(--system-brand-background-selected-control); }
+.m-select__placeholder { color: var(--molar-system-neutral-foreground-5); }
+.m-select__caret { width: 16px; height: 16px; flex: none; color: var(--molar-system-neutral-foreground-4); transition: transform .12s; }
+.m-select__caret svg { width: 100%; height: 100%; display: block; }
+.m-select.is-open .m-select__caret { transform: rotate(180deg); }
+
+/* ---- Menu container: radius8, pad4, item gap2, shadow y4 blur8.3 rgba(85,90,102,.08).
+   WIDTH ADAPTS to the trigger width (don't hardcode wide) — EXCEPT Regular which is
+   content-sized. Panel bg #242628 (Outline/Fill); simple menu bg #101112. ---- */
+.m-menu {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  box-shadow: 0 4px 8.3px rgba(85,90,102,0.08);
+  min-width: 180px;
+}
+/* ---- Menu item: h32, radius8, pad 8×12, font12, inner gap10 ----
+   rest text #AAAAAA → hover bg rgba(136,148,174,.1) + text #F2F2F2 ---- */
+.m-menu__item {
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 8px 12px;
+  border-radius: 8px; font-size: 12px; line-height: 18px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-menu__item:hover, .m-menu__item.is-hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item:active, .m-menu__item.is-pressed { background: rgba(100,107,120,0.2); color: var(--molar-system-neutral-foreground-2); }
+.m-menu__item.is-disabled { color: var(--molar-system-neutral-foreground-5); cursor: not-allowed; }
+.m-menu__item .m-menu__grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-menu__item .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__item .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+/* Single-select: check mark on the right when selected */
+.m-menu__check { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-2); opacity: 0; }
+.m-menu__check svg { width: 100%; height: 100%; display: block; }
+.m-menu__item.is-selected .m-menu__check { opacity: 1; }
+/* Second level (L2) items indent */
+.m-menu__item--l2 { padding-left: 32px; }
+/* Multi-select: leading checkbox (reuse .m-checkbox box) */
+.m-menu__item .m-checkbox__box { margin: 0; }
+
+/* Header (group title): h24, pad 2×12, text #8894AE. Clickable → collapse its group.
+   Trailing caret rotates -90° when collapsed; grouped items get .is-hidden. */
+.m-menu__header {
+  display: flex; align-items: center; gap: 10px; height: 24px; padding: 2px 12px;
+  font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  cursor: pointer; user-select: none;
+}
+.m-menu__header .m-menu__icon { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); }
+.m-menu__header .m-menu__icon svg { width: 100%; height: 100%; display: block; }
+.m-menu__hcaret { width: 16px; height: 16px; flex: none; display: inline-flex; color: var(--molar-system-neutral-foreground-4); transition: transform .15s; }
+.m-menu__hcaret svg { width: 100%; height: 100%; display: block; }
+.m-menu__header.is-collapsed .m-menu__hcaret { transform: rotate(-90deg); }
+.m-menu__item.is-hidden, .m-menu__divider.is-hidden { display: none; }
+
+/* Divider line #242628, with 8×12 breathing room (h via margin) */
+.m-menu__divider { height: 1px; margin: 4px 12px; background: var(--molar-system-neutral-stroke-1); }
+
+/* Button-type item (inline new-item): h28, text/icon #51A2FF → hover #006AFF → pressed 50% */
+.m-menu__btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 6px 12px;
+  border: none; background: transparent; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-brand-foreground-focus-select, #51A2FF);
+}
+.m-menu__btn .m-menu__icon { width: 16px; height: 16px; color: currentColor; }
+.m-menu__btn:hover { color: var(--system-brand-background-primary); } /* #006AFF */
+.m-menu__btn:active { color: rgba(81,162,255,0.5); }
+
+/* ============================================================
+   CHECKBOX — exact replica (comp page Checkbox, 20 variants)
+   Style:  Standard (square r4) · Circular (radio, round)
+   Status: Unchecked · Checked · Indeterminate (half)
+   Box 16px (inner 14). Unchecked border #5C5C63.
+   Checked/Indeterminate fill rgba(0,106,255,.8). Check mark #F2F2F2.
+   ============================================================ */
+.m-checkbox { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); user-select: none; } /* text #AAAAAA, gap 6 */
+.m-checkbox input { position: absolute; opacity: 0; width: 0; height: 0; }
+.m-checkbox__box {
+  position: relative; width: 14px; height: 14px; flex: none; border-radius: 4px;
+  border: 1px solid var(--molar-system-neutral-foreground-5); /* #5C5C63 unchecked, 1px */
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .12s, border-color .12s;
+}
+/* The mark (check) is a pure-CSS element, ALWAYS present, hidden until checked.
+   Uses the real check SVG as a mask so it's the true shape, tinted white. */
+.m-checkbox__box::after {
+  content: ""; position: absolute; width: 8px; height: 6px; opacity: 0;
+  background: #FFFFFF;
+  -webkit-mask: var(--m-check) center/contain no-repeat;
+          mask: var(--m-check) center/contain no-repeat;
+}
+:root {
+  --m-check: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 2.9L2.21429 4.5L6.5 0.5' stroke='black' stroke-width='1' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --m-minus: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 1L6.5 1' stroke='black' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+/* unchecked pressed → border #51A2FF */
+.m-checkbox:active .m-checkbox__box, .m-checkbox.is-pressed .m-checkbox__box { border-color: var(--system-brand-foreground-focus-select); }
+/* checked: fill rgba(0,106,255,.8), reveal check */
+.m-checkbox input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox input:checked + .m-checkbox__box::after { opacity: 1; }
+/* Standard checked hover → fill #006AFF (non-circular only) */
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio):hover input:checked + .m-checkbox__box,
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio).is-hover input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-primary); border-color: var(--system-brand-background-primary);
+}
+/* indeterminate: filled + minus mark (add .m-checkbox--indeterminate) */
+.m-checkbox--indeterminate .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--indeterminate .m-checkbox__box::after {
+  opacity: 1; width: 8px; height: 2px;
+  -webkit-mask: var(--m-minus) center/contain no-repeat; mask: var(--m-minus) center/contain no-repeat;
+}
+/* Circular (= radio): round box; checked = transparent fill + ring + center dot (no check mark) */
+.m-checkbox--circular .m-checkbox__box, .m-radio .m-checkbox__box { border-radius: 999px; }
+.m-checkbox--circular input:checked + .m-checkbox__box, .m-radio input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--circular input:checked + .m-checkbox__box::after, .m-radio input:checked + .m-checkbox__box::after {
+  opacity: 1; width: 6px; height: 6px; border-radius: 999px;
+  background: var(--system-brand-foreground-focus-select); /* #51A2FF dot */
+  -webkit-mask: none; mask: none; /* dot, not a check */
+}
+/* Circular checked hover: ring → #51A2FF, no fill */
+.m-checkbox--circular:hover input:checked + .m-checkbox__box, .m-checkbox--circular.is-hover input:checked + .m-checkbox__box,
+.m-radio:hover input:checked + .m-checkbox__box, .m-radio.is-hover input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-foreground-focus-select);
+}
+.m-checkbox.is-disabled { opacity: .4; cursor: not-allowed; } /* whole 0.4 */
+
+/* ============================================================
+   TOGGLE / SWITCH — exact replica (comp set 2148:2291)
+   Track 28×16 r999, pad2, thumb 12×12 #F2F2F2.
+   Off track #5C5C63 · On track #006AFF · thumb moves 12px · Disable opacity .5
+   ============================================================ */
+.m-toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.m-toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.m-toggle__track {
+  width: 28px; height: 16px; border-radius: 999px; position: relative;
+  background: var(--molar-system-neutral-foreground-5); transition: background .18s; /* #5C5C63 off */
+}
+.m-toggle__thumb {
+  position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+  border-radius: 999px; background: var(--molar-system-neutral-foreground-2); transition: transform .18s; /* #F2F2F2 */
+}
+.m-toggle input:checked + .m-toggle__track { background: var(--system-brand-background-primary); } /* #006AFF on */
+.m-toggle input:checked + .m-toggle__track .m-toggle__thumb { transform: translateX(12px); }
+.m-toggle.is-disabled { opacity: .5; cursor: not-allowed; }
+
+/* Labeled toggle: label + switch, gap 8 (Label before / after) */
+.m-toggle-field { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--molar-system-neutral-foreground-2); }
+/* Bordered toggle: label+switch wrapped in a #242628 r8 chip (84×32, pad 6×12) — used beside a title */
+.m-toggle-box {
+  display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 6px 12px;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+  font-size: 12px; color: var(--molar-system-neutral-foreground-2);
+}
+
+/* ============================================================
+   CANVAS (node workflow) — zoom toolbar
+   ============================================================ */
+.m-canvas { position: relative; flex: 1; min-height: 0; overflow: auto; }
+.m-canvas__zoom {
+  position: absolute; left: 16px; bottom: 16px;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px; border-radius: 8px;
+  background: var(--molar-system-neutral-background-2);
+}
+.m-node-group { display: flex; flex-direction: column; align-items: center; gap: 0; }
+/* connector: 60px vertical line #323638 with a small round port dot at each end */
+.m-node-link { position: relative; width: 1px; height: 60px; background: var(--molar-system-neutral-stroke-2); }
+.m-node-link::before, .m-node-link::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 5px; height: 5px; border-radius: 999px; background: var(--molar-system-neutral-stroke-2);
+}
+.m-node-link::before { top: -2px; }
+.m-node-link::after  { bottom: -2px; }
+
+/* ============================================================
+   WORKSPACE — full-screen tool/editor layout (工具内样例)
+   Not the floating-card shell: edge-to-edge, bg #17191A.
+   Header 40px (#0B0D0E), then toolbar + canvas + panel row.
+   ============================================================ */
+.m-workspace { display: flex; flex-direction: column; height: 100vh; background: var(--molar-system-neutral-background-3); }
+.m-wsheader {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 40px; padding: 8px 20px; flex: none;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+.m-wsheader__left, .m-wsheader__right { display: flex; align-items: center; gap: 16px; }
+.m-wsbody { flex: 1; min-height: 0; display: flex; gap: 8px; }
+.m-wstoolbar {
+  width: 36px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 0 8px; background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+.m-wscanvas { flex: 1; min-width: 0; background: var(--molar-system-neutral-background-3); position: relative; }
+.m-wspanel { width: 320px; flex: none; background: var(--molar-system-neutral-background-1); overflow-y: auto; padding: 16px; }
+
+/* a labelled row with a toggle/control on the right (settings rows) */
+.m-setrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.m-setrow__label { font-size: 12px; color: var(--molar-system-neutral-foreground-2); }
+
+/* ============================================================
+   DIALOG — exact replica (comp page 2125:2019)
+   Card bg #242628, radius 8, shadow y8 blur8.3; dividers #323638.
+   Header: pad 20/20/12/20, title 16/600 #F2F2F2 + optional status icon + close ×
+   Body:   pad 0×20
+   Footer: pad 12/20/20/20, buttons right, gap 12
+   ============================================================ */
+.m-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 400; }
+.m-dialog {
+  display: flex; flex-direction: column;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-radius: 8px; box-shadow: 0 8px 8.3px rgba(16,17,18,0.22);
+  width: 480px; max-width: calc(100vw - 48px);
+}
+.m-dialog__header { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 12px; }
+.m-dialog__status { width: 20px; height: 20px; flex: none; display: inline-flex; }
+.m-dialog__status svg { width: 100%; height: 100%; display: block; }
+.m-dialog__htext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.m-dialog__title { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--molar-system-neutral-foreground-2); }
+.m-dialog__subtitle { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-dialog__close { width: 16px; height: 16px; flex: none; border: none; background: none; cursor: pointer; color: var(--molar-system-neutral-foreground-2); display: inline-flex; padding: 0; }
+.m-dialog__close svg { width: 100%; height: 100%; display: block; }
+/* Divider: DEFAULT HIDDEN. Only shown in special cases (add .is-shown) —
+   e.g. when body is a scrollable/content panel that needs separating from header/footer.
+   Most simple dialogs (plain text body) show NO dividers. Color #323638. */
+.m-dialog__divider { height: 1px; background: var(--molar-system-neutral-stroke-2); margin: 0 20px; display: none; }
+.m-dialog__divider.is-shown { display: block; }
+.m-dialog__body { padding: 32px 20px; font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* 32 top/bottom → 84 section */
+.m-dialog__body--panel { padding: 12px 20px; } /* content panel */
+.m-dialog__panel { background: var(--molar-system-neutral-background-3); border-radius: 8px; min-height: 220px; } /* #17191A inner */
+.m-dialog__footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 12px 20px 20px; }
+.m-dialog--small { width: 560px; }
+
+/* ============================================================
+   Generic helpers
+   ============================================================ */
+.m-row { display: flex; align-items: center; gap: 8px; }
+.m-col { display: flex; flex-direction: column; gap: 8px; }
+.m-between { justify-content: space-between; }
+.m-grow { flex: 1; min-width: 0; }
+.m-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Responsive: below 1024 collapse sidebar, fluid content ---------- */
+@media (max-width: 1024px) {
+  .m-sidebar { display: none; }
+  .m-container__col { width: 100%; }
+  .m-container { padding: 16px 12px 48px; }
+}
+
+.wrap{padding:40px;}h1{font-size:18px;font-weight:600;margin:0 0 4px;}
+.sub{font-size:12px;color:var(--molar-system-neutral-foreground-4);margin:0 0 24px;max-width:1100px;}
+.hint{font-size:12px;color:var(--molar-system-neutral-foreground-4);margin-top:20px;}
+h2{font-size:14px;font-weight:500;color:var(--molar-system-neutral-foreground-3);margin:28px 0 16px;border-top:1px solid var(--molar-system-neutral-stroke-1);padding-top:18px;}
+.grid2{display:grid;grid-template-columns:repeat(2,460px);gap:40px;}
+.cl{font-size:11px;color:var(--molar-system-neutral-foreground-4);margin-bottom:10px;}
+.m-field__info svg,.m-input__icon svg{width:100%;height:100%;display:block;}
+.m-field__loginput .m-input__value{font-size:12px;}.m-field__loginput .m-input__value::placeholder{color:var(--molar-system-neutral-foreground-3);}
+.m-input__clear{width:14px;height:14px;flex:none;display:none;cursor:pointer;border:none;background:none;padding:0;}
+.m-input__clear svg{width:100%;height:100%;display:block;}
+.m-input.has-value .m-input__clear{display:inline-flex;}
+.m-input.has-value .m-input__caret{display:none;}</style></head><body><div class="wrap"><h1>Form 表单项 · 验收（组件集 2312:9835，由 Input 组成）</h1><p class="sub">默认空态(后置下拉箭头) · 输入内容后自动出现圆形清除叉号(点击清空) · Label: Title + *(必填) + 信息图标 · Input 400 h32 前置圆圈 · Log in(Fill,占位12) / Regular(Outline,占位14)</p><h2>Log in</h2><div class="grid2"><div><div class="cl">Vertical</div><div class="m-field m-field--login"><span class="m-field__label">Title<span class="m-field__req">*</span><span class="m-field__info"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span></span><label class="m-input m-input--fill m-field__loginput" style="width:400px;"><span class="m-input__icon"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span><input class="m-input__value" placeholder="请输入"><button class="m-input__clear"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.8334 7.00002C12.8334 10.2217 10.2217 12.8334 7.00008 12.8334C3.77842 12.8334 1.16675 10.2217 1.16675 7.00002C1.16675 3.77836 3.77842 1.16669 7.00008 1.16669C10.2217 1.16669 12.8334 3.77836 12.8334 7.00002Z" fill="#646B78" fill-opacity="0.2"/>
+<path d="M5.23239 5.23233C5.40324 5.06147 5.68025 5.06147 5.85111 5.23233L7.00009 6.38131L8.14906 5.23234C8.31991 5.06149 8.59692 5.06149 8.76777 5.23234C8.93863 5.40319 8.93863 5.6802 8.76777 5.85106L7.61881 7.00003L8.76776 8.14898C8.93862 8.31984 8.93862 8.59685 8.76776 8.7677C8.59691 8.93856 8.3199 8.93856 8.14904 8.7677L7.00009 7.61875L5.85112 8.76771C5.68027 8.93857 5.40326 8.93857 5.2324 8.76771C5.06155 8.59686 5.06155 8.31985 5.2324 8.14899L6.38137 7.00003L5.23239 5.85105C5.06153 5.68019 5.06153 5.40318 5.23239 5.23233Z" fill="#AAAAAA"/>
+</svg></button><span class="m-input__icon m-input__icon--after m-input__caret"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><span class="m-field__error">Text</span><span class="m-field__caption">Text</span></div></div><div><div class="cl">Horizontal</div><div class="m-field m-field--h m-field--login"><span class="m-field__label">Title<span class="m-field__req">*</span><span class="m-field__info"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span></span><div class="m-field__main"><label class="m-input m-input--fill m-field__loginput" style="width:400px;"><span class="m-input__icon"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span><input class="m-input__value" placeholder="请输入"><button class="m-input__clear"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.8334 7.00002C12.8334 10.2217 10.2217 12.8334 7.00008 12.8334C3.77842 12.8334 1.16675 10.2217 1.16675 7.00002C1.16675 3.77836 3.77842 1.16669 7.00008 1.16669C10.2217 1.16669 12.8334 3.77836 12.8334 7.00002Z" fill="#646B78" fill-opacity="0.2"/>
+<path d="M5.23239 5.23233C5.40324 5.06147 5.68025 5.06147 5.85111 5.23233L7.00009 6.38131L8.14906 5.23234C8.31991 5.06149 8.59692 5.06149 8.76777 5.23234C8.93863 5.40319 8.93863 5.6802 8.76777 5.85106L7.61881 7.00003L8.76776 8.14898C8.93862 8.31984 8.93862 8.59685 8.76776 8.7677C8.59691 8.93856 8.3199 8.93856 8.14904 8.7677L7.00009 7.61875L5.85112 8.76771C5.68027 8.93857 5.40326 8.93857 5.2324 8.76771C5.06155 8.59686 5.06155 8.31985 5.2324 8.14899L6.38137 7.00003L5.23239 5.85105C5.06153 5.68019 5.06153 5.40318 5.23239 5.23233Z" fill="#AAAAAA"/>
+</svg></button><span class="m-input__icon m-input__icon--after m-input__caret"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><span class="m-field__error">Text</span><span class="m-field__caption">Text</span></div></div></div></div><h2>Regular</h2><div class="grid2"><div><div class="cl">Vertical</div><div class="m-field"><span class="m-field__label">Title<span class="m-field__req">*</span><span class="m-field__info"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span></span><label class="m-input" style="width:400px;"><span class="m-input__icon"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span><input class="m-input__value" placeholder="请输入"><button class="m-input__clear"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.8334 7.00002C12.8334 10.2217 10.2217 12.8334 7.00008 12.8334C3.77842 12.8334 1.16675 10.2217 1.16675 7.00002C1.16675 3.77836 3.77842 1.16669 7.00008 1.16669C10.2217 1.16669 12.8334 3.77836 12.8334 7.00002Z" fill="#646B78" fill-opacity="0.2"/>
+<path d="M5.23239 5.23233C5.40324 5.06147 5.68025 5.06147 5.85111 5.23233L7.00009 6.38131L8.14906 5.23234C8.31991 5.06149 8.59692 5.06149 8.76777 5.23234C8.93863 5.40319 8.93863 5.6802 8.76777 5.85106L7.61881 7.00003L8.76776 8.14898C8.93862 8.31984 8.93862 8.59685 8.76776 8.7677C8.59691 8.93856 8.3199 8.93856 8.14904 8.7677L7.00009 7.61875L5.85112 8.76771C5.68027 8.93857 5.40326 8.93857 5.2324 8.76771C5.06155 8.59686 5.06155 8.31985 5.2324 8.14899L6.38137 7.00003L5.23239 5.85105C5.06153 5.68019 5.06153 5.40318 5.23239 5.23233Z" fill="#AAAAAA"/>
+</svg></button><span class="m-input__icon m-input__icon--after m-input__caret"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><span class="m-field__error">Text</span><span class="m-field__caption">Text</span></div></div><div><div class="cl">Horizontal</div><div class="m-field m-field--h"><span class="m-field__label">Title<span class="m-field__req">*</span><span class="m-field__info"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span></span><div class="m-field__main"><label class="m-input" style="width:400px;"><span class="m-input__icon"><svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.2"/></svg></span><input class="m-input__value" placeholder="请输入"><button class="m-input__clear"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.8334 7.00002C12.8334 10.2217 10.2217 12.8334 7.00008 12.8334C3.77842 12.8334 1.16675 10.2217 1.16675 7.00002C1.16675 3.77836 3.77842 1.16669 7.00008 1.16669C10.2217 1.16669 12.8334 3.77836 12.8334 7.00002Z" fill="#646B78" fill-opacity="0.2"/>
+<path d="M5.23239 5.23233C5.40324 5.06147 5.68025 5.06147 5.85111 5.23233L7.00009 6.38131L8.14906 5.23234C8.31991 5.06149 8.59692 5.06149 8.76777 5.23234C8.93863 5.40319 8.93863 5.6802 8.76777 5.85106L7.61881 7.00003L8.76776 8.14898C8.93862 8.31984 8.93862 8.59685 8.76776 8.7677C8.59691 8.93856 8.3199 8.93856 8.14904 8.7677L7.00009 7.61875L5.85112 8.76771C5.68027 8.93857 5.40326 8.93857 5.2324 8.76771C5.06155 8.59686 5.06155 8.31985 5.2324 8.14899L6.38137 7.00003L5.23239 5.85105C5.06153 5.68019 5.06153 5.40318 5.23239 5.23233Z" fill="#AAAAAA"/>
+</svg></button><span class="m-input__icon m-input__icon--after m-input__caret"><svg viewBox="0 0 14 14" fill="none"><path d="M3.5 5.5L7 9l3.5-3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><span class="m-field__error">Text</span><span class="m-field__caption">Text</span></div></div></div></div><p class="hint">提示：在任意输入框里打字，后置会从下拉箭头变成圆形清除叉号；点叉号清空。</p></div><script>
+document.querySelectorAll('.m-input__clear').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var i=b.parentNode.querySelector('.m-input__value');if(i){i.value='';b.parentNode.classList.remove('has-value');i.focus();}});});
+document.querySelectorAll('.m-field .m-input__value').forEach(function(i){i.addEventListener('input',function(){i.parentNode.classList.toggle('has-value',!!i.value);});});
+</script></body></html>

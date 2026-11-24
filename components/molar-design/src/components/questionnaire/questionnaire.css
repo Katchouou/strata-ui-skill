@@ -1,0 +1,75 @@
+/* ============================================================
+   TOOL · QUESTIONNAIRE (问卷) — verbatim from reference/assets/css/design-system.css
+   (lines 1319–1370), then React additions (checkable options, 填空, selectable cards).
+   ============================================================ */
+/* ---------- Tool Container · Questionnaire (问卷) — r8, 1px #242628.
+   Header (#17191A, icon + name). Body pad8 gap8 holds question cards (#101112, r8, 1px #242628;
+   selected Q uses #51A2FF border). Edit shows a "单选" pill; Preview omits it and can nest Q1.1. */
+.m-toolq {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 459px; box-sizing: border-box; border-radius: 8px;
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+  padding-bottom: 8px;
+}
+.m-toolq__header {
+  display: flex; align-items: center; gap: 4px; height: 32px; padding: 4px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1);
+  border-radius: 8px 8px 0 0;
+}
+.m-toolq__hicon { width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--molar-system-neutral-foreground-2); }
+.m-toolq__hicon svg { width: 12px; height: 12px; display: block; }
+.m-toolq__hname { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-toolq__body { display: flex; flex-direction: column; gap: 8px; padding: 0 8px; box-sizing: border-box; }
+.m-toolq__card {
+  display: flex; flex-direction: column; gap: 8px; padding: 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+}
+.m-toolq__card.is-select { border-color: #51A2FF; }
+.m-toolq__card--child { margin-left: 24px; } /* Q1.1 indented (legacy) */
+/* Child block: contains "子级问题" + 2 placeholder sub-frames. Preview indents 24px, Edit does not. */
+.m-toolq__childwrap { box-sizing: border-box; }
+.m-toolq__childwrap--indent { padding-left: 24px; }
+.m-toolq__childsec { display: flex; flex-direction: column; gap: 8px; }
+.m-toolq__childgrid { display: flex; gap: 0; }
+.m-toolq__childcell {
+  flex: 1; min-width: 0; height: 160px; box-sizing: border-box;
+  padding: 8px 12px; display: flex; align-items: flex-start;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-toolq__childcell-label { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); } /* #8894AE */
+.m-toolq__qrow { display: flex; align-items: center; gap: 8px; }
+.m-toolq__qlabel { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* Q1 / Q1.1 */
+.m-toolq__qdesc  { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-4); } /* trigger note */
+.m-toolq__pill {
+  display: inline-flex; align-items: center; padding: 0 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-radius: 12px; font-size: 10px; line-height: 20px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-toolq__qtitle { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* 未命名问题 */
+.m-toolq__opts { display: flex; flex-direction: column; gap: 4px; }
+.m-toolq__opt { display: inline-flex; align-items: center; gap: 6px; }
+.m-toolq__opt-box { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 unchecked */
+.m-toolq__opt-box svg { width: 14px; height: 14px; display: block; }
+.m-toolq__opt-text { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+
+/* ---------- Additions (not in reference) ---------- */
+/* 展示标题 off: no header; keep the 8px inset above the first card */
+.m-toolq--noname { padding-top: 8px; }
+/* Edit: cards are click targets for selection. */
+.m-toolq--edit .m-toolq__card { cursor: pointer; }
+.m-toolq__card:focus-visible { outline: none; border-color: #51A2FF; }
+/* Several children of one question stack with the body's 8px gap (nested wraps indent another 24px). */
+.m-toolq__childwrap { display: flex; flex-direction: column; gap: 8px; }
+
+/* Preview: an option is a <label> around a hidden native input (radio for 单选, checkbox for 多选). */
+label.m-toolq__opt { cursor: pointer; user-select: none; }
+.m-toolq__opt input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+.m-toolq__opt-box { transition: color .12s; }
+/* same colors as Checkbox: pressed #51A2FF · checked rgba(0,106,255,.8) · checked hover #006AFF */
+label.m-toolq__opt:active .m-toolq__opt-box { color: var(--system-brand-foreground-focus-select); }
+.m-toolq__opt.is-checked .m-toolq__opt-box { color: var(--system-brand-background-selected-control); }
+label.m-toolq__opt.is-checked:hover .m-toolq__opt-box { color: var(--system-brand-background-primary); }
+.m-toolq__opt input:focus-visible + .m-toolq__opt-box { outline: 1px solid #51A2FF; outline-offset: 1px; }

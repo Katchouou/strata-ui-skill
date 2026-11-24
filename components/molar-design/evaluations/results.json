@@ -1,0 +1,524 @@
+{
+  "date": "2026-11-18",
+  "scope": "Skill升级；组件全量静态审计和高风险运行组合；非全库运行认证",
+  "inventory": {
+    "componentGroups": 27,
+    "publicRuntimeExports": 63,
+    "uiExports": 60,
+    "customProps": 404,
+    "curatedRules": 18
+  },
+  "static": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "output": "> @molar/design-system@0.1.0 typecheck\n> tsc --noEmit"
+    },
+    {
+      "command": [
+        "./node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--jsx",
+        "react-jsx",
+        "--moduleResolution",
+        "bundler",
+        "--module",
+        "esnext",
+        "--target",
+        "es2022",
+        "--skipLibCheck",
+        "--allowSyntheticDefaultImports",
+        "evaluations/fixtures.tsx"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check-knowledge.py"
+      ],
+      "exitCode": 0,
+      "output": "PASS K01 proposal isolation, approval evidence, simulated approval guard, approve/revoke history, rejection reason, duplicate ID"
+    }
+  ],
+  "skillValidation": "quick_validate.py: Skill is valid!",
+  "fixtureBrowser": {
+    "passed": [
+      "F01-F04",
+      "F05",
+      "F06",
+      "V-change",
+      "V-blur",
+      "V-submit",
+      "S01",
+      "D01",
+      "T01",
+      "Toast replacement"
+    ],
+    "observations": [
+      {
+        "case": "F06",
+        "color": "rgb(212, 77, 100)",
+        "background": "linear-gradient(rgba(136, 148, 174, 0.1), rgba(136, 148, 174, 0.1)), none"
+      },
+      {
+        "case": "disabled-clear",
+        "conflict": true,
+        "before": "保留数据",
+        "after": ""
+      },
+      {
+        "case": "readonly-clear",
+        "conflict": true,
+        "before": "保留数据",
+        "after": ""
+      }
+    ],
+    "limits": [
+      "Dialog forward cycling not exhaustively tested",
+      "Media, complex drag/drop and full screenshot diffs not executed"
+    ]
+  },
+  "generatedPageBrowser": {
+    "passed": [
+      "A: unsaved changes feedback",
+      "A: pending inputs readOnly and actions disabled",
+      "A: failure retains draft",
+      "A: repeated submit remains first failure",
+      "A: retry success",
+      "A: successful save persists on reload",
+      "A: cancel restores last saved values",
+      "A: initial load failure blocks editing",
+      "A: load failure retry recovers",
+      "B: unsaved changes feedback",
+      "B: live summary matches both fields",
+      "B: pending inputs readOnly and actions disabled",
+      "B: failure retains draft",
+      "B: repeated submit remains first failure",
+      "B: retry success",
+      "B: successful save persists on reload",
+      "B: cancel restores last saved values",
+      "B: no horizontal page overflow at 1440",
+      "B: 320px summary beside form",
+      "B: no horizontal page overflow at 1024",
+      "B: no horizontal page overflow at 800",
+      "B: summary stacks at 800px",
+      "B: long content retains footer and page width"
+    ],
+    "observations": [
+      {
+        "page": "A",
+        "initial": {
+          "name": "多语言数据质量检查",
+          "description": "检查交付数据的一致性，并记录需要团队跟进的事项。"
+        },
+        "saved": {
+          "name": "浏览器回归-A-1794993659315",
+          "description": "第一行说明\n第二行检查失败恢复与保存"
+        }
+      },
+      {
+        "page": "B",
+        "initial": {
+          "name": "浏览器回归-A-1794993659315",
+          "description": "第一行说明\n第二行检查失败恢复与保存"
+        },
+        "saved": {
+          "name": "浏览器回归-B-1794993665957",
+          "description": "第一行说明\n第二行检查失败恢复与保存"
+        }
+      },
+      {
+        "page": "B",
+        "geometry": {
+          "viewport": 1440,
+          "scrollWidth": 1440,
+          "header": null,
+          "navigation": null,
+          "main": {
+            "x": 194,
+            "y": 84,
+            "width": 1226,
+            "height": 796
+          },
+          "workspace": {
+            "x": 257,
+            "y": 198,
+            "width": 1100,
+            "height": 302
+          },
+          "fields": {
+            "x": 257,
+            "y": 198,
+            "width": 756,
+            "height": 266
+          },
+          "summary": {
+            "x": 1037,
+            "y": 198,
+            "width": 320,
+            "height": 302
+          },
+          "footer": {
+            "x": 206,
+            "y": 824,
+            "width": 1202,
+            "height": 48
+          }
+        }
+      },
+      {
+        "page": "B",
+        "geometry": {
+          "viewport": 1024,
+          "scrollWidth": 1024,
+          "header": null,
+          "navigation": null,
+          "main": {
+            "x": 194,
+            "y": 84,
+            "width": 810,
+            "height": 796
+          },
+          "workspace": {
+            "x": 206,
+            "y": 198,
+            "width": 786,
+            "height": 302
+          },
+          "fields": {
+            "x": 206,
+            "y": 198,
+            "width": 442,
+            "height": 266
+          },
+          "summary": {
+            "x": 672,
+            "y": 198,
+            "width": 320,
+            "height": 302
+          },
+          "footer": {
+            "x": 206,
+            "y": 824,
+            "width": 786,
+            "height": 48
+          }
+        }
+      },
+      {
+        "page": "B",
+        "geometry": {
+          "viewport": 800,
+          "scrollWidth": 800,
+          "header": null,
+          "navigation": null,
+          "main": {
+            "x": 194,
+            "y": 84,
+            "width": 586,
+            "height": 796
+          },
+          "workspace": {
+            "x": 206,
+            "y": 198,
+            "width": 562,
+            "height": 592
+          },
+          "fields": {
+            "x": 206,
+            "y": 198,
+            "width": 562,
+            "height": 266
+          },
+          "summary": {
+            "x": 206,
+            "y": 488,
+            "width": 562,
+            "height": 302
+          },
+          "footer": {
+            "x": 206,
+            "y": 824,
+            "width": 562,
+            "height": 48
+          }
+        }
+      }
+    ]
+  },
+  "directLayout": {
+    "geometry": {
+      "header": {
+        "x": 20,
+        "y": 20,
+        "width": 1400,
+        "height": 52
+      },
+      "navigation": {
+        "x": 20,
+        "y": 84,
+        "width": 162,
+        "height": 796
+      },
+      "main": {
+        "x": 194,
+        "y": 84,
+        "width": 1226,
+        "height": 796
+      },
+      "column": {
+        "x": 447,
+        "y": 198,
+        "width": 720,
+        "height": 266
+      },
+      "footer": {
+        "x": 206,
+        "y": 824,
+        "width": 1202,
+        "height": 48
+      }
+    },
+    "expected": {
+      "header": {
+        "x": 20,
+        "y": 20,
+        "width": 1400,
+        "height": 52
+      },
+      "navigation": {
+        "x": 20,
+        "y": 84,
+        "width": 162,
+        "height": 796
+      },
+      "main": {
+        "x": 194,
+        "y": 84,
+        "width": 1226,
+        "height": 796
+      },
+      "column": {
+        "x": 447,
+        "y": 198,
+        "width": 720,
+        "height": 266
+      },
+      "footer": {
+        "x": 206,
+        "y": 824,
+        "width": 1202,
+        "height": 48
+      }
+    },
+    "labelFocus": true,
+    "navigationCollapseRestore": true
+  },
+  "knowledgeIntegration": {
+    "events": [
+      {
+        "args": [
+          "propose",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json",
+          "--entry",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-entry.json",
+          "--test-mode"
+        ],
+        "expectedSuccess": true,
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "approve",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json",
+          "--id",
+          "K01-caption-independent"
+        ],
+        "expectedSuccess": false,
+        "exitCode": 1
+      },
+      {
+        "args": [
+          "approve",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json",
+          "--id",
+          "K01-caption-independent",
+          "--approval",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-approval.json",
+          "--test-mode"
+        ],
+        "expectedSuccess": true,
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "approved",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json"
+        ],
+        "expectedSuccess": true,
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "revoke",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json",
+          "--id",
+          "K01-caption-independent",
+          "--reason",
+          "模拟撤回并停止继承",
+          "--test-mode"
+        ],
+        "expectedSuccess": true,
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "approved",
+          "--store",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-integration.json"
+        ],
+        "expectedSuccess": true,
+        "exitCode": 0
+      },
+      {
+        "args": [
+          "propose",
+          "--store",
+          "/Users/molar/Desktop/Molar Design Skill/molar-design/references/decisions.json",
+          "--entry",
+          "/Users/molar/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/skill-upgrade/knowledge-entry.json",
+          "--test-mode"
+        ],
+        "expectedSuccess": false,
+        "exitCode": 1
+      }
+    ],
+    "simulatedApprovalOnly": true,
+    "canonicalStoreUntouched": true
+  },
+  "protection": {
+    "protectedFiles": 339,
+    "changedProtected": [],
+    "byteIdenticalArchivedEntry": [
+      "reference/SKILL.md"
+    ],
+    "curatedRules": 18,
+    "evidenceAnchorsValid": true
+  },
+  "actualSkillExecution": {
+    "method": "独立执行者读取技能与真实组件，接收A-D自然语言需求；主执行者复核真实产物。不是仅关键词检查。",
+    "A": {
+      "classification": "Direct Match",
+      "result": "built and browser exercised",
+      "source": "TaskEditor.tsx/A.tsx"
+    },
+    "B": {
+      "classification": "Adapted Match",
+      "result": "built and browser exercised",
+      "source": "TaskEditor.tsx/B.tsx"
+    },
+    "C": {
+      "classification": "New Pattern",
+      "result": "proposal reviewed; research and governance validated; no executable page or publish/permission test",
+      "source": "C-proposal.md"
+    },
+    "D": {
+      "result": "local evidence and external conflict reasoning reviewed; browser fixture independently reproduces clear conflict",
+      "source": "D-conflict-review.md"
+    },
+    "initialFailure": {
+      "type": "CSS bundle parse error",
+      "observed": "Header1695px/body margin8",
+      "cause": "font import URL内部semicolons被正则错误截断",
+      "resolution": "隔离构建插件处理fonts.css；组件源不改；重建和浏览器复测通过"
+    }
+  },
+  "heuristicScores": {
+    "method": "按decision-engine.md逐项评价；基于已执行证据，不等同用户测试或通过率。",
+    "A": {
+      "designGoal": 9,
+      "goalItems": {
+        "task": 3.5,
+        "actions": 2,
+        "constraints": 2,
+        "recovery": 1.5
+      },
+      "ux": 8,
+      "uxItems": {
+        "efficiency": 1.5,
+        "clarity": 1.5,
+        "feedback": 2,
+        "recovery": 1.5,
+        "accessibilityConsistency": 1.5
+      }
+    },
+    "B": {
+      "designGoal": 9,
+      "goalItems": {
+        "task": 3.5,
+        "actions": 2,
+        "constraints": 2,
+        "recovery": 1.5
+      },
+      "ux": 8,
+      "uxItems": {
+        "efficiency": 1.5,
+        "clarity": 1.5,
+        "feedback": 2,
+        "recovery": 1.5,
+        "accessibilityConsistency": 1.5
+      }
+    },
+    "deductions": "目标保留1分是证据保守项：只验证隔离双字段模拟任务，未提交极长值、未模拟存储配额异常；UX扣分源于未做真实效率测试、完整键盘/读屏和低于800宽验证。不是声称额外业务功能缺失。",
+    "C": {
+      "designGoal": null,
+      "ux": null,
+      "reason": "核心业务权限/发布未定义；未实施可运行页面，不能认定9/7达标"
+    },
+    "D": {
+      "designGoal": null,
+      "ux": null,
+      "reason": "冲突识别场景，未批准公共修复，不给已解决页面分数"
+    }
+  },
+  "knownConflicts": [
+    "disabled + allowClear可修改受控Input",
+    "readOnly + allowClear可修改受控Input",
+    "原有Figma/React量值差异仍保留",
+    "Input文档Select后续提供与公开导出不一致"
+  ],
+  "notExecuted": [
+    "全组件完整视觉状态矩阵",
+    "非受控Input清除组合全量回归",
+    "全部媒体/复杂拖放/大规模性能",
+    "全组件截图像素差分",
+    "完整读屏和无障碍认证",
+    "800宽以下页面适配",
+    "New Pattern可执行页面及权限/发布运行验证",
+    "真实用户可用性研究"
+  ],
+  "formalKnowledge": {
+    "revision": 6,
+    "approved": [
+      "ICON-001"
+    ],
+    "proposals": [
+      "FORM-TRIGGER-001",
+      "INPUT-CLEAR-001"
+    ],
+    "simulatedApprovalInCanonical": false
+  },
+  "artifacts": "审阅交付包evidence/与generated-pages/；已执行运行证据保留在本次outputs。"
+}

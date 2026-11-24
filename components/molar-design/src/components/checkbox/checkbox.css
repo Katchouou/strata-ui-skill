@@ -1,0 +1,65 @@
+/* ============================================================
+   CHECKBOX — exact replica (comp page Checkbox, 20 variants)
+   Style:  Standard (square r4) · Circular (radio, round)
+   Status: Unchecked · Checked · Indeterminate (half)
+   Box 16px (inner 14). Unchecked border #5C5C63.
+   Checked/Indeterminate fill rgba(0,106,255,.8). Check mark #F2F2F2.
+   ============================================================ */
+.m-checkbox { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-3); user-select: none; } /* text #AAAAAA, gap 6 */
+.m-checkbox input { position: absolute; opacity: 0; width: 0; height: 0; }
+.m-checkbox__box {
+  position: relative; width: 14px; height: 14px; flex: none; border-radius: 4px;
+  border: 1px solid var(--molar-system-neutral-foreground-5); /* #5C5C63 unchecked, 1px */
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .12s, border-color .12s;
+}
+/* The mark (check) is a pure-CSS element, ALWAYS present, hidden until checked.
+   Uses the real check SVG as a mask so it's the true shape, tinted white. */
+.m-checkbox__box::after {
+  content: ""; position: absolute; width: 8px; height: 6px; opacity: 0;
+  background: #FFFFFF;
+  -webkit-mask: var(--m-check) center/contain no-repeat;
+          mask: var(--m-check) center/contain no-repeat;
+}
+:root {
+  --m-check: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 5' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 2.9L2.21429 4.5L6.5 0.5' stroke='black' stroke-width='1' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --m-minus: url("data:image/svg+xml,%3Csvg viewBox='0 0 7 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.5 1L6.5 1' stroke='black' stroke-width='1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+/* unchecked pressed → border #51A2FF */
+.m-checkbox:active .m-checkbox__box, .m-checkbox.is-pressed .m-checkbox__box { border-color: var(--system-brand-foreground-focus-select); }
+/* checked: fill rgba(0,106,255,.8), reveal check */
+.m-checkbox input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox input:checked + .m-checkbox__box::after { opacity: 1; }
+/* Standard checked hover → fill #006AFF (non-circular only) */
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio):hover input:checked + .m-checkbox__box,
+.m-checkbox:not(.m-checkbox--circular):not(.m-radio).is-hover input:checked + .m-checkbox__box {
+  background: var(--system-brand-background-primary); border-color: var(--system-brand-background-primary);
+}
+/* indeterminate: filled + minus mark (add .m-checkbox--indeterminate) */
+.m-checkbox--indeterminate .m-checkbox__box {
+  background: var(--system-brand-background-selected-control);
+  border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--indeterminate .m-checkbox__box::after {
+  opacity: 1; width: 8px; height: 2px;
+  -webkit-mask: var(--m-minus) center/contain no-repeat; mask: var(--m-minus) center/contain no-repeat;
+}
+/* Circular (= radio): round box; checked = transparent fill + ring + center dot (no check mark) */
+.m-checkbox--circular .m-checkbox__box, .m-radio .m-checkbox__box { border-radius: 999px; }
+.m-checkbox--circular input:checked + .m-checkbox__box, .m-radio input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-background-selected-control);
+}
+.m-checkbox--circular input:checked + .m-checkbox__box::after, .m-radio input:checked + .m-checkbox__box::after {
+  opacity: 1; width: 6px; height: 6px; border-radius: 999px;
+  background: var(--system-brand-foreground-focus-select); /* #51A2FF dot */
+  -webkit-mask: none; mask: none; /* dot, not a check */
+}
+/* Circular checked hover: ring → #51A2FF, no fill */
+.m-checkbox--circular:hover input:checked + .m-checkbox__box, .m-checkbox--circular.is-hover input:checked + .m-checkbox__box,
+.m-radio:hover input:checked + .m-checkbox__box, .m-radio.is-hover input:checked + .m-checkbox__box {
+  background: transparent; border-color: var(--system-brand-foreground-focus-select);
+}
+.m-checkbox.is-disabled { opacity: .4; cursor: not-allowed; } /* whole 0.4 */

@@ -1,0 +1,44 @@
+/* ---------- Top Nav bar (floating rounded card) ---------- */
+.m-topnav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 12px 20px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 16px;
+  flex: none;
+}
+.m-topnav__left { display: flex; align-items: center; gap: 16px; }
+.m-topnav__logo { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--molar-system-neutral-foreground-1); font-weight: 500; }
+.m-topnav__logo-mark { width: 24px; height: 24px; border-radius: 6px; background: #fff; flex: none; }
+.m-topnav__divider { width: 1px; height: 12px; background: var(--molar-system-neutral-foreground-5); }
+.m-topnav__right { display: flex; align-items: center; gap: 8px; }
+.m-avatar { width: 28px; height: 28px; border-radius: 999px; background: var(--system-neutral-background-button); flex: none; object-fit: cover; }
+
+/* ---------- Top Tabs (工作台 / 任务中心 / 团队中心) ---------- */
+.m-toptabs { display: flex; align-items: center; gap: 8px; }
+.m-toptab {
+  position: relative; display: inline-flex; align-items: center;
+  height: 32px; padding: 6px 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  background: transparent; border: none;
+}
+.m-toptab:hover { color: var(--molar-system-neutral-foreground-2); }
+.m-toptab.is-active { color: var(--molar-system-neutral-foreground-1); }
+.m-toptab.is-active::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 24px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 6px #006CFF; filter: blur(1.5px);
+}
+/* Global Tab states (from comp 2004:6104): Rest #8894AE / Hover·Selected #FFFFFF / Disable 60% white */
+.m-toptab.is-hover { color: var(--molar-system-neutral-foreground-1); }
+.m-toptab.is-disabled { color: var(--system-neutral-foreground-disabled); pointer-events: none; } /* rgba(242,242,242,.6) */
+
+/* ---------- React additions (not drawn in Figma) ----------
+   Previously inline styles / page CSS on reference/examples/_accept-nav-header.html. */
+.m-topnav__divider { background: #6C6C6C; } /* Figma divider color */
+.m-topnav .m-avatar { border: 0.5px solid rgba(60,66,73,0.53); } /* Figma stroke #3C4249 */
+.m-logo-mark { width: 24px; height: 24px; display: inline-flex; }
+.m-logo-mark svg { width: 100%; height: 100%; display: block; }
+.m-logo-word { height: 10px; display: inline-flex; }
+.m-logo-word svg { height: 100%; width: auto; display: block; }

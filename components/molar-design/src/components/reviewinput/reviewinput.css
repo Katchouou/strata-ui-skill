@@ -1,0 +1,12 @@
+.m-reviewinput { display: flex; position: relative; box-sizing: border-box; width: 424px; min-width: 180px; max-width: 100%; gap: 8px; align-items: center; padding: 4px 14px 4px 4px; background: var(--molar-system-neutral-background-4); border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px; box-shadow: 0 8px 8.3px rgba(16,17,18,.22); }
+.m-reviewinput > .m-input { flex: 1; box-sizing: border-box; background: var(--molar-system-neutral-background-3); }
+.m-reviewinput > .m-btn { flex: none; }
+.m-reviewinput > .m-btn--iconfill:enabled:hover {
+  --review-fill-layer: linear-gradient(var(--icon-fill), var(--icon-fill));
+  background-image: var(--review-fill-layer), var(--review-fill-layer);
+}
+.m-reviewinput img { display: block; }
+.m-reviewinput__grip { position: absolute; inset-inline-end: -1px; inset-block: 0; width: 14px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 2px; background: transparent; cursor: grab; touch-action: none; user-select: none; }
+.m-reviewinput__grip:active { cursor: grabbing; }
+.m-reviewinput__grip:focus-visible { outline: 1px solid var(--system-brand-foreground-focus-select); outline-offset: -1px; }
+.m-reviewinput__grip:disabled { cursor: default; }

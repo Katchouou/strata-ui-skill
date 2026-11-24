@@ -1,0 +1,47 @@
+/* ============================================================
+   LABEL / STATUS — exact replica (comp page Label, 16 variants)
+   Node Status: dot + text (status-task-* colors)
+   Tool Type:   soft bg (8% alpha) + text (80% alpha), radius 8
+   ============================================================ */
+.m-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+}
+/* Node Status: text stays #F2F2F2, only the dot carries the status color */
+.m-label__dot { width: 6px; height: 6px; border-radius: 2px; background: var(--molar-system-neutral-foreground-4); flex: none; } /* 6×6 rounded square r2 */
+.m-label--in-progress .m-label__dot { background: var(--molar-system-status-task-in-progress); } /* #006AFF */
+.m-label--paused      .m-label__dot { background: var(--molar-system-status-task-paused); }      /* #AE7929 */
+.m-label--completed   .m-label__dot { background: var(--molar-system-status-task-completed); }   /* #1E9F56 */
+.m-label--not-started .m-label__dot { background: var(--system-status-task-not-started); }       /* #AAAAAA */
+.m-label--active      .m-label__dot { background: var(--molar-system-status-task-in-progress); }
+.m-label--ended       .m-label__dot { background: var(--molar-system-neutral-foreground-5); }
+.m-label--success     .m-label__dot { background: var(--molar-system-status-success); }          /* #44DAB9 */
+.m-label--error       .m-label__dot { background: var(--molar-system-status-error); }            /* #D44D64 */
+
+/* Current Node label: colored square icon (16x16) + white text */
+.m-label__nodeicon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* real 14×14 */
+.m-label__nodeicon svg { width: 100%; height: 100%; display: block; }
+.m-label--annotation .m-label__nodeicon { color: var(--molar-primitive-brand-primary); }   /* #006AFF */
+.m-label--internal   .m-label__nodeicon { color: var(--molar-primitive-tool-audio); }       /* purple */
+.m-label--review     .m-label__nodeicon { color: var(--molar-primitive-tool-text); }        /* orange */
+.m-label--acceptance .m-label__nodeicon { color: var(--molar-primitive-tool-point-cloud); } /* teal */
+.m-label--passed     .m-label__nodeicon { color: var(--molar-system-status-success); }
+
+/* Tool Type pill (soft 8% bg + 80% colored text + icon) */
+.m-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 24px; padding: 4px 8px; border-radius: 8px;
+  font-size: 12px; line-height: 16px;
+}
+.m-pill__icon { width: 14px; height: 14px; flex: none; display: inline-flex; } /* icon 14 (Figma) */
+.m-pill__icon svg { width: 100%; height: 100%; display: block; }
+.m-pill--image      { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+.m-pill--text       { background: rgba(212,159,85,0.08);  color: var(--molar-primitive-tool-text); }
+.m-pill--audio      { background: rgba(170,127,213,0.08); color: var(--molar-primitive-tool-audio); }
+.m-pill--pointcloud { background: rgba(68,218,185,0.08);  color: var(--molar-primitive-tool-point-cloud); }
+/* Text Content label (blue soft) */
+.m-pill--textlabel  { background: rgba(81,162,255,0.08);  color: var(--molar-primitive-tool-image); }
+
+/* ---------- React additions (not drawn in Figma) ----------
+   Text Content "Text Rest" (2850:48564): plain #AAAAAA 12/18 text, no chip. */
+.m-label--text { color: var(--molar-system-neutral-foreground-3); }

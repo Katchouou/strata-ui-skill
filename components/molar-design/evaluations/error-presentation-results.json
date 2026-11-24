@@ -1,0 +1,28 @@
+{
+  "passed": [
+    "E01 related caption and stroke red",
+    "E02 unrelated caption unchanged, stroke red",
+    "E03 empty only red stroke",
+    "E07 Outline/Fill values and placeholders retain normal colors",
+    "E01-E04 no new error row",
+    "E05 normal not invalid",
+    "E04 real Tooltip keyboard focus and association",
+    "E06 recovery restores color, retains caption and removes Tooltip"
+  ],
+  "state": {
+    "related": "rgb(212, 77, 100)",
+    "unrelated": "rgb(92, 92, 99)",
+    "red": "rgb(212, 77, 100)",
+    "unrelatedStroke": "rgb(212, 77, 100)",
+    "emptyStroke": "rgb(212, 77, 100)",
+    "contentStroke": "rgb(212, 77, 100)",
+    "errorRows": 0,
+    "emptyCaption": false,
+    "normalInvalid": null
+  },
+  "knownGaps": [],
+  "limits": [
+    "presentation specimens, not validation timing policy",
+    "full screen-reader testing not executed"
+  ]
+}

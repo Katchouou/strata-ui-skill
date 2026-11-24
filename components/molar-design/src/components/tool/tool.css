@@ -1,0 +1,406 @@
+/* ============================================================
+   TOOL — exact replica (reference/assets/css/design-system.css)
+   Tool types · operating-panel item · default toolbar · Tool Container · canvas
+   ============================================================ */
+/* ---------- Tool type icon (Tool types set): 28×28 · pad8 · radius4 · linear-gradient
+   #17191A→#2D3639 (~322deg) · inner 12×12 icon #AAAAAA. 6 types share one visual. */
+.m-tooltype {
+  width: 28px; height: 28px; flex: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px; border-radius: 4px;
+  background: linear-gradient(322deg, #17191A 0%, #2D3639 100%);
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA */
+}
+.m-tooltype__ic { width: 12px; height: 12px; display: inline-flex; }
+.m-tooltype__ic svg { width: 12px; height: 12px; display: block; }
+
+/* ---------- Tool operating-panel item (tool operating panel item set): 126×36 · pad 8×12 ·
+   gap8 · icon16 + label14. State: Rest (transparent, #8894AE, r16) /
+   Hover (#242628 bg, #F2F2F2, r12) / Select (#242628 bg + #51A2FF 1px stroke, #51A2FF, r12). */
+.m-toolitem {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 8px 12px; box-sizing: border-box;
+  border: 1px solid transparent; border-radius: 16px;
+  background: transparent; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+  font-size: 14px; line-height: 20px; white-space: nowrap;
+  transition: background .12s ease, color .12s ease, border-color .12s ease, border-radius .12s ease;
+}
+/* React renders the item as <button> (reference uses <div>): undo the UA centered text */
+button.m-toolitem { text-align: start; font-family: inherit; }
+.m-toolitem__ic { width: 16px; height: 16px; flex: none; display: inline-flex; color: currentColor; }
+.m-toolitem__ic svg { width: 16px; height: 16px; display: block; }
+.m-toolitem--brand { color: #51A2FF; }
+.m-toolitem:hover, .m-toolitem.is-hover {
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+  border-radius: 12px;
+}
+.m-toolitem.is-select {
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-color: #51A2FF; color: #51A2FF; border-radius: 12px;
+}
+/* Drag (Figma usage annotation "移动组件后在原地去掉stroke，显示50%可见度"):
+   the item left in place = Select without the stroke at 50% opacity;
+   the ghost following the pointer = full Select. */
+.m-toolitem.is-dragging {
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-color: transparent; color: #51A2FF; border-radius: 12px;
+  opacity: .5;
+}
+.m-toolitem--ghost {
+  position: fixed; left: 0; top: 0; margin: 0;
+  z-index: 700; /* above dialogs (400), floating panels (450), toasts (500), tooltips (600) */
+  pointer-events: none;
+}
+
+/* ---------- Default tool toolbar (默认工具栏): 150×(auto, Figma 780) vertical rail ·
+   bg #17191A · 1px stroke #242628 · pad 12 12 8 12 (no right) · gap4. Items = .m-toolitem;
+   dividers = 1px #242628 lines inset to item width. */
+.m-toolbar {
+  display: inline-flex; flex-direction: column; gap: 4px;
+  width: 150px; height: 796px; box-sizing: border-box;
+  padding: 12px 0 8px 12px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+  border-radius: 16px 0 0 16px; /* left corners rounded */
+}
+.m-toolbar .m-toolitem { width: 126px; }
+.m-toolbar__divider {
+  height: 1px; width: 126px; margin: 8px 0;
+  background: var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+
+
+/* ---------- Tool Container (Tool Container set) — drop target for tools on the canvas.
+   Component (single tool, 475×180, pad 32×8, centered content) — State shell variants:
+     Rest   #0B0D0E + 1px #242628
+     Select #0B0D0E + 2px #51A2FF
+     Swap   #0B0D0E + #51A2FF@8% overlay + 2px #51A2FF
+     Ghost  #17191A (no stroke)
+     Active #0B0D0E + #51A2FF@8% overlay + 2px #51A2FF@50%
+   Container (nestable, 475×390, r8, 1px #323638) = header bar + body. */
+.m-toolctn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 475px; min-height: 180px; box-sizing: border-box; padding: 8px 32px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-toolctn__empty { font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); text-align: center; } /* #5C5C63 */
+/* placed tool inside a Component container: type-icon(28) + gap16 + title/subtitle stack */
+.m-toolctn__tool { display: inline-flex; align-items: center; gap: 16px; }
+.m-toolctn__tool-meta { display: inline-flex; flex-direction: column; }
+.m-toolctn__tool-title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-toolctn__tool-sub   { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+/* 联动 (linkage) tag: 124×24 · bg #006AFF@20% · r8 · pad 6×12 · gap8 · "联动" #006AFF +
+   divider #006AFF@20% + (sub type-icon #51A2FF + linked tool name #51A2FF) */
+.m-toolctn__link {
+  display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 6px 12px; box-sizing: border-box;
+  background: rgba(0,106,255,0.2); border-radius: 8px;
+}
+.m-toolctn__link-label { font-size: 12px; line-height: 20px; color: var(--system-brand-background-primary); } /* #006AFF */
+.m-toolctn__link-div { width: 1px; height: 12px; flex: none; background: rgba(0,106,255,0.2); }
+.m-toolctn__link-ref { display: inline-flex; align-items: center; gap: 4px; }
+.m-toolctn__link-ic { width: 12px; height: 12px; flex: none; display: inline-flex; color: #51A2FF; }
+.m-toolctn__link-ic svg { width: 12px; height: 12px; display: block; }
+.m-toolctn__link-name { font-size: 12px; line-height: 20px; color: #51A2FF; }
+/* Component state shells */
+.m-toolctn--select { border: 2px solid #51A2FF; }
+.m-toolctn--swap   { border: 2px solid #51A2FF; background: linear-gradient(0deg, rgba(81,162,255,0.08), rgba(81,162,255,0.08)), var(--molar-system-neutral-background-1); }
+.m-toolctn--ghost  { border: none; background: var(--molar-system-neutral-background-3); } /* #17191A */
+.m-toolctn--active { border: 2px solid rgba(81,162,255,0.5); background: linear-gradient(0deg, rgba(81,162,255,0.08), rgba(81,162,255,0.08)), var(--molar-system-neutral-background-1); }
+
+/* Container (nestable wrapper) */
+.m-toolctn-box {
+  display: flex; flex-direction: column;
+  width: 475px; box-sizing: border-box; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 */
+}
+.m-toolctn-box.is-select { border-color: #51A2FF; }
+.m-toolctn-box__header {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 32px; padding: 4px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-4); /* #242628 */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1);
+}
+.m-toolctn-box__title { display: inline-flex; align-items: center; gap: 4px; }
+.m-toolctn-box__drag {
+  width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; color: var(--molar-system-neutral-foreground-5); /* #5C5C63 */
+}
+.m-toolctn-box__drag svg { width: 16px; height: 16px; display: block; }
+.m-toolctn-box__name { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-toolctn-box__close {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; border-radius: 6px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-5); /* #5C5C63 */
+}
+.m-toolctn-box__close svg { width: 12px; height: 12px; display: block; }
+.m-toolctn-box__body {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px;
+  padding: 8px 32px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+/* a placed tool row inside a container body: type-icon + (title / subtitle) */
+.m-toolplaced { display: inline-flex; align-items: center; gap: 16px; }
+.m-toolplaced__meta { display: inline-flex; flex-direction: column; }
+.m-toolplaced__title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-toolplaced__sub   { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+
+/* ============================================================
+   Additions (not in the reference): pieces the reference shows only as static states.
+   ============================================================ */
+/* Container close ×: Figma x-03 is a 24×24 icon with a 6×6 cross (2178:26521). The reference CSS
+   draws this 24-unit svg at 12px, which shrinks the cross to 3×3; render it at full size. */
+.m-toolctn-box__close { padding: 0; } /* drop the UA button padding so the 24px icon is not squeezed */
+.m-toolctn-box__close svg { width: 24px; height: 24px; flex: none; }
+.m-toolctn-box__close:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+/* React renders the 联动 tag as <button> so it can be clicked (reference uses <div>). */
+button.m-toolctn__link { border: 0; margin: 0; font-family: inherit; cursor: pointer; }
+/* Long tool names end in "…" (Figma: TextTextTextTextTt…). */
+.m-toolctn__tool-title, .m-toolplaced__title {
+  max-width: 128px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------- Tool canvas (编辑-拖动添加组件/容器): #17191A frame · pad 8 · columns gap 4.
+   Column = 1px #323638 r8 stack of containers that share its height. Inside the canvas a
+   container / component fills its slot (`--fill`) and state strokes are drawn inside it. */
+.m-toolcanvas {
+  /* The canvas is a one-screen viewport (--m-tc-screen, 796) that scrolls its content vertically
+     (the editor's "整页"); a stage inside holds the columns. */
+  position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0;
+  height: var(--m-tc-screen, 796px); padding: 8px; box-sizing: border-box;
+  overflow-x: hidden; overflow-y: auto; outline: none;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+}
+/* Scrollbars: the canvas and the container bodies hide the native bar (it would take width and
+   squeeze the columns when it appears) and ToolCanvas draws a thumb over the content instead:
+   transparent track, 4px translucent #8894AE pill, brighter on hover / drag. Other scrollers inside
+   (wide component content) keep a thin native bar on a transparent track. */
+.m-toolcanvas, .m-toolcanvas .m-toolctn-box__body { scrollbar-width: none; }
+.m-toolcanvas::-webkit-scrollbar, .m-toolcanvas .m-toolctn-box__body::-webkit-scrollbar { display: none; }
+.m-toolcanvas * { scrollbar-width: thin; scrollbar-color: rgba(136,148,174,.35) transparent; }
+.m-toolcanvas__sblayer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; }
+.m-toolcanvas__thumb {
+  position: absolute; width: 4px; border-radius: 999px; cursor: default; touch-action: none;
+  background: rgba(136,148,174,.35); transition: background-color .12s;
+}
+.m-toolcanvas__thumb::before { content: ''; position: absolute; inset: 0 -3px; } /* 10px hit area */
+.m-toolcanvas__thumb:hover, .m-toolcanvas__thumb.is-active { background: rgba(136,148,174,.6); }
+
+/* stage = columns row; 适应 scales it as one (CSS zoom keeps hit-testing exact) */
+.m-toolcanvas__stage { position: relative; flex: 0 0 auto; min-width: 0; display: flex; gap: 4px; }
+.m-toolcanvas > .m-reviewinput.m-toolcanvas__review { position: absolute; z-index: 3; }
+/* 填充: at least one screen; grows when the minimum heights need more (the canvas scrolls) */
+.m-toolcanvas--fill .m-toolcanvas__stage { min-height: 100%; }
+/* 瀑布: N screens high (1–3); containers keep that share, their content scrolls inside */
+.m-toolcanvas--waterfall .m-toolcanvas__stage { height: calc(100% * var(--m-tc-scale, 1)); }
+/* 适应: the N-screen stage drawn at 1/N, so the whole canvas fits one screen without scrolling.
+   The height must be absolute: CSS zoom scales px lengths but not percentages. */
+.m-toolcanvas.is-fit { overflow-y: hidden; }
+.m-toolcanvas.is-fit .m-toolcanvas__stage { height: calc((var(--m-tc-screen, 796px) - 16px) * var(--m-tc-scale, 1)); }
+/* empty canvas placeholder fills the screen */
+.m-toolcanvas__stage:has(> .m-toolcanvas__empty) { height: 100%; }
+.m-toolcanvas__empty {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; border-radius: 8px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+  border: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 */
+  font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); /* #5C5C63 */
+}
+/* a Toolbar item dragged over the empty canvas */
+.m-toolcanvas__empty.is-active {
+  border-color: #51A2FF;
+  background: linear-gradient(0deg, rgba(81,162,255,0.08), rgba(81,162,255,0.08)), var(--molar-system-neutral-background-1);
+}
+.m-toolcanvas__col {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+  box-sizing: border-box; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 */
+}
+/* drop position: blue = into a container (between components), green = new container / column */
+.m-toolcanvas__bar { position: absolute; z-index: 3; pointer-events: none; background: #51A2FF; }
+.m-toolcanvas__bar--out { background: var(--molar-system-status-success); } /* #44DAB9 */
+
+/* container filling a canvas column slot */
+.m-toolctn-box.m-toolctn-box--fill {
+  position: relative; width: auto; flex: 1 1 0; min-height: min-content; border: 0; border-radius: 0;
+}
+.m-toolctn-box--fill .m-toolctn-box__body {
+  flex: 1 1 0; min-height: min-content; padding: 0; gap: 0; align-items: stretch; justify-content: flex-start;
+}
+.m-toolctn-box--fill.is-select::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border: 1px solid #51A2FF;
+}
+/* Columns are r8 with a 1px stroke and clip their content (7px inner radius). A slot touching
+   a column corner takes the same 7px curve, and its state stroke / locate outline follows it;
+   otherwise the clip cuts the square stroke off at the corners. */
+.m-toolcanvas__col > .m-toolctn-box--fill:first-child { border-top-left-radius: 7px; border-top-right-radius: 7px; }
+.m-toolcanvas__col > .m-toolctn-box--fill:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; }
+.m-toolcanvas__col > .m-toolctn-box--fill:last-child .m-toolctn--fill:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; }
+.m-toolctn-box--fill::after, .m-toolctn--fill::after { border-radius: inherit; }
+/* container left in place while it is dragged */
+.m-toolctn-box.is-dragging .m-toolctn-box__header > * { opacity: .4; }
+
+/* 适应 (fit): the edit cards' icon + name (the placeholder in the middle) are counter-scaled so
+   they stay readable while the canvas shrinks; the frame, name row and strokes shrink with it */
+.m-toolcanvas.is-fit .m-toolctn__tool { zoom: var(--m-tc-scale, 1); }
+
+/* ---------- 填充 (fill) minimums: a component slot is at least 96 high and never shorter than its own
+   content (name row + tool + 联动 tag = 120); an empty container's placeholder is 96, so a container
+   is at least 32 + 96 = 128. When the minimums do not fit one screen the canvas grows (page scrolls). */
+.m-toolcanvas--fill .m-toolctn.m-toolctn--fill { min-height: 96px; }
+.m-toolcanvas--fill .m-toolctn.m-toolctn--fill:has(> .m-toolctn__link):has(> .m-toolctn__name) { min-height: min-content; }
+
+/* ---------- 瀑布 (waterfall): components take their content height and stack top-down; a container
+   that overflows scrolls vertically (never horizontally); containers in a column still share its
+   height. Wide content (tables, long code, big images) may scroll inside its own component. */
+.m-toolcanvas--waterfall .m-toolctn-box--fill { min-height: 0; }
+.m-toolcanvas--waterfall .m-toolctn-box--fill .m-toolctn-box__body {
+  min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+}
+.m-toolcanvas--waterfall .m-toolctn.m-toolctn--fill { flex: 0 0 auto; min-height: 96px; }
+/* the stack ends on a 1px #242628 line under the last component (Figma: components keep their
+   bottom edge when they do not fill the container) */
+.m-toolcanvas--waterfall .m-toolctn--fill[data-item]:last-child,
+.m-toolcanvas--waterfall .m-toolpv--fill:last-child { border-bottom: 1px solid var(--molar-system-neutral-stroke-1); }
+.m-toolcanvas--waterfall .m-toolpv.m-toolpv--fill { flex: 0 0 auto; }
+.m-toolcanvas--waterfall .m-toolctn-box--fill .m-toolpv--fill:last-child { flex-grow: 0; }
+/* the empty-container placeholder still fills its container */
+.m-toolcanvas--waterfall .m-toolctn-box--fill .m-toolctn--fill:not([data-item]) { flex: 1 1 auto; }
+
+/* component filling a container body; components are split by 1px #242628 */
+.m-toolctn.m-toolctn--fill {
+  /* min-content: a slot never gets shorter than its own content (name row, tool, 联动 tag) */
+  position: relative; width: auto; min-height: min-content; flex: 1 1 0; border: 0; overflow: hidden;
+}
+.m-toolctn--fill + .m-toolctn--fill { border-top: 1px solid var(--molar-system-neutral-stroke-1); } /* #242628 */
+.m-toolctn--fill.m-toolctn--select::after,
+.m-toolctn--fill.m-toolctn--swap::after,
+.m-toolctn--fill.m-toolctn--active::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border: 2px solid #51A2FF;
+}
+.m-toolctn--fill.m-toolctn--active::after { border-color: rgba(81,162,255,0.5); }
+/* component left in place while it is dragged: #17191A, content faded */
+.m-toolctn--fill.m-toolctn--ghost > * { opacity: .4; }
+
+/* card following the pointer while a component / container is dragged */
+.m-toolctn.m-toolctn--float,
+.m-toolctn-box.m-toolctn-box--float {
+  position: fixed; left: 0; top: 0; margin: 0; min-height: 0;
+  z-index: 700; /* same layer as the Toolbar drag ghost */
+  pointer-events: none;
+  border: 1px solid rgba(81,162,255,0.5);
+}
+.m-toolctn-box.m-toolctn-box--float { border-radius: 8px; }
+
+/* 联动 locate: the linked component / container flashes a #51A2FF outline, then fades */
+.m-toolctn.is-locate, .m-toolctn-box.is-locate {
+  outline: 2px solid #51A2FF; outline-offset: -2px;
+  animation: m-toolctn-locate 1.5s ease forwards;
+}
+@keyframes m-toolctn-locate {
+  0%, 60% { outline-color: #51A2FF; }
+  100% { outline-color: rgba(81,162,255,0); }
+}
+
+/* 展示标题 on an edit card: the Preview name row (#17191A h32, glyph 24 + name 12/20 #F2F2F2,
+   bottom 1px #242628) pinned across the top; the placeholder stays centered in the rest. */
+.m-toolctn.m-toolctn--named { position: relative; padding-top: 40px; }
+.m-toolctn__name {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; gap: 4px; height: 32px; padding: 4px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-toolctn__name-ic {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-toolctn__name-ic svg { width: 12px; height: 12px; display: block; }
+.m-toolctn__name-text { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-toolctn--ghost .m-toolctn__name { background: transparent; }
+
+/* ---------- Edge resize (edit mode): drag the edge between two columns, containers or components.
+   An 8px hit strip sits on the edge; on hover / drag / keyboard focus a 2px #51A2FF line runs the
+   whole edge (column width, or column height between columns) and the cursor is the resize cursor.
+   Sizes are flex weights saved on the layout (`size`). */
+.m-toolcanvas__rszlayer { position: absolute; left: 0; right: 0; top: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.m-toolcanvas__rsz { position: absolute; outline: none; touch-action: none; pointer-events: auto; }
+.m-toolcanvas__rsz--y { cursor: row-resize; }
+.m-toolcanvas__rsz--x { cursor: col-resize; }
+.m-toolcanvas__rsz-bar {
+  position: absolute; background: #51A2FF; pointer-events: none;
+  opacity: 0; transition: opacity .12s;
+}
+.m-toolcanvas__rsz--y .m-toolcanvas__rsz-bar { left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; }
+.m-toolcanvas__rsz--x .m-toolcanvas__rsz-bar { top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; }
+.m-toolcanvas__rsz:hover .m-toolcanvas__rsz-bar,
+.m-toolcanvas__rsz.is-active .m-toolcanvas__rsz-bar,
+.m-toolcanvas__rsz:focus-visible .m-toolcanvas__rsz-bar { opacity: 1; }
+/* while dragging an edge the cursor stays the resize cursor everywhere and text is not selected */
+html.m-toolcanvas-resizing-y, html.m-toolcanvas-resizing-y * { cursor: row-resize !important; user-select: none; }
+html.m-toolcanvas-resizing-x, html.m-toolcanvas-resizing-x * { cursor: col-resize !important; user-select: none; }
+
+/* ============================================================
+   Preview mode (Figma 预览-容器最小高度128，组件96 · Component Preview 2190:27530).
+   Not in the reference CSS: values read from the Figma frames.
+   ============================================================ */
+/* Component Preview: name row (#17191A, bottom 1px #242628, pad 8, glyph slot 24 + name 12/20 #F2F2F2)
+   over the content (#0B0D0E). Standalone 550 wide r4; in a canvas slot it fills the slot. */
+.m-toolpv {
+  position: relative; display: flex; flex-direction: column;
+  width: 550px; box-sizing: border-box; border-radius: 4px; overflow: hidden;
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-toolpv__name {
+  display: flex; align-items: center; gap: 4px; height: 32px; padding: 4px 8px; box-sizing: border-box; flex: none;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-bottom: 1px solid var(--molar-system-neutral-stroke-1);
+}
+.m-toolpv__name-ic {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+.m-toolpv__name-ic svg { width: 12px; height: 12px; display: block; }
+.m-toolpv__name-text { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-toolpv__body {
+  flex: 1 0 auto; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px 8px; box-sizing: border-box; gap: 8px;
+  background: var(--molar-system-neutral-background-1); /* #0B0D0E */
+}
+.m-toolpv__body--text, .m-toolpv__body--markdown { align-items: stretch; }
+.m-toolpv__text { margin: 0; font-size: 14px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); white-space: pre-wrap; word-break: break-word; }
+.m-toolpv__body--image { padding: 0; position: relative; }
+.m-toolpv__img { display: block; max-width: 100%; max-height: 100%; height: 64px; width: auto; object-fit: contain; }
+.m-toolpv__img--contain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.m-toolpv__body--pdf { padding: 8px; }
+.m-toolpv__pdf { display: block; width: 100%; height: 360px; border: 0; }
+.m-toolpv__link { font-size: 12px; line-height: 20px; color: var(--system-brand-foreground-focus-select); }
+.m-toolpv__empty { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+/* audio / video wrap an AVPlayer */
+.m-toolpv--audio, .m-toolpv--video { border: 0; }
+.m-toolpv--audio .m-avplayer, .m-toolpv--video .m-avplayer { width: 100%; }
+.m-toolpv.is-select::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border: 2px solid #51A2FF; border-radius: inherit;
+}
+
+/* In a canvas slot: min 96 high, components split by 1px #242628, no own stroke / radius */
+.m-toolpv.m-toolpv--fill { width: auto; flex: 0 0 auto; min-height: 96px; border: 0; border-radius: 0; cursor: pointer; }
+.m-toolpv--fill + .m-toolpv--fill { border-top: 1px solid var(--molar-system-neutral-stroke-1); }
+.m-toolpv--fill .m-toolpv__body { min-height: 64px; }
+.m-toolpv--fill .m-toolpv__body--image { flex: 1 0 auto; }
+.m-toolpv--fill .m-avplayer { flex: 1 0 auto; }
+
+/* Canvas in preview: containers min 128 high. Fill: components share the container by weight
+   (same rule as edit). Waterfall: content height, the container scrolls. */
+.m-toolcanvas--preview .m-toolctn-box--fill { min-height: 128px; }
+.m-toolcanvas--preview.m-toolcanvas--fill .m-toolpv.m-toolpv--fill { flex: 1 1 0; min-height: min-content; }
+.m-toolcanvas--preview.m-toolcanvas--fill .m-toolpv--fill .m-toolpv__body { flex: 1 1 auto; }
+.m-toolcanvas__col > .m-toolctn-box--fill:last-child .m-toolpv--fill:last-child { border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; }
+.m-toolcanvas--preview .m-toolctn-box__header { cursor: pointer; }
+.m-toolcanvas--preview .m-toolctn-box__close { display: none; }
+.m-toolcanvas--preview .m-toolcanvas__blank {
+  flex: 1 0 auto; min-height: 96px; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-5);
+}

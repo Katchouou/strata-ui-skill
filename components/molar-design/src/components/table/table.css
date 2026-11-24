@@ -1,0 +1,51 @@
+/* ============================================================
+   TABLE — exact replica (comp page 2808:39568)
+   Header row (Table-title): h40, bg #242628, pad 10×12
+   Body cell (Table-cell):   h40, bg #101112, pad 10×12
+   ============================================================ */
+.m-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.m-table thead th, .m-table tbody td { box-sizing: border-box; height: 40px; } /* both rows exactly 40 */
+.m-table thead th {
+  padding: 0 12px; text-align: left; font-weight: 400;
+  color: var(--molar-system-neutral-foreground-3);           /* #AAAAAA header label */
+  background: var(--molar-system-neutral-background-4);       /* #242628 */
+  border-right: 1px solid var(--molar-system-neutral-stroke-2); /* #323638 — column divider only */
+  white-space: nowrap; vertical-align: middle;
+}
+.m-table thead th:last-child { border-right: none; } /* no outer edge line */
+.m-table tbody td {
+  padding: 0 12px; vertical-align: middle;
+  color: var(--molar-system-neutral-foreground-2);           /* #F2F2F2 */
+  background: var(--molar-system-neutral-background-2);       /* #101112 */
+  border-bottom: 1px solid var(--molar-system-neutral-background-3); /* row separator #17191A (Table-cell 2808:39574) */
+}
+.m-table tbody tr:hover td, .m-table tbody tr.is-hover td {
+  background: var(--molar-table-row-background-hover);
+}
+.m-table tbody tr.is-selected td { background: rgba(81,162,255,0.08); }
+.m-table th.m-th--sortable { cursor: pointer; }
+/* header inner: label on the left, filter/sort icons pushed to the cell's right edge */
+.m-table .m-th__inner { display: flex; align-items: center; gap: 4px; width: 100%; }
+.m-table .m-th__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-table .m-cell-num { text-align: right; font-family: "Inter","PingFang SC",sans-serif; }
+.m-table .m-cell-actions { text-align: right; white-space: nowrap; }
+/* Alignment rule (overrides the two lines above): header text left, sort / filter icons right;
+   cell content left, numbers included; a column of icon buttons only (actions) is centered, the
+   header text too. */
+.m-table .m-cell-num { text-align: left; }
+.m-table .m-cell-actions { text-align: center; }
+.m-table td.m-cell-actions > * { vertical-align: middle; }
+/* header filter / sort icon buttons — rest #8894AE, hover #F2F2F2, active(applied) primary */
+.m-th-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; cursor: pointer;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA rest */
+  background: transparent; border: none; padding: 0;
+}
+.m-th-icon svg { width: 16px; height: 16px; display: block; }
+/* NO hover effect on sort/filter (per spec). Applied sort/filter = #51A2FF only. */
+.m-th-icon.is-active, .m-th-icon.is-asc, .m-th-icon.is-desc { color: var(--system-brand-foreground-focus-select); } /* #51A2FF applied */
+
+/* ---------- React additions (not drawn in Figma) ----------
+   Rounded outer frame (same rule as the reference page's inline style). */
+.m-table-wrap { border-radius: 8px; overflow: hidden; }

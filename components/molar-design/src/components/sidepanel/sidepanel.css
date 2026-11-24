@@ -1,0 +1,303 @@
+/* ---------- Side panel — workflow (2893:57274 / 2893:57832): 250×780 · #101112 · r16 · pad16 · gap16.
+   Top: outline Tab row (节点配置 / 团队配置, 14px, active underline). Content reuses Form/Search/
+   Checkbox/Button/divider + panel atoms below. ---------- */
+.m-sidepanel {
+  display: flex; flex-direction: column; gap: 16px;
+  width: 250px; box-sizing: border-box; padding: 16px;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border-radius: 16px;
+}
+.m-sidepanel__tabs { display: inline-flex; align-items: center; gap: 20px; }
+/* sidepanel Global Tab: fixed 56 wide, text CENTER-aligned. Active indicator = the HEADER
+   blue bar effect (24×2 gradient + glow + blur) via ::after, NOT the plain border-bottom. */
+.m-sidepanel__tabs .m-tab {
+  position: relative; width: 56px; align-items: center; text-align: center;
+  border-bottom: none; /* drop the border-bottom indicator here */
+}
+.m-sidepanel__tabs .m-tab.is-active { border-bottom: none; border-image: none; }
+.m-sidepanel__tabs .m-tab.is-active::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 0; width: 24px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(44,134,254,0.8) 0%, #006CFF 100%);
+  box-shadow: 0 0 6px #006CFF; filter: blur(1.5px);
+}
+.m-sidepanel__content { display: flex; flex-direction: column; gap: 12px; }
+/* title + action row (标题 + 小加号/按钮), space-between */
+.m-sp__titlerow { display: flex; align-items: center; justify-content: space-between; }
+.m-sp__title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-sp__addbtn {
+  width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; border-radius: 5px; cursor: pointer; padding: 0;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-sp__addbtn svg { width: 11px; height: 11px; display: block; }
+/* team row: profile icon + name + minus button */
+.m-sp__team { display: flex; align-items: center; gap: 8px; }
+.m-sp__avatar {
+  width: 20px; height: 20px; flex: none; border-radius: 99px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  color: var(--molar-system-neutral-foreground-4);
+}
+.m-sp__avatar svg { width: 12px; height: 12px; display: block; }
+.m-sp__team-name { flex: 1; min-width: 0; font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-sp__minus {
+  width: 14px; height: 14px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; border-radius: 7px; cursor: pointer; padding: 0;
+  color: var(--molar-system-neutral-foreground-4);
+}
+.m-sp__minus svg { width: 14px; height: 14px; display: block; }
+/* bottom full-width button (全部删除 — secondary bg #2D3036, 删除 text #D44D64) */
+.m-sp__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 32px; box-sizing: border-box; padding: 6px 12px;
+  background: var(--system-neutral-background-button); /* #2D3036 */
+  border: none; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 18px;
+}
+.m-sp__btn-ic { width: 16px; height: 16px; flex: none; display: inline-flex; }
+.m-sp__btn-ic svg { width: 12px; height: 12px; display: block; }
+.m-sp__btn--danger { color: var(--molar-system-status-error); } /* #D44D64 */
+/* label above a control (e.g. 可打回至 / 快捷通过) */
+.m-sp__label { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+.m-sp__checks { display: flex; align-items: center; gap: 16px; }
+/* divider inside panel */
+.m-sp__divider { height: 1px; width: 100%; background: var(--molar-system-neutral-stroke-1); }
+/* small secondary button (快捷通过/打回 的按钮) */
+.m-sp__sbtn {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 6px; box-sizing: border-box;
+  background: var(--system-neutral-background-button); border: none; border-radius: 8px; cursor: pointer;
+  font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2);
+}
+.m-sp__sbtn-ic { width: 14px; height: 14px; flex: none; display: inline-flex; }
+.m-sp__sbtn-ic svg { width: 14px; height: 14px; display: block; }
+
+/* ---------- Side panel — in-tool (2878:52971): 276×860 · #17191A · 1px #242628 · pad16 · gap20.
+   tab row: fill switcher + 4 icon buttons. list: frame-label rows. bottom: node group. ---------- */
+.m-sidepanel--tool {
+  display: flex; flex-direction: column; gap: 20px;
+  width: 276px; box-sizing: border-box; padding: 16px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-sptool__tabrow { display: flex; align-items: center; justify-content: space-between; }
+.m-sptool__iconbtns { display: inline-flex; align-items: center; gap: 6px; }
+.m-sptool__iconbtn {
+  width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0; border-radius: 8px;
+  color: var(--molar-system-neutral-foreground-4); /* #8894AE */
+}
+.m-sptool__iconbtn svg { width: 16px; height: 16px; display: block; }
+.m-sptool__iconbtn:hover { color: var(--molar-system-neutral-foreground-2); }
+/* top toolbar icon buttons (标注/修订 right side): EXACT 16×16, white #F2F2F2 icon */
+.m-sptool__topbtn {
+  width: 16px; height: 16px; flex: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 */
+}
+.m-sptool__topbtn-ic { width: 16px; height: 16px; display: inline-flex; color: inherit; }
+.m-sptool__topbtn-ic svg { width: 16px; height: 16px; display: block; }
+.m-sptool__topbtn:hover { color: #FFFFFF; }
+/* list of frame-label rows */
+.m-sptool__list { display: flex; flex-direction: column; gap: 12px; }
+.m-sptool__rowwrap { display: flex; align-items: center; gap: 4px; }
+.m-splabel {
+  display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0;
+  height: 36px; padding: 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+}
+.m-splabel__content { display: flex; align-items: center; flex: 1; min-width: 0; }
+.m-splabel__iconframe {
+  width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--molar-system-neutral-foreground-2);
+}
+.m-splabel__iconframe svg { width: 12px; height: 12px; display: block; }
+.m-splabel__nn { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.m-splabel__num  { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-splabel__name { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-splabel__frame { font-size: 10px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); flex: none; } /* 第n帧 #5C5C63 */
+.m-splabel__circle {
+  width: 20px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--molar-system-neutral-foreground-5); /* #5C5C63 */
+}
+.m-splabel__circle svg { width: 20px; height: 20px; display: block; } /* viewBox 0 0 20, glyph centered ~12px */
+/* hover action buttons (lock/eye/trash) shown to the right of a row */
+/* hover-row buttons: 3× Subtle-Grey Button, each 20×20 r6.67, 13px icon, gap4 */
+.m-sptool__rowbtns { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.m-sptool__rowbtn {
+  width: 20px; height: 20px; flex: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0; border-radius: 6.67px;
+  color: var(--molar-system-neutral-foreground-3); /* #AAAAAA rest */
+  transition: background .12s ease, color .12s ease;
+}
+.m-sptool__rowbtn-ic { width: 13px; height: 13px; display: inline-flex; color: inherit; }
+.m-sptool__rowbtn-ic svg { width: 13px; height: 13px; display: block; }
+/* rest: all three #AAAAAA, no background. hover: grey fill + icon brightens. */
+.m-sptool__rowbtn:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-neutral-foreground-2); }
+/* trash: rest #AAAAAA like the others; ONLY on hover → grey fill + red icon #D44D64 */
+.m-sptool__rowbtn.m-sp__trash:hover { background: rgba(100,107,120,0.2); color: var(--molar-system-status-error); }
+/* node group block (title above + collapsible group card) */
+.m-sptool__group { display: flex; flex-direction: column; gap: 8px; }
+.m-sptool__group-cap { font-size: 10px; line-height: 20px; color: var(--molar-system-neutral-foreground-5); } /* #5C5C63 */
+.m-sptool__groupcard { border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px; overflow: hidden; }
+.m-sptool__grouphead {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+}
+.m-sptool__grouphead-ic { width: 24px; height: 24px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--molar-system-neutral-foreground-2); }
+.m-sptool__grouphead-ic svg { width: 12px; height: 12px; display: block; }
+.m-sptool__grouphead-title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+.m-sptool__groupbody { display: flex; flex-direction: column; gap: 8px; padding: 8px; box-sizing: border-box; background: var(--molar-system-neutral-background-2); } /* #101112 */
+/* node-group item: top row (clipboard + #n 标签名称 ··· 第n帧 right) + reason line below */
+/* Figma 2892:55039: h62 · fill #17191A · NO stroke. Width fills the group body
+   (panel 276 → card 242 → item 224); Figma's 230 came from a FIXED 248 outer frame (2892:55030). */
+.m-spnode__item {
+  display: flex; flex-direction: column; gap: 6px; padding: 6px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); border-radius: 8px;
+}
+.m-spnode__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.m-spnode__nn { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.m-spnode__nn .m-splabel__iconframe { width: 24px; height: 24px; }
+.m-spnode__reason { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+
+/* ---------- Side panel — tool config (2882:54631): 280×796 · #17191A · 1px #242628 · pad16 gap20.
+   Title + content (Form×2 w/ divider + 必填 toggle + Expand group + 新增问题 input). ---------- */
+.m-sidepanel--cfg {
+  display: flex; flex-direction: column; gap: 20px;
+  width: 280px; box-sizing: border-box; padding: 16px;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border: 1px solid var(--molar-system-neutral-stroke-1); /* #242628 */
+}
+.m-spcfg__title { font-size: 14px; line-height: 24px; color: var(--molar-system-neutral-foreground-2); } /* #F2F2F2 */
+.m-spcfg__content { display: flex; flex-direction: column; gap: 12px; }
+.m-spcfg__toggle { display: flex; align-items: center; justify-content: space-between; height: 20px; }
+.m-spcfg__toggle-label { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-1); } /* #FFFFFF */
+/* expand group: card with header (#17191A) + body (#101112) */
+.m-spcfg__expand { border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px; overflow: hidden; }
+.m-spcfg__exhead {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  height: 36px; padding: 8px 12px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+}
+.m-spcfg__exhead-title { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); flex: 1; min-width: 0; }
+.m-spcfg__exhead-btns { display: inline-flex; align-items: center; gap: 0; flex: none; } /* trash↔caret gap 0 */
+.m-spcfg__exhead-caret { width: 14px; height: 14px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--molar-system-neutral-foreground-3); } /* #AAAAAA */
+.m-spcfg__exhead-caret svg { width: 14px; height: 14px; display: block; }
+/* expand-head trash: 20×20 Subtle-Grey button, 13px icon #AAAAAA rest, hover red #D44D64.
+   Hidden by default — only shown when hovering the expand head row. */
+.m-spcfg__exhead-trash {
+  width: 20px; height: 20px; flex: none; box-sizing: border-box;
+  display: none; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0; border-radius: 6.67px;
+  color: var(--molar-system-neutral-foreground-3); transition: background .12s ease, color .12s ease;
+}
+.m-spcfg__exhead:hover .m-spcfg__exhead-trash { display: inline-flex; }
+.m-spcfg__exhead-trash-ic { width: 13px; height: 13px; display: inline-flex; color: inherit; }
+.m-spcfg__exhead-trash-ic svg { width: 13px; height: 13px; display: block; }
+.m-spcfg__exhead-trash:hover { background: var(--system-neutral-overlay-hover); color: var(--molar-system-status-error); }
+.m-spcfg__exbody { display: flex; flex-direction: column; gap: 12px; padding: 8px; box-sizing: border-box; background: var(--molar-system-neutral-background-2); } /* #101112 */
+.m-spcfg__exitem { display: flex; flex-direction: column; gap: 4px; }
+.m-spcfg__exitem-label { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+/* "新增问题" input-style row w/ plus */
+.m-spcfg__add {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 32px; padding: 6px 12px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-2); /* #101112 */
+  border: 1px solid var(--molar-system-neutral-stroke-1); border-radius: 8px;
+}
+.m-spcfg__add-text { font-size: 12px; line-height: 20px; color: var(--molar-system-neutral-foreground-2); }
+/* 新增问题 plus button: 16×16 Subtle Grey, 11px WHITE #F2F2F2 plus glyph (component spec) */
+.m-spcfg__add-btn {
+  width: 16px; height: 16px; flex: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0; border-radius: 5.33px;
+  color: var(--molar-system-neutral-foreground-2); /* #F2F2F2 white plus */
+  transition: background .12s ease;
+}
+.m-spcfg__add-btn:hover { background: var(--system-neutral-overlay-hover); }
+.m-spcfg__add-btn svg { width: 11px; height: 11px; display: block; }
+/* 选项 item: title row (选项 + 新增选项 btn) + option card */
+.m-spcfg__optitle { display: flex; align-items: center; justify-content: space-between; }
+.m-spcfg__optcard {
+  display: flex; flex-direction: column; gap: 8px; padding: 6px 8px; box-sizing: border-box;
+  background: var(--molar-system-neutral-background-3); /* #17191A */
+  border-radius: 8px; margin-top: 4px;
+}
+.m-spcfg__optrow { display: flex; align-items: center; justify-content: space-between; }
+.m-spcfg__optname { font-size: 12px; line-height: 18px; color: var(--molar-system-neutral-foreground-2); }
+.m-spcfg__optclose {
+  width: 20px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  border: none; background: transparent; cursor: pointer; padding: 0; color: var(--molar-system-neutral-foreground-4);
+}
+.m-spcfg__optclose svg { width: 14px; height: 14px; display: block; } /* × glyph (close) */
+/* trash icon button: rest #AAAAAA (subtle), hover brightens to red #D44D64 */
+.m-sp__trash:hover .m-btn__icon { color: var(--molar-system-status-error) !important; }
+.m-spcfg__subadd { font-size: 12px; line-height: 20px; color: #DEE2E8; text-decoration: underline; cursor: pointer; }
+
+/* ---------- React additions (not drawn in Figma) ----------
+   Previously inline styles on reference/examples/_accept-sidepanel-workflow.html,
+   plus the interactive states the static page could not show. */
+/* workflow tab text is 14px (inline font-size:14px on the reference page) */
+.m-sidepanel__tabs .m-tab { font-size: 14px; }
+/* footer pinned to the bottom (团队配置 → 全部删除): content stretches, body above, footer below */
+.m-sidepanel__content--footer { flex: 1; justify-content: space-between; }
+.m-sidepanel__body { display: flex; flex-direction: column; gap: 12px; }
+/* label + checkbox row (可打回至): column gap 8 */
+.m-sp__checkgroup { display: flex; flex-direction: column; gap: 8px; }
+/* icon sizes inside Button that the reference set inline */
+.m-sp__titlerow .m-btn--icon .m-btn__icon { width: 11px; height: 11px; }
+.m-sp__team .m-btn__icon { width: 14px; height: 14px; }
+.m-spcfg__optitle .m-btn__icon { width: 14px; height: 14px; }
+/* in-tool switcher items (inline min-width:0; padding:4px 16px; height:18px) */
+.m-sptool__tabrow .m-switcher__item { min-width: 0; padding: 4px 16px; height: 18px; }
+/* label row: lock / eye / trash slide in and replace the frame text. SidePanelLabel adds .is-hover
+   only while the pointer is over the right end of the row (not the whole row).
+   Animated both ways: the buttons grow from 0 to 68 (3×20 + 2×4) so the label shrinks smoothly,
+   the frame text collapses and fades. The -4px margins cancel the flex gap while collapsed.
+   visibility keeps the hidden buttons out of the tab order; it flips after the collapse ends. */
+.m-sptool__rowwrap .m-sptool__rowbtns {
+  max-width: 0; margin-left: -4px; opacity: 0; overflow: hidden; visibility: hidden;
+  transition: max-width .3s ease, margin-left .3s ease, opacity .2s ease, visibility 0s linear .3s;
+}
+.m-sptool__rowwrap.is-hover .m-sptool__rowbtns {
+  max-width: 68px; margin-left: 0; opacity: 1; visibility: visible;
+  transition: max-width .3s ease, margin-left .3s ease, opacity .2s ease .08s, visibility 0s;
+}
+.m-sptool__rowwrap .m-splabel__frame {
+  max-width: 60px; overflow: hidden; white-space: nowrap;
+  transition: max-width .3s ease, margin-right .3s ease, opacity .2s ease;
+}
+.m-sptool__rowwrap.is-hover .m-splabel__frame { max-width: 0; margin-right: -4px; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .m-sptool__rowwrap .m-sptool__rowbtns, .m-sptool__rowwrap .m-splabel__frame { transition: none; }
+}
+/* label status marker (Figma 2878:52982): none = #5C5C63 ring (base rule above),
+   partial = #5C5C63 ring + quarter slice, done = #51A2FF @80% filled check */
+.m-splabel__circle.is-done { color: rgba(81,162,255,0.8); } /* --system-brand-foreground-focus-select @ .8 */
+/* node-group item (修订 tab): #17191A → #242628 on hover */
+.m-spnode__item { transition: background .12s ease; }
+.m-spnode__item:hover, .m-spnode__item.is-hover { background: var(--molar-system-neutral-background-4); }
+/* expand group: clicking the head toggles the body; the caret points right while closed */
+.m-spcfg__exhead { cursor: pointer; }
+.m-spcfg__exhead-caret { transition: transform .12s ease; }
+.m-spcfg__expand:not(.is-open) .m-spcfg__exhead-caret { transform: rotate(-90deg); }
+/* option-card 添加子问题 is a text button */
+.m-spcfg__subadd { align-self: flex-start; border: none; background: transparent; padding: 0; font-family: inherit; }
+/* fill inputs inside the expand group sit on #17191A, inside the option card on #242628.
+   Was an inline background, so no hover overlay either: specificity beats .m-input--fill:hover. */
+.m-spcfg__exitem > .m-input.m-input--fill,
+.m-spcfg__exitem > .m-dropdown-trigger > .m-input.m-input--fill { background: var(--molar-system-neutral-background-3); }
+.m-spcfg__optcard > .m-input.m-input--fill { background: var(--molar-system-neutral-background-4); }
+/* 问题类型: a read-only fill Input inside <Dropdown matchWidth> opens a Regular menu as wide as the box.
+   The whole box is clickable; the caret turns over while the menu is open (same as Select). */
+.m-spcfg__exitem > .m-dropdown-trigger .m-input,
+.m-spcfg__exitem > .m-dropdown-trigger .m-input__value { cursor: pointer; }
+.m-spcfg__exitem > .m-dropdown-trigger .m-input__icon--after svg { transition: transform .12s ease; }
+.m-spcfg__exitem > .m-dropdown-trigger .m-input:has(> [aria-expanded="true"]) .m-input__icon--after svg { transform: rotate(180deg); }
+/* option-card ×: small Subtle Grey icon button (24×24). Figma draws a 20×20 frame with a 12px glyph,
+   so the -2px margin keeps the row 20 high and the glyph where it was. */
+.m-spcfg__optrow > .m-btn { margin: -2px; }
+.m-spcfg__optrow .m-btn__icon { width: 12px; height: 12px; }

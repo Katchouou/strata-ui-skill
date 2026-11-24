@@ -1,0 +1,10 @@
+/* ==========================================================
+   MOLAR — Fonts
+   Inter is the Figma latin/numeral typeface. Most machines don't
+   have it installed, so we must embed it (webfont) or every page
+   falls back to a system font and looks wrong.
+   Weights used in the library: 400 / 500 / 600.
+   PingFang SC (Chinese) ships with macOS; for non-mac viewers it
+   falls back to the system CJK font.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');

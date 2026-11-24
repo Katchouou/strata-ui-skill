@@ -1,0 +1,43 @@
+{
+  "packageName": "molar-design-generation-test-kit",
+  "packageVersion": "0.1.9",
+  "createdAt": "2026-11-24",
+  "purpose": "验证页面生成 Skill 与 Molar 组件库组合使用时的组件调用、状态、交互接线、布局和分阶段验收流程",
+  "defaultDeliveryMode": "molar-react-handoff",
+  "skill": {
+    "path": "skill/tob-platform-ui",
+    "sourcePath": "/Users/molar/.agents/skills/tob-design-html-figma",
+    "entry": "skill/tob-platform-ui/SKILL.md",
+    "reactOutputContract": "skill/tob-platform-ui/references/react-output-contract.md",
+    "reactOutputValidator": "scripts/validate-react-output.mjs"
+  },
+  "components": {
+    "path": "components/molar-design",
+    "usageGuide": "components/molar-design/COMPONENT_USAGE.md",
+    "repository": "https://github.com/Katchouou/molar-design-system.git",
+    "branch": "feat/react-components",
+    "baselineCommit": "9d9be102d0483a20681ef9560d4de400664bde51",
+    "snapshotType": "git-archive-with-local-patch",
+    "localPatch": "Document responsive Questionnaire width and add opt-in imageFit to ToolCanvasItem and ToolPreview; defaults unchanged.",
+    "excludedFromSnapshot": ["node_modules", "dist", ".git"]
+  },
+  "iconSources": {
+    "heroIcons": {
+      "path": "icons/hero-icons",
+      "manifest": "icons/hero-icons/manifest.json",
+      "count": 2361,
+      "role": "fallback-only",
+      "priority": "after existing composed components and existing Molar icon exports"
+    }
+  },
+  "testCases": [
+    {
+      "id": "workflow-from-screenshot",
+      "prompt": "test-cases/workflow-from-screenshot/prompt.md",
+      "referenceImage": "test-cases/workflow-from-screenshot/reference.png",
+      "targetViewport": "1440x900",
+      "deepVisualRegression": "opt-in-after-basic-acceptance"
+    }
+  ],
+  "handoffRule": "模型先读取根目录 README.md；不得要求用户重复粘贴组件规则或验收规则。"
+}
