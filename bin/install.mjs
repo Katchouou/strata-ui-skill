@@ -5,7 +5,7 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const hash = '211ad8dd6d7bc5a066c6722a509f0e53b564bea629eef46c16454a39c983c0e8';
+const hash = '348658c31db99dfff51604b5b10e061db601f0eaedb0dc43a8d4fe10d962bc81';
 const zip = fileURLToPath(new URL('../distribution/molar-v10.zip', import.meta.url));
 const roots = { codex: '.agents', claude: '.claude' };
 const entry = `---

@@ -1,6 +1,6 @@
 {
   "packageName": "molar-design-generation-test-kit",
-  "packageVersion": "0.1.10",
+  "packageVersion": "0.1.11",
   "createdAt": "2026-11-24",
   "purpose": "验证页面生成 Skill 与 Molar 组件库组合使用时的组件调用、状态、交互接线、布局和分阶段验收流程",
   "defaultDeliveryMode": "molar-react-handoff",
@@ -18,7 +18,7 @@
     "branch": "feat/react-components",
     "baselineCommit": "9d9be102d0483a20681ef9560d4de400664bde51",
     "snapshotType": "git-archive-with-local-patch",
-    "localPatch": "Document responsive Questionnaire width, add opt-in imageFit to ToolCanvasItem and ToolPreview, and add opt-in TableColumn.filterMenu anchored to the filter button; defaults unchanged.",
+    "localPatch": "Responsive Questionnaire width, optional tool imageFit, TableColumn.filterMenu with header-edge spacing and open feedback, and anchored ShareDropdown using the Large Dialog shell. General menu and dialog defaults unchanged.",
     "excludedFromSnapshot": ["node_modules", "dist", ".git"]
   },
   "iconSources": {

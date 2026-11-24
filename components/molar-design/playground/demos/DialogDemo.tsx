@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dialog, Select, UsersGroupIcon, toast, type SelectOption } from '../../src';
+import { Button, Dialog, Field, Input, Select, ShareDropdown, toast, type SelectOption } from '../../src';
 import { DialogBox } from '../../src/components/dialog/Dialog';
 
 const PERMISSION: SelectOption[] = [
@@ -15,7 +15,8 @@ const STATUS: SelectOption[] = [
 
 // Same sections as reference/examples/_accept-dialog.html, followed by live dialogs.
 export function DialogDemo() {
-  const [open, setOpen] = useState<null | 'leave' | 'remove' | 'team' | 'share' | 'status'>(null);
+  const [open, setOpen] = useState<null | 'leave' | 'remove' | 'team' | 'create' | 'status'>(null);
+  const [name, setName] = useState('');
   const [status, setStatus] = useState<string | number | null>('active');
   const [perm, setPerm] = useState<string | number | null>('view');
   const close = () => setOpen(null);
@@ -39,7 +40,16 @@ export function DialogDemo() {
           <Button onClick={() => setOpen('leave')}>Small · warning</Button>
           <Button onClick={() => setOpen('remove')}>Small · error</Button>
           <Button onClick={() => setOpen('team')}>Large · 内容面板</Button>
-          <Button onClick={() => setOpen('share')}>分享此任务(Title small + 分隔线)</Button>
+          <Button variant="primary" onClick={() => setOpen('create')}>新建任务</Button>
+          <ShareDropdown team="图灵整数智能" options={PERMISSION} permission={perm} onPermissionChange={setPerm}
+            note="该团队的新成员通过链接进入任务时，将获得所选权限。"
+            onCopyLink={async (dismiss) => {
+              try {
+                await navigator.clipboard.writeText(window.location.href);
+                toast.success('链接已复制');
+                dismiss();
+              } catch { toast.error('复制失败'); }
+            }}><Button>分享此任务</Button></ShareDropdown>
           <Button onClick={() => setOpen('status')}>Small · 内含 Select(深色菜单)</Button>
         </div>
       </div>
@@ -94,33 +104,15 @@ export function DialogDemo() {
         <div style={{ padding: 12, color: 'var(--molar-system-neutral-foreground-3)' }}>面板内容(列表、表格等)</div>
       </Dialog>
 
-      {/* 分享此任务 (Figma 1710:64578): Title small, both dividers shown, body = note + team row with a
-          permission select, footer = one small primary button */}
-      <Dialog
-        open={open === 'share'}
-        onClose={close}
-        size="large"
-        titleSize="small"
-        showDividers
-        title="分享此任务"
-        className="demo-share"
-        footer={
-          <Button variant="primary" size="small" onClick={() => { close(); toast.success('链接已复制'); }}>
-            复制链接
-          </Button>
-        }
-      >
-        <p className="demo-share__note">
-          People in this team with the link get the selected permission when they enter the task. This permission applies to new
-          members only; existing member permissions do not change.
-        </p>
-        <div className="demo-share__row">
-          <span className="demo-share__team">
-            <UsersGroupIcon />
-            图灵整数智能
-          </span>
-          <Select className="demo-share__perm" options={PERMISSION} value={perm} onChange={(v) => setPerm(v)} />
-        </div>
+      <Dialog size="large" open={open === 'create'} onClose={close} title="新建任务" okText="创建"
+        onOk={() => {
+          if (!name.trim()) return toast.error('请输入任务名称');
+          toast.success(`示例任务：${name.trim()}`);
+          setName('');
+          close();
+        }}>
+        <Field label="任务名称"><Input value={name} onChange={(event) => setName(event.target.value)} /></Field>
+        <Field label="任务状态"><Select options={STATUS} value={status} onChange={setStatus} /></Field>
       </Dialog>
     </div>
   );

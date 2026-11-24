@@ -954,6 +954,91 @@
       ]
     },
     {
+      "name": "ShareDropdown",
+      "kind": "component",
+      "implementation": {
+        "path": "src/components/dialog/ShareDropdown.tsx",
+        "line": 21
+      },
+      "propsBranches": [
+        "ShareDropdownProps"
+      ],
+      "customProps": [
+        {
+          "name": "children",
+          "type": "ReactElement<any, string | JSXElementConstructor<any>>",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 9
+          }
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 10
+          }
+        },
+        {
+          "name": "note",
+          "type": "ReactNode",
+          "optional": true,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 11
+          }
+        },
+        {
+          "name": "team",
+          "type": "ReactNode",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 12
+          }
+        },
+        {
+          "name": "options",
+          "type": "SelectOption[]",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 13
+          }
+        },
+        {
+          "name": "permission",
+          "type": "string | number | null",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 14
+          }
+        },
+        {
+          "name": "onPermissionChange",
+          "type": "(value: string | number) => void",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 15
+          }
+        },
+        {
+          "name": "onCopyLink",
+          "type": "(close: () => void) => void",
+          "optional": false,
+          "evidence": {
+            "path": "src/components/dialog/ShareDropdown.tsx",
+            "line": 16
+          }
+        }
+      ]
+    },
+    {
       "name": "ActionBar",
       "kind": "component",
       "implementation": {
@@ -4756,7 +4841,7 @@
     {
       "module": "dialog",
       "docs": "src/components/dialog/index.md",
-      "docLines": 125,
+      "docLines": 120,
       "implementations": [
         {
           "path": "src/components/dialog/interface.ts",
@@ -4767,8 +4852,12 @@
           "lines": 149
         },
         {
+          "path": "src/components/dialog/ShareDropdown.tsx",
+          "lines": 36
+        },
+        {
           "path": "src/components/dialog/index.ts",
-          "lines": 3
+          "lines": 4
         }
       ],
       "interfaces": [
@@ -4811,7 +4900,8 @@
         ":focus"
       ],
       "components": [
-        "Dialog"
+        "Dialog",
+        "ShareDropdown"
       ]
     },
     {

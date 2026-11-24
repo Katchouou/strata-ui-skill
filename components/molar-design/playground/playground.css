@@ -180,14 +180,3 @@
 /* Edit page row: Toolbar + canvas + config panel (Figma 编辑-拖动添加组件/容器) */
 .demo-tool .demo-tool-edit{display:flex;align-items:stretch;width:1400px;}
 .demo-tool .demo-tool-page{display:flex;flex-direction:column;gap:12px;width:1400px;}
-/* 分享此任务 demo body (Figma 1710:64578): the Large panel without its #17191A fill; 12 top/bottom,
-   10 between the note and the team row; note 10/16 #FFF (pad 0 4); row = icon 14 + name 12 #FFF ·
-   permission select 126 wide, #17191A (Fill input), #8894AE value */
-.demo-share .m-dialog__panel { background: none; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
-.demo-share .m-dialog__body--panel { padding: 12px 20px; }
-.demo-share__note { margin: 0; padding: 0 4px; font-size: 10px; line-height: 16px; color: var(--molar-system-neutral-foreground-1); }
-.demo-share__row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 4px; }
-.demo-share__team { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 14px; color: var(--molar-system-neutral-foreground-1); }
-.demo-share__team svg { width: 14px; height: 14px; flex: none; color: var(--molar-system-neutral-foreground-2); }
-.demo-share .m-dropdown-trigger:has(> .demo-share__perm) { flex: none; width: 126px; }
-.demo-share .m-select.demo-share__perm { height: 34px; padding: 8px 12px; background: var(--molar-system-neutral-background-3); border-color: transparent; color: var(--molar-system-neutral-foreground-4); }

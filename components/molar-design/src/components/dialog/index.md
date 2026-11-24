@@ -44,25 +44,20 @@ const [open, setOpen] = useState(false);
 </Dialog>
 ```
 
-分享此任务(Figma `1710:64578`):Title small + 上下分隔线 + 小号主按钮:
+按钮旁的「分享此任务」(Figma `1710:64578`)：使用公开的 `ShareDropdown`。自带 Large 外壳（480px）、小标题和分隔线；宽屏保持 480px，窄屏沿用 Dialog 的视口限宽。不要另套 `Dropdown`。团队、权限与链接由页面提供；成功复制后调用 `close()`，失败时保留面板并提示。
 
 ```tsx
-<Dialog
-  open={open}
-  onClose={close}
-  size="large"
-  titleSize="small"
-  showDividers
-  title="分享此任务"
-  footer={<Button variant="primary" size="small" onClick={copy}>复制链接</Button>}
->
-  …说明文字 + 团队行 + 权限 Select
-</Dialog>
+<ShareDropdown team={teamName} note={shareNote} options={permissions} permission={permission}
+  onPermissionChange={setPermission} onCopyLink={handleCopyLink}>
+  <IconButton icon={<ShareIcon />} aria-label="分享" />
+</ShareDropdown>
 ```
 
 弹窗里的输入框、Select 等框类控件默认撑满内容区宽度(Figma 里是 FILL),不用写宽度;只有设计里固定宽度时才传 `style={{ width }}`。
 
 ## 3 · 选哪种
+
+新建任务、编辑等多字段表单显式使用 `size="large"`；仅提示、提醒或二次确认使用 `size="small"`。主按钮本身不决定弹窗变体。
 
 | `size` | Figma | 宽 | 内容区 | 用在哪里 |
 |---|---|---|---|---|

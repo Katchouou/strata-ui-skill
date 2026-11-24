@@ -26,6 +26,9 @@
 .m-table th.m-th--sortable { cursor: pointer; }
 /* header inner: label on the left, filter/sort icons pushed to the cell's right edge */
 .m-table .m-th__inner { display: flex; align-items: center; gap: 4px; width: 100%; }
+.m-table .m-th__inner:has(> .m-dropdown-trigger) { height: 100%; }
+.m-table .m-th__inner > .m-dropdown-trigger { align-self: stretch; align-items: center; pointer-events: none; }
+.m-table .m-th__inner > .m-dropdown-trigger > button { pointer-events: auto; }
 .m-table .m-th__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .m-table .m-cell-num { text-align: right; font-family: "Inter","PingFang SC",sans-serif; }
 .m-table .m-cell-actions { text-align: right; white-space: nowrap; }
@@ -43,8 +46,9 @@
   background: transparent; border: none; padding: 0;
 }
 .m-th-icon svg { width: 16px; height: 16px; display: block; }
-/* NO hover effect on sort/filter (per spec). Applied sort/filter = #51A2FF only. */
-.m-th-icon.is-active, .m-th-icon.is-asc, .m-th-icon.is-desc { color: var(--system-brand-foreground-focus-select); } /* #51A2FF applied */
+.m-th-icon.is-active, .m-th-icon.is-asc, .m-th-icon.is-desc,
+.m-th-icon[aria-expanded="true"],
+.m-th__inner:has(> .m-dropdown-trigger > button[aria-expanded="true"]) > .m-th__label { color: var(--system-brand-foreground-focus-select); }
 
 /* ---------- React additions (not drawn in Figma) ----------
    Rounded outer frame (same rule as the reference page's inline style). */

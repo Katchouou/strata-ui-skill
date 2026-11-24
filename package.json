@@ -1,6 +1,6 @@
 {
   "name": "molar-library-design-skill",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "private": true,
   "description": "Install the Molar v10 design kit into the current project",
   "bin": { "molar-library-design-skill": "bin/install.mjs" },
