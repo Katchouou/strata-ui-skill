@@ -2,7 +2,15 @@
 
 [下载 v10 完整包（ZIP）](https://github.com/Katchouou/molar-library-design-skill/releases/download/v10/molar-library-design-skill-v10.zip) · [查看 v10 发布说明](https://github.com/Katchouou/molar-library-design-skill/releases/tag/v10)
 
-**第一次使用：** 接受仓库邀请并登录 GitHub，下载上面的 ZIP。把整个包和截图一起发给模型，说「生成这个页面」即可；没有截图时直接描述需求。有问题时，指出具体位置，让模型「根据包里的组件规范修改」。无需安装 npm，也不需要单独挑选组件或图标。本版本没有发布 `npx` 安装命令。
+**用 Codex 或 Claude Code：** 在要生成页面的项目文件夹打开终端，运行一次：
+
+```bash
+npx --yes github:Katchouou/molar-library-design-skill --target auto
+```
+
+在同一个项目里打开新的 AI 会话，发截图说「生成这个页面」，或者直接描述需求。`auto` 配置两个工具的项目级 Skill 入口，共用 `.molar/v10/` 里的完整原包；只用一种工具时可改用 `--target codex` 或 `--target claude`。需要 Node.js 18+、npm、Git 和系统解压工具（macOS/Linux 的 `unzip` 或 Windows 的 `tar.exe`）。命令从 GitHub 安装，不依赖同名 npm 注册包，也不改项目依赖或覆盖已有的同名 Skill。
+
+**只想发 ZIP：** 下载上面的原版 ZIP，把它和需求发给能读文件的模型，使用方式不变。页面有问题时，指出具体位置，让模型「根据包里的组件规范修改」。
 
 这是一个可直接交给其他模型的测试包，用来验证「ToB 页面生成 Skill + Molar 组件库」能否稳定生成规范页面。
 
