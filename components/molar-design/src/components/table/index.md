@@ -15,7 +15,7 @@ interface Task { id: string; name: string; status: 'active' | 'paused'; count: n
 
 const columns: TableColumn<Task>[] = [
   { key: 'name', title: '任务名称', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name, 'zh') },
-  { key: 'status', title: '状态', filterable: true, render: (r) => <Label type="node-status" status={r.status} /> },
+  { key: 'status', title: '状态', render: (r) => <Label type="node-status" status={r.status} /> },
   { key: 'count', title: '数据量', type: 'number', sorter: (a, b) => a.count - b.count,
     render: (r) => r.count.toLocaleString('en-US') },
   { key: 'actions', title: '操作', type: 'actions', width: 80,
@@ -32,7 +32,28 @@ const columns: TableColumn<Task>[] = [
   sort={sort} onSortChange={(key, order) => setSort(order ? { key, order } : null)} />
 ```
 
-筛选:表格只负责图标状态。在 `onFilterClick` 里打开你的筛选面板,应用后把列 key 放进 `filteredKeys`,图标会变成 #51A2FF。
+筛选菜单优先使用列上的 `filterMenu`。表格会用真实筛选图标作为 Dropdown 锚点，并负责浮层在滚动和窗口变化时的定位；页面只负责筛选值和数据。
+
+```tsx
+const columns: TableColumn<Task>[] = [
+  {
+    key: 'status',
+    title: '状态',
+    filterMenu: {
+      mode: 'single',
+      items: [{ key: 'all', label: '全部' }, ...STATUS_OPTIONS],
+      selectedKeys: [status ?? 'all'],
+      onSelectionChange: ([key]) => setStatus(key === 'all' ? null : String(key)),
+    },
+    render: (r) => <Label type="node-status" status={r.status} />,
+  },
+];
+
+<Table columns={columns} dataSource={status ? tasks.filter((task) => task.status === status) : tasks}
+  rowKey="id" filteredKeys={status ? ['status'] : []} />
+```
+
+`onFilterClick` 仅用于 `filterMenu` 无法表达的自定义面板。此时必须使用回调里的 `e.currentTarget` 作为真实锚点，不要用表头 `th` 或页面级 `position: fixed` 重建筛选浮层。
 
 ## 3 · 列的 type 和对齐
 
@@ -60,7 +81,7 @@ const columns: TableColumn<Task>[] = [
 | `onSortChange` | `(key: string, order: 'asc' \| 'desc' \| null) => void` | — | 点排序图标时触发,取消排序时 `order` 为 `null` |
 | `filteredKeys` | `string[]` | — | 受控:哪些列已应用筛选 |
 | `defaultFilteredKeys` | `string[]` | `[]` | 非受控:每次点击切换该列状态 |
-| `onFilterClick` | `(key: string, e: MouseEvent<HTMLButtonElement>) => void` | — | 点筛选图标时触发,`e.currentTarget` 可作为面板锚点 |
+| `onFilterClick` | `(key: string, e: MouseEvent<HTMLButtonElement>) => void` | — | 自定义筛选面板的 escape hatch; `e.currentTarget` 是真实 icon button |
 | `selectedRowKeys` | `Key[]` | — | 这些行显示选中底色(#51A2FF 8%) |
 | `onRowClick` | `(record: T, index: number) => void` | — | 点击行 |
 | `className` / `style` | | | 作用在外层圆角容器 |
@@ -77,6 +98,7 @@ const columns: TableColumn<Task>[] = [
 | `width` | `number \| string` | — | 列宽 |
 | `sorter` | `true \| (a: T, b: T) => number` | — | 显示排序图标。传函数时表格在本地排序(降序为反转) |
 | `filterable` | `boolean` | `false` | 显示筛选图标 |
+| `filterMenu` | `MenuProps` | — | 标准筛选菜单;由 Table 内部用 Dropdown 锚定真实筛选图标;设置后自动显示筛选图标 |
 
 ## 5 · 尺寸规格
 

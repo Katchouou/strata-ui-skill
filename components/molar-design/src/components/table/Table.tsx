@@ -1,5 +1,6 @@
 import { forwardRef, useMemo, useState, type ForwardedRef, type Key, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import { SortAscIcon, SortDescIcon, SortIcon, TableFilterIcon } from '../../icons';
+import { Dropdown } from '../dropdown';
 import { cx } from '../../utils/cx';
 import type { SortOrder, TableColumn, TableColumnType, TableProps, TableSort } from './interface';
 import './table.css';
@@ -38,6 +39,7 @@ function TableInner<T>(
   const filterControlled = filteredKeys !== undefined;
   const [innerFiltered, setInnerFiltered] = useState<string[]>(defaultFilteredKeys);
   const currentFiltered = filterControlled ? filteredKeys : innerFiltered;
+  const [openFilterKey, setOpenFilterKey] = useState<string | null>(null);
 
   const getKey = (record: T): Key =>
     typeof rowKey === 'function' ? rowKey(record) : (record[rowKey] as unknown as Key);
@@ -77,21 +79,32 @@ function TableInner<T>(
     }
     const order = currentSort?.key === col.key ? currentSort.order : null;
     const filtered = currentFiltered.includes(col.key);
+    const hasFilter = col.filterable || col.filterMenu != null;
+    const filterTrigger = (
+      <button
+        type="button"
+        className={cx('m-th-icon', filtered && 'is-active')}
+        aria-label="筛选"
+        aria-pressed={filtered}
+        onClick={col.filterMenu ? undefined : (e) => handleFilter(col.key, e)}
+      >
+        <TableFilterIcon />
+      </button>
+    );
     return (
       <th key={col.key} className={CELL_CLASS[type]} style={style}>
         <span className="m-th__inner">
           <span className="m-th__label">{col.title}</span>
-          {col.filterable && (
-            <button
-              type="button"
-              className={cx('m-th-icon', filtered && 'is-active')}
-              aria-label="筛选"
-              aria-pressed={filtered}
-              onClick={(e) => handleFilter(col.key, e)}
+          {hasFilter && (col.filterMenu ? (
+            <Dropdown
+              open={openFilterKey === col.key}
+              onOpenChange={(open) => setOpenFilterKey(open ? col.key : null)}
+              align="end"
+              menu={col.filterMenu}
             >
-              <TableFilterIcon />
-            </button>
-          )}
+              {filterTrigger}
+            </Dropdown>
+          ) : filterTrigger)}
           {col.sorter && (
             <button
               type="button"

@@ -1,4 +1,5 @@
 import type { HTMLAttributes, Key, MouseEvent, ReactNode } from 'react';
+import type { MenuProps } from '../dropdown';
 
 /** Sort state of one column. `null` = not sorted (icon at rest). */
 export type SortOrder = 'asc' | 'desc' | null;
@@ -38,8 +39,13 @@ export interface TableColumn<T> {
    * A compare function: the table also sorts `dataSource` locally (asc order; desc is reversed).
    */
   sorter?: true | ((a: T, b: T) => number);
-  /** Show the filter icon. Clicking it calls `onFilterClick`. */
+  /** Show the filter icon. With `filterMenu`, the table owns the menu and its positioning. */
   filterable?: boolean;
+  /**
+   * Standard column filter menu. The table wraps the real filter button with Dropdown and keeps
+   * the menu anchored during scroll and resize. When set, the filter icon is shown automatically.
+   */
+  filterMenu?: MenuProps;
 }
 
 export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -57,7 +63,10 @@ export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   filteredKeys?: string[];
   /** Uncontrolled: each click toggles the column's applied state. */
   defaultFilteredKeys?: string[];
-  /** Fired when a filter icon is clicked. `e.currentTarget` is the icon button (anchor for your panel). */
+  /**
+   * Escape hatch for custom panels when `filterMenu` cannot express the requirement. The event
+   * currentTarget is the real filter button and must be used as the panel anchor.
+   */
   onFilterClick?: (key: string, e: MouseEvent<HTMLButtonElement>) => void;
   /** Rows shown as selected (`tr.is-selected`, blue tint). */
   selectedRowKeys?: Key[];

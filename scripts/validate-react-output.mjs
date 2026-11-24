@@ -176,6 +176,10 @@ if (mainFile) {
 
 for (const path of tsxFiles) {
   const source = readFileSync(path, 'utf8');
+  if (/<Table\b/.test(source) && /\bonFilterClick\s*=/.test(source) && /<Menu\b/.test(source)
+      && /\.closest\(\s*['"]th['"]\s*\)/.test(source) && /\.getBoundingClientRect\s*\(/.test(source)) {
+    warnings.push(`${displayPath(path)}: check column filter positioning: use TableColumn.filterMenu for standard options; custom panels must anchor to the filter button, not the table header.`);
+  }
   if (/\(\s*\)\s*=>\s*(undefined|\{\s*\})/.test(source)) {
     errors.push(`${displayPath(path)}: contains an empty callback.`);
   }

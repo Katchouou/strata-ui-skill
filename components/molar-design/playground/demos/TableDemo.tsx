@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { IconButton, Label, MoreIcon, SortAscIcon, SortDescIcon, SortIcon, Table, TableFilterIcon } from '../../src';
 import type { LabelCurrentNode, LabelNodeStatus, LabelToolType, TableColumn } from '../../src';
 
@@ -62,6 +63,23 @@ const ICON_STATES = [
 ];
 
 export function TableDemo() {
+  type Field = 'name' | 'tool' | 'node' | 'status';
+  const [filters, setFilters] = useState<Partial<Record<Field, string[]>>>({});
+  const fields: Field[] = ['name', 'tool', 'node', 'status'];
+  const applied = fields.filter((field) => filters[field]?.length);
+  const rows = DATA.filter((row) => applied.every((field) => filters[field]?.includes(row[field])));
+  const columns = COLUMNS.map((column): TableColumn<Row> => {
+    const field = fields.find((key) => key === column.key);
+    if (!field) return column;
+    const single = field === 'status';
+    const options = [...new Set(DATA.map((row) => row[field]))].map((key) => ({ key, label: key }));
+    return { ...column, filterMenu: {
+      mode: single ? 'single' : 'multiple',
+      items: single ? [{ key: 'all', label: '全部' }, ...options] : options,
+      selectedKeys: filters[field]?.length ? filters[field] : single ? ['all'] : [],
+      onSelectionChange: (keys) => setFilters((prev) => ({ ...prev, [field]: keys.includes('all') ? [] : keys.map(String) })),
+    } };
+  });
   return (
     <div className="demo-table">
       <div className="wrap" id="ref-specimens">
@@ -121,7 +139,7 @@ export function TableDemo() {
         </div>
 
         <h2>应用示例 — 完整表格（点排序/筛选图标交互；行悬停变色）</h2>
-        <Table columns={COLUMNS} dataSource={DATA} rowKey="id" />
+        <Table columns={columns} dataSource={rows} filteredKeys={applied} rowKey="id" />
       </div>
     </div>
   );

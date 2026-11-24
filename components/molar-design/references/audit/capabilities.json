@@ -1927,7 +1927,7 @@
       "kind": "component",
       "implementation": {
         "path": "src/components/table/Table.tsx",
-        "line": 144
+        "line": 157
       },
       "propsBranches": [
         "TableProps<T> & { ref?: ForwardedRef<HTMLDivElement> | undefined; }"
@@ -1939,7 +1939,7 @@
           "optional": false,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 46
+            "line": 52
           }
         },
         {
@@ -1948,7 +1948,7 @@
           "optional": false,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 47
+            "line": 53
           }
         },
         {
@@ -1957,7 +1957,7 @@
           "optional": false,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 49
+            "line": 55
           }
         },
         {
@@ -1966,7 +1966,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 51
+            "line": 57
           }
         },
         {
@@ -1975,7 +1975,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 53
+            "line": 59
           }
         },
         {
@@ -1984,7 +1984,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 55
+            "line": 61
           }
         },
         {
@@ -1993,7 +1993,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 57
+            "line": 63
           }
         },
         {
@@ -2002,7 +2002,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 59
+            "line": 65
           }
         },
         {
@@ -2011,7 +2011,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 61
+            "line": 70
           }
         },
         {
@@ -2020,7 +2020,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 63
+            "line": 72
           }
         },
         {
@@ -2029,7 +2029,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 65
+            "line": 74
           }
         },
         {
@@ -2038,7 +2038,7 @@
           "optional": true,
           "evidence": {
             "path": "src/components/table/Table.tsx",
-            "line": 145
+            "line": 158
           }
         }
       ]
@@ -5911,15 +5911,15 @@
     {
       "module": "table",
       "docs": "src/components/table/index.md",
-      "docLines": 89,
+      "docLines": 111,
       "implementations": [
         {
           "path": "src/components/table/interface.ts",
-          "lines": 67
+          "lines": 76
         },
         {
           "path": "src/components/table/Table.tsx",
-          "lines": 147
+          "lines": 160
         },
         {
           "path": "src/components/table/index.ts",
@@ -5931,7 +5931,7 @@
           "name": "SortOrder",
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 4
+            "line": 5
           },
           "declaration": "export type SortOrder = 'asc' | 'desc' | null;"
         },
@@ -5939,7 +5939,7 @@
           "name": "TableSort",
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 6
+            "line": 7
           },
           "declaration": "export interface TableSort {\n  /** `key` of the sorted column. */\n  key: string;\n  order: Exclude<SortOrder, null>;\n}"
         },
@@ -5947,7 +5947,7 @@
           "name": "TableColumnType",
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 20
+            "line": 21
           },
           "declaration": "export type TableColumnType = 'text' | 'number' | 'actions';"
         },
@@ -5955,17 +5955,17 @@
           "name": "TableColumn",
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 22
+            "line": 23
           },
-          "declaration": "export interface TableColumn<T> {\n  /** Unique column id. Used in sort / filter callbacks. */\n  key: string;\n  /** Header text. */\n  title: ReactNode;\n  /** Field of the row to show. Ignored when `render` is set. */\n  dataIndex?: keyof T;\n  /** Custom cell content, e.g. a `<Label>` or `<IconButton>`. */\n  render?: (record: T, index: number) => ReactNode;\n  /** Default `'text'`. */\n  type?: TableColumnType;\n  /** Column width (px number or any CSS width). */\n  width?: number | string;\n  /**\n   * Show the sort icon. Clicks cycle 无 → 升序 → 降序 → 无.\n   * `true`: only the state changes; sort the data yourself in `onSortChange` (server side).\n   * A compare function: the table also sorts `dataSource` locally (asc order; desc is reversed).\n   */\n  sorter?: true | ((a: T, b: T) => number);\n  /** Show the filter icon. Clicking it calls `onFilterClick`. */\n  filterable?: boolean;\n}"
+          "declaration": "export interface TableColumn<T> {\n  /** Unique column id. Used in sort / filter callbacks. */\n  key: string;\n  /** Header text. */\n  title: ReactNode;\n  /** Field of the row to show. Ignored when `render` is set. */\n  dataIndex?: keyof T;\n  /** Custom cell content, e.g. a `<Label>` or `<IconButton>`. */\n  render?: (record: T, index: number) => ReactNode;\n  /** Default `'text'`. */\n  type?: TableColumnType;\n  /** Column width (px number or any CSS width). */\n  width?: number | string;\n  /**\n   * Show the sort icon. Clicks cycle 无 → 升序 → 降序 → 无.\n   * `true`: only the state changes; sort the data yourself in `onSortChange` (server side).\n   * A compare function: the table also sorts `dataSource` locally (asc order; desc is reversed).\n   */\n  sorter?: true | ((a: T, b: T) => number);\n  /** Show the filter icon. With `filterMenu`, the table owns the menu and its positioning. */\n  filterable?: boolean;\n  /**\n   * Standard column filter menu. The table wraps the real filter button with Dropdown and keeps\n   * the menu anchored during scroll and resize. When set, the filter icon is shown automatically.\n   */\n  filterMenu?: MenuProps;\n}"
         },
         {
           "name": "TableProps",
           "evidence": {
             "path": "src/components/table/interface.ts",
-            "line": 45
+            "line": 51
           },
-          "declaration": "export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  columns: TableColumn<T>[];\n  dataSource: T[];\n  /** Row id: a field name or a function. */\n  rowKey: keyof T | ((record: T) => Key);\n  /** Controlled sort. Only one column is sorted at a time; `null` = none. */\n  sort?: TableSort | null;\n  /** Uncontrolled initial sort. */\n  defaultSort?: TableSort | null;\n  /** Fired when a sort icon is clicked. `order` is `null` when sorting is cleared. */\n  onSortChange?: (key: string, order: SortOrder) => void;\n  /** Controlled list of column keys whose filter is applied (icon turns #51A2FF). */\n  filteredKeys?: string[];\n  /** Uncontrolled: each click toggles the column's applied state. */\n  defaultFilteredKeys?: string[];\n  /** Fired when a filter icon is clicked. `e.currentTarget` is the icon button (anchor for your panel). */\n  onFilterClick?: (key: string, e: MouseEvent<HTMLButtonElement>) => void;\n  /** Rows shown as selected (`tr.is-selected`, blue tint). */\n  selectedRowKeys?: Key[];\n  /** Fired when a row is clicked. */\n  onRowClick?: (record: T, index: number) => void;\n}"
+          "declaration": "export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  columns: TableColumn<T>[];\n  dataSource: T[];\n  /** Row id: a field name or a function. */\n  rowKey: keyof T | ((record: T) => Key);\n  /** Controlled sort. Only one column is sorted at a time; `null` = none. */\n  sort?: TableSort | null;\n  /** Uncontrolled initial sort. */\n  defaultSort?: TableSort | null;\n  /** Fired when a sort icon is clicked. `order` is `null` when sorting is cleared. */\n  onSortChange?: (key: string, order: SortOrder) => void;\n  /** Controlled list of column keys whose filter is applied (icon turns #51A2FF). */\n  filteredKeys?: string[];\n  /** Uncontrolled: each click toggles the column's applied state. */\n  defaultFilteredKeys?: string[];\n  /**\n   * Escape hatch for custom panels when `filterMenu` cannot express the requirement. The event\n   * currentTarget is the real filter button and must be used as the panel anchor.\n   */\n  onFilterClick?: (key: string, e: MouseEvent<HTMLButtonElement>) => void;\n  /** Rows shown as selected (`tr.is-selected`, blue tint). */\n  selectedRowKeys?: Key[];\n  /** Fired when a row is clicked. */\n  onRowClick?: (record: T, index: number) => void;\n}"
         }
       ],
       "styleStates": [

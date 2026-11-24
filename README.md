@@ -1,6 +1,6 @@
 # Molar Library Design Skill
 
-[下载 v10 完整包（ZIP）](https://github.com/Katchouou/molar-library-design-skill/releases/download/v10/molar-library-design-skill-v10.zip) · [查看 v10 发布说明](https://github.com/Katchouou/molar-library-design-skill/releases/tag/v10)
+[下载与当前安装器一致的 ZIP](./distribution/molar-v10.zip?raw=true) · [查看初版 v10 发布说明](https://github.com/Katchouou/molar-library-design-skill/releases/tag/v10)
 
 **用 Codex 或 Claude Code：** 在要生成页面的项目文件夹打开终端，运行一次：
 
@@ -65,7 +65,7 @@ npx --yes github:Katchouou/molar-library-design-skill --target auto
 
 ## 快照说明
 
-- 测试包 `0.1.9` 基于 `manifest.json` 中的 Git 提交，另含本地的问卷尺寸说明和工具图片可选适配能力，尚未推送 Git。需要新能力时，从本包组件目录构建并 `npm pack`，通过公开入口安装该包，不复用旧版同名依赖。
+- 测试包 `0.1.10` 基于 `manifest.json` 中的组件提交，包含问卷尺寸说明、工具图片可选适配和表头筛选菜单。需要新能力时，从本包组件目录构建并 `npm pack`，通过公开入口安装该包，不复用旧版同名依赖。
 - 为了保持包体积可控，组件快照不包含 `node_modules/`、`dist/` 和嵌套 `.git/`；安装依赖后可运行组件库自己的 `typecheck`、`build` 或 `dev` 命令。
 - 审核工作台使用 `components/molar-design/src/components/intool/index.md` 中的组合组件。运行组件库的 `npm run dev` 后打开 `/in-tool.html`，可查看真实的审核输入框、顶栏及侧栏交互。
 
