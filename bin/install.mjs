@@ -51,7 +51,7 @@ function installKit() {
 }
 
 function main(args) {
-  const usage = 'Usage: molar-library-design-skill [--target auto|codex|claude]';
+  const usage = 'Usage: strata-ui-skill [--target auto|codex|claude]';
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(usage);
   if (args.length && (args.length !== 2 || args[0] !== '--target')) throw new Error(usage);
   const target = args[1] ?? 'auto';

@@ -1,11 +1,11 @@
-# Molar Library Design Skill
+# Strata UI Skill
 
-[下载与当前安装器一致的 ZIP](./distribution/molar-v10.zip?raw=true) · [查看初版 v10 发布说明](https://github.com/Katchouou/molar-library-design-skill/releases/tag/v10)
+[下载与当前安装器一致的 ZIP](./distribution/molar-v10.zip?raw=true) · [查看初版 v10 发布说明](https://github.com/Katchouou/strata-ui-skill/releases/tag/v10)
 
 **用 Codex 或 Claude Code：** 在要生成页面的项目文件夹打开终端，运行一次：
 
 ```bash
-npx --yes github:Katchouou/molar-library-design-skill --target auto
+npx --yes github:Katchouou/strata-ui-skill --target auto
 ```
 
 在同一个项目里打开新的 AI 会话，发截图说「生成这个页面」，或者直接描述需求。`auto` 配置两个工具的项目级 Skill 入口，共用 `.molar/v10/` 里的完整原包；只用一种工具时可改用 `--target codex` 或 `--target claude`。需要 Node.js 18+、npm、Git 和系统解压工具（macOS/Linux 的 `unzip` 或 Windows 的 `tar.exe`）。命令从 GitHub 安装，不依赖同名 npm 注册包，也不改项目依赖或覆盖已有的同名 Skill。

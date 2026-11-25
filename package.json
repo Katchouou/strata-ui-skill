@@ -1,9 +1,9 @@
 {
-  "name": "molar-library-design-skill",
-  "version": "0.1.11",
+  "name": "strata-ui-skill",
+  "version": "0.1.12",
   "private": true,
-  "description": "Install the Molar v10 design kit into the current project",
-  "bin": { "molar-library-design-skill": "bin/install.mjs" },
+  "description": "Install the Strata UI design kit into the current project",
+  "bin": { "strata-ui-skill": "bin/install.mjs" },
   "files": ["bin/install.mjs", "distribution/molar-v10.zip"],
   "engines": { "node": ">=18" }
 }
