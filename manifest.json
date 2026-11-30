@@ -1,6 +1,6 @@
 {
   "packageName": "molar-design-generation-test-kit",
-  "packageVersion": "0.1.11",
+  "packageVersion": "0.1.13",
   "createdAt": "2026-11-24",
   "purpose": "验证页面生成 Skill 与 Molar 组件库组合使用时的组件调用、状态、交互接线、布局和分阶段验收流程",
   "defaultDeliveryMode": "molar-react-handoff",

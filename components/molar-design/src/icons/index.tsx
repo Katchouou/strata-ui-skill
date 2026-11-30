@@ -8,6 +8,10 @@ import { useId, type SVGProps } from 'react';
  */
 export type IconProps = SVGProps<SVGSVGElement>;
 
+export function WorkflowFitIcon() {
+  return <img alt="" width={16} height={16} style={{ display: 'block' }} src={new URL('./workflow-fit.svg', import.meta.url).href} />;
+}
+
 /** Plus (+), 16×16. Used as the default leading icon in Button samples. */
 export function PlusIcon(props: IconProps) {
   return (

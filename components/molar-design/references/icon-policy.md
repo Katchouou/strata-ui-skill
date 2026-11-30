@@ -27,7 +27,7 @@ Molar 以 Heroicons 为主要图标来源，现有库同时包含其他来源的
 | 返回任务 | ArrowLeftIcon |
 | 配置面板添加团队的文字按钮 | AddIcon |
 | 配置面板添加团队的紧凑加号 | PlusSmallIcon |
-| 工作流缩放栏适应 / 缩小 / 放大 | ToolFitIcon / ToolMinusIcon / ToolPlusIcon，沿用本次原型已有映射 |
+| 工作流缩放栏适应 / 缩小 / 放大 | WorkflowFitIcon（Figma Scan，2893:55525） / ToolMinusIcon / ToolPlusIcon。ToolFitIcon 是工具内顶栏的图标，不用于工作流适应按钮。 |
 | 节点状态与删除 | NodeCard内部按type和onDelete提供 |
 | 团队头像与移除 | SidePanelTeam内部提供 |
 | 输入清空、菜单勾选、弹窗关闭 | Input、Menu、Dialog内部提供 |

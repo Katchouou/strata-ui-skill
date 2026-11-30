@@ -85,6 +85,7 @@ Figma 节点 `2870:51766`，外观见 [task-settings.png](task-settings.png)。
 - 面板上方为节点配置/团队配置，标签宽56、高32、间距20，所选标签下方蓝条。通过SidePanel的tabs与activeKey控制。
 - 左下 Fixed Bar 起点 x206 y824，1202×48。缩放控件容器 x206 y828，175×40，圆角8，padding上下8左右12，gap8。
 - 控件顺序为适应、缩小、100%数值、放大。图标按钮24×24，数值输入55×24。现有基础控件是组合候选，样例尺寸与默认组件不一致时记录差异。
+- 适应按钮使用 `<Button variant="brandText" size="small" iconOnly icon={<WorkflowFitIcon />} aria-label="适应画布" onClick={fit} />`；图标取自 Floating Bar 的 Scan 槽位（16×16），`fit` 接页面现有的画布适应动作。
 - 本样例没有左侧节点库、额外页面大标题、网格点阵、宽高比外框或16:9等比例菜单。只有用户要求对应功能时，才在合适区域补充。
 
 ### 节点选择与取消
