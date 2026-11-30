@@ -1,6 +1,6 @@
 {
   "name": "strata-ui-skill",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "private": true,
   "description": "Install the Strata UI design kit into the current project",
   "bin": { "strata-ui-skill": "bin/install.mjs" },

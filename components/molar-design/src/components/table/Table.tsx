@@ -18,6 +18,7 @@ function TableInner<T>(
   {
     columns,
     dataSource,
+    emptyText,
     rowKey,
     sort,
     defaultSort = null,
@@ -120,8 +121,9 @@ function TableInner<T>(
     );
   };
 
+  const showEmpty = rows.length === 0 && emptyText !== false;
   return (
-    <div ref={ref} className={cx('m-table-wrap', className)} {...rest}>
+    <div ref={ref} className={cx('m-table-wrap', showEmpty && 'm-table-wrap--empty', className)} {...rest}>
       <table className="m-table">
         <thead>
           <tr>{columns.map(renderHeader)}</tr>
@@ -149,6 +151,12 @@ function TableInner<T>(
           })}
         </tbody>
       </table>
+      {showEmpty && (
+        <div className="m-table-empty">
+          <img src={new URL('./empty-box.svg', import.meta.url).href} alt={emptyText ? '' : '暂无数据'} />
+          {emptyText && <span>{emptyText}</span>}
+        </div>
+      )}
     </div>
   );
 }

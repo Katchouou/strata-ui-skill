@@ -51,6 +51,7 @@ export interface TableColumn<T> {
 export interface TableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   columns: TableColumn<T>[];
   dataSource: T[];
+  emptyText?: string | false;
   /** Row id: a field name or a function. */
   rowKey: keyof T | ((record: T) => Key);
   /** Controlled sort. Only one column is sorted at a time; `null` = none. */

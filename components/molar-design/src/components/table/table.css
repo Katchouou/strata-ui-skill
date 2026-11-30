@@ -53,3 +53,12 @@
 /* ---------- React additions (not drawn in Figma) ----------
    Rounded outer frame (same rule as the reference page's inline style). */
 .m-table-wrap { border-radius: 8px; overflow: hidden; }
+.m-table-wrap--empty { display: flex; flex-direction: column; }
+.m-table-wrap--empty > .m-table { flex: none; }
+.m-table-empty {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 24px; padding-block: 24px; text-align: center;
+  background: var(--molar-system-neutral-background-2); color: var(--molar-system-neutral-foreground-3);
+  font-size: 14px; line-height: 20px;
+}
+.m-table-empty img { display: block; width: 206.294px; max-width: 100%; height: auto; }
